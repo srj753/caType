@@ -4849,10 +4849,18 @@ class Game {
     try {
       let scores = this.loadHighScores();
 
+      // Prompt for name
+      let playerName = prompt("New High Score! Enter your name:", "Player");
+      if (!playerName || playerName.trim() === "") {
+        playerName = "Anonymous";
+      }
+      playerName = playerName.trim().substring(0, 15); // Max 15 characters
+
       // Add new score
       scores.push({
         score: score,
         wave: wave,
+        name: playerName,
         date: new Date().toLocaleDateString(),
         mode: this.gameMode || "normal",
       });
@@ -5116,6 +5124,16 @@ class Game {
         } else if (e.key === "`") {
           e.preventDefault();
           this.enterShop();
+        } else if (e.key === "l" || e.key === "L") {
+          e.preventDefault();
+          this.state = "leaderboard";
+          this.showLeaderboard();
+        }
+      } else if (this.state === "leaderboard") {
+        if (e.key === "Escape" || e.key === "l" || e.key === "L") {
+          e.preventDefault();
+          this.state = "start";
+          this.showStartScreen();
         }
       }
     });
@@ -5371,6 +5389,7 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#00ffff";
     this.ctx.fillText("Press . for HELP", CONFIG.canvas.width / 2, 440);
+    this.ctx.fillText("Press L for LEADERBOARD", CONFIG.canvas.width / 2, 460);
 
     // Blinking start indicator
     this.ctx.font = '18px "Press Start 2P"';
@@ -5452,21 +5471,25 @@ class Game {
       // Rank
       this.ctx.textAlign = "right";
       this.ctx.fillStyle = isCurrentScore ? "#ffff00" : "#888888";
-      this.ctx.fillText(`${i + 1}.`, 180, yPos);
+      this.ctx.fillText(`${i + 1}.`, 140, yPos);
+
+      // Name
+      this.ctx.textAlign = "left";
+      this.ctx.fillStyle = isCurrentScore ? "#ffff00" : "#00ffff";
+      this.ctx.fillText(scores[i].name || "Player", 150, yPos);
 
       // Score
-      this.ctx.textAlign = "left";
       this.ctx.fillStyle = isCurrentScore ? "#ffff00" : "#ffffff";
-      this.ctx.fillText(scores[i].score.toString(), 200, yPos);
+      this.ctx.fillText(scores[i].score.toString(), 320, yPos);
 
       // Wave
       this.ctx.fillStyle = isCurrentScore ? "#ffaa00" : "#aaaaaa";
-      this.ctx.fillText(`Wave ${scores[i].wave}`, 200, yPos + 15);
+      this.ctx.fillText(`W${scores[i].wave}`, 420, yPos);
 
       // Date
       this.ctx.textAlign = "right";
       this.ctx.fillStyle = isCurrentScore ? "#ffaa00" : "#666666";
-      this.ctx.fillText(scores[i].date, 620, yPos + 7);
+      this.ctx.fillText(scores[i].date, 720, yPos + 7);
     }
 
     if (scores.length === 0) {
@@ -5487,6 +5510,87 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
     this.ctx.fillText("Press ESC for Main Menu", CONFIG.canvas.width / 2, 560);
+  }
+
+  showLeaderboard() {
+    this.ctx.fillStyle = "rgba(0, 0, 0, 0.95)";
+    this.ctx.fillRect(0, 0, CONFIG.canvas.width, CONFIG.canvas.height);
+
+    // Title
+    this.ctx.font = '36px "Press Start 2P"';
+    this.ctx.fillStyle = "#ff00ff";
+    this.ctx.textAlign = "center";
+    this.ctx.shadowColor = "#ff00ff";
+    this.ctx.shadowBlur = 15;
+    this.ctx.fillText("LEADERBOARD", CONFIG.canvas.width / 2, 80);
+    this.ctx.shadowBlur = 0;
+
+    // Load scores
+    const scores = this.loadHighScores();
+    
+    // Column headers
+    this.ctx.font = '10px "Press Start 2P"';
+    this.ctx.fillStyle = "#888888";
+    this.ctx.textAlign = "right";
+    this.ctx.fillText("#", 140, 140);
+    this.ctx.textAlign = "left";
+    this.ctx.fillText("NAME", 150, 140);
+    this.ctx.fillText("SCORE", 320, 140);
+    this.ctx.fillText("WAVE", 420, 140);
+    this.ctx.fillText("MODE", 500, 140);
+    this.ctx.textAlign = "right";
+    this.ctx.fillText("DATE", 750, 140);
+
+    // Draw all scores (top 10)
+    for (let i = 0; i < Math.min(10, scores.length); i++) {
+      const yPos = 180 + i * 40;
+      
+      // Rank
+      this.ctx.textAlign = "right";
+      this.ctx.fillStyle = i < 3 ? "#ffaa00" : "#888888";
+      this.ctx.fillText(`${i + 1}.`, 140, yPos);
+
+      // Name
+      this.ctx.textAlign = "left";
+      this.ctx.fillStyle = i < 3 ? "#00ffff" : "#aaaaaa";
+      this.ctx.fillText(scores[i].name || "Player", 150, yPos);
+
+      // Score
+      this.ctx.fillStyle = i < 3 ? "#ffff00" : "#ffffff";
+      this.ctx.fillText(scores[i].score.toString(), 320, yPos);
+
+      // Wave
+      this.ctx.fillStyle = i < 3 ? "#ff69b4" : "#aaaaaa";
+      this.ctx.fillText(`W${scores[i].wave}`, 420, yPos);
+
+      // Mode
+      this.ctx.fillStyle = "#888888";
+      const modeText = scores[i].mode === "arcade" ? "ARC" : "END";
+      this.ctx.fillText(modeText, 500, yPos);
+
+      // Date
+      this.ctx.textAlign = "right";
+      this.ctx.fillStyle = "#666666";
+      this.ctx.fillText(scores[i].date, 750, yPos);
+    }
+
+    if (scores.length === 0) {
+      this.ctx.textAlign = "center";
+      this.ctx.fillStyle = "#666666";
+      this.ctx.font = '14px "Press Start 2P"';
+      this.ctx.fillText("No scores yet!", CONFIG.canvas.width / 2, 300);
+      this.ctx.font = '10px "Press Start 2P"';
+      this.ctx.fillText("Be the first to play!", CONFIG.canvas.width / 2, 330);
+    }
+
+    // Instructions
+    this.ctx.textAlign = "center";
+    this.ctx.font = '12px "Press Start 2P"';
+    this.ctx.fillStyle = "#00ff00";
+    const blink = Math.floor(Date.now() / 500) % 2;
+    if (blink) {
+      this.ctx.fillText("Press ESC or L to Return", CONFIG.canvas.width / 2, 640);
+    }
   }
 
   startGame() {
@@ -6634,7 +6738,7 @@ class Game {
         break;
       case "freeze":
         this.freezeActive = true;
-        this.freezeDuration = 8000; // 8 seconds
+        this.freezeDuration = 5000; // 5 seconds (nerfed from 8)
         this.frozenEnemies = [];
 
         // Freeze all enemies in place
@@ -6914,8 +7018,8 @@ class Game {
   }
 
   update(deltaTime) {
-    // Only spawn normal enemies if not boss wave
-    if (!this.isBossWave) {
+    // Only spawn normal enemies if not boss wave AND freeze is not active
+    if (!this.isBossWave && !this.freezeActive) {
       // Arcade mode: spawn a set number of enemies per wave
       if (this.gameMode === "arcade") {
         const spawnRate = CONFIG.enemy.spawnInterval / (1 + this.wave * 0.1);
@@ -7639,6 +7743,13 @@ class Game {
       if (this.showHelp) {
         this.drawHelpOverlay();
       }
+      requestAnimationFrame((t) => this.gameLoop(t));
+      return;
+    }
+
+    // Handle leaderboard state
+    if (this.state === "leaderboard") {
+      this.showLeaderboard();
       requestAnimationFrame((t) => this.gameLoop(t));
       return;
     }
