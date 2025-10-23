@@ -6731,7 +6731,7 @@ class Game {
         }, 1000);
         break;
       case "heal":
-        this.cat.heal(50);
+        this.cat.heal(30); // Nerfed from 50 to 30
         this.updateHealthBar();
         this.createParticles(this.cat.x, this.cat.y, "#00ff00");
         SoundFX.heal();
@@ -7592,18 +7592,40 @@ class Game {
 
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#ffffff";
-    this.ctx.fillText("Buy from shop or earn from waves", 120, y);
+    this.ctx.fillText("Buy from shop or earn from waves (10% chance)", 120, y);
     y += lineHeight;
-    this.ctx.fillText("Use keys 1 and 2 to activate", 120, y);
+    this.ctx.fillText("Slot 1 (Keys 1-2): Shield only", 120, y);
+    y += lineHeight;
+    this.ctx.fillText("Slot 2 (Keys 3-4): Other powerups", 120, y);
+    y += lineHeight;
+    this.ctx.fillStyle = "#ff6666";
+    this.ctx.fillText("Cannot stack - one active at a time!", 120, y);
     y += lineHeight + 5;
 
-    for (const powerUp of SHOP_ITEMS.powerUps) {
-      this.ctx.fillStyle = "#00ff00";
-      this.ctx.fillText(powerUp.name.toUpperCase(), 140, y);
-      this.ctx.fillStyle = "#ffffff";
-      this.ctx.fillText(`- ${powerUp.description}`, 140, y + lineHeight - 5);
-      y += lineHeight * 2;
-    }
+    this.ctx.fillStyle = "#00ff00";
+    this.ctx.fillText("SHIELD", 140, y);
+    this.ctx.fillStyle = "#ffffff";
+    this.ctx.fillText("- Blocks next damage (10s)", 140, y + lineHeight - 5);
+    y += lineHeight * 2;
+
+    this.ctx.fillStyle = "#ff0000";
+    this.ctx.fillText("APOCALYPSE", 140, y);
+    this.ctx.fillStyle = "#ffffff";
+    this.ctx.fillText("- 5s countdown, then clears all enemies", 140, y + lineHeight - 5);
+    y += lineHeight * 2;
+
+    this.ctx.fillStyle = "#00ff00";
+    this.ctx.fillText("HEAL", 140, y);
+    this.ctx.fillStyle = "#ffffff";
+    this.ctx.fillText("- Restores 30 health instantly", 140, y + lineHeight - 5);
+    y += lineHeight * 2;
+
+    this.ctx.fillStyle = "#00bfff";
+    this.ctx.fillText("FREEZE", 140, y);
+    this.ctx.fillStyle = "#ffffff";
+    this.ctx.fillText("- Freeze enemies for 5s, stops spawning", 140, y + lineHeight - 5);
+    y += lineHeight * 2;
+
     y += sectionGap;
 
     // ===== GAME MODES SECTION =====
