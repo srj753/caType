@@ -5518,6 +5518,13 @@ class Game {
     this.freezeActive = false;
     this.freezeDuration = 0;
     this.frozenEnemies = [];
+    
+    // Clear apocalypse countdown if active
+    if (this.apocalypseCountdownInterval) {
+      clearInterval(this.apocalypseCountdownInterval);
+      this.apocalypseCountdownInterval = null;
+    }
+    this.apocalypseCountdown = 0;
     // Don't reset powerUpInventory - it's persistent!
     this.lastSpawnTime = Date.now();
 
@@ -6586,27 +6593,38 @@ class Game {
         SoundFX.shieldActivate();
         break;
       case "apocalypse":
-        SoundFX.apocalypse();
-        const enemiesCopy = [...this.enemies];
-        enemiesCopy.forEach((enemy, index) => {
-          setTimeout(() => {
-            if (this.enemies.includes(enemy)) {
-              this.createParticles(enemy.x, enemy.y, enemy.type.color);
-              const explosion = new SpellEffect(
-                "explosion",
-                0,
-                0,
-                enemy.x,
-                enemy.y
-              );
-              this.spellEffects.push(explosion);
-              const idx = this.enemies.indexOf(enemy);
-              if (idx > -1) {
-                this.enemies.splice(idx, 1);
-              }
-            }
-          }, index * 50);
-        });
+        // Show countdown notification
+        this.apocalypseCountdown = 5; // 5 seconds
+        this.apocalypseCountdownInterval = setInterval(() => {
+          this.apocalypseCountdown--;
+          if (this.apocalypseCountdown <= 0) {
+            clearInterval(this.apocalypseCountdownInterval);
+            this.apocalypseCountdownInterval = null;
+            
+            // Now trigger the apocalypse
+            SoundFX.apocalypse();
+            const enemiesCopy = [...this.enemies];
+            enemiesCopy.forEach((enemy, index) => {
+              setTimeout(() => {
+                if (this.enemies.includes(enemy)) {
+                  this.createParticles(enemy.x, enemy.y, enemy.type.color);
+                  const explosion = new SpellEffect(
+                    "explosion",
+                    0,
+                    0,
+                    enemy.x,
+                    enemy.y
+                  );
+                  this.spellEffects.push(explosion);
+                  const idx = this.enemies.indexOf(enemy);
+                  if (idx > -1) {
+                    this.enemies.splice(idx, 1);
+                  }
+                }
+              }, index * 50);
+            });
+          }
+        }, 1000);
         break;
       case "heal":
         this.cat.heal(50);
@@ -6652,8 +6670,8 @@ class Game {
   }
 
   grantWaveReward() {
-    // 30% chance to get a powerup added to inventory
-    if (Math.random() < 0.3) {
+    // 10% chance to get a powerup added to inventory
+    if (Math.random() < 0.1) {
       // Pick random powerup to add to inventory
       const powerUpTypes = ["shield", "apocalypse", "heal", "freeze"];
       const chosenPowerUp =
@@ -6869,6 +6887,13 @@ class Game {
     this.cat.setEmotion("defeated"); // X_X
     BackgroundMusic.stop();
     SoundFX.gameOver();
+
+    // Clear apocalypse countdown if active
+    if (this.apocalypseCountdownInterval) {
+      clearInterval(this.apocalypseCountdownInterval);
+      this.apocalypseCountdownInterval = null;
+    }
+    this.apocalypseCountdown = 0;
 
     // Save high score
     this.isNewHighScore = this.saveHighScore(this.score, this.wave);
@@ -7192,6 +7217,25 @@ class Game {
         yPos
       );
 
+      this.ctx.shadowBlur = 0;
+      this.ctx.restore();
+    }
+
+    // Draw apocalypse countdown
+    if (this.apocalypseCountdown && this.apocalypseCountdown > 0) {
+      this.ctx.save();
+      this.ctx.font = '48px "Press Start 2P"';
+      this.ctx.textAlign = "center";
+      this.ctx.fillStyle = "#ff0000";
+      this.ctx.shadowColor = "#ff0000";
+      this.ctx.shadowBlur = 30;
+      
+      this.ctx.fillText(
+        `APOCALYPSE IN ${this.apocalypseCountdown}`,
+        CONFIG.canvas.width / 2,
+        CONFIG.canvas.height / 2
+      );
+      
       this.ctx.shadowBlur = 0;
       this.ctx.restore();
     }
