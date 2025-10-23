@@ -37,10 +37,10 @@ const BackgroundMusic = {
   currentLoop: null,
 
   // C major pentatonic scale - always sounds happy!
-  normalNotes: [261.63, 293.66, 329.63, 392.00, 440.00], // C D E G A
-  
+  normalNotes: [261.63, 293.66, 329.63, 392.0, 440.0], // C D E G A
+
   // Minor pentatonic for boss - more intense but not annoying
-  bossNotes: [220.00, 246.94, 261.63, 329.63, 349.23], // A B C E F
+  bossNotes: [220.0, 246.94, 261.63, 329.63, 349.23], // A B C E F
 
   start() {
     if (isMusicPlaying) return;
@@ -55,11 +55,11 @@ const BackgroundMusic = {
     const startTime = audioContext.currentTime;
     const notes = this.isBossMusic ? this.bossNotes : this.normalNotes;
     const tempo = this.isBossMusic ? 0.3 : 0.5; // Faster when boss
-    
+
     // Play a simple pleasant arpeggio
     for (let i = 0; i < 8; i++) {
       const noteIndex = i % notes.length;
-      const time = startTime + (i * tempo);
+      const time = startTime + i * tempo;
       this.playNote(notes[noteIndex], time, tempo * 0.8);
     }
 
@@ -499,36 +499,234 @@ const CONFIG = {
 // Word pools
 const WORD_POOLS = {
   easy: [
-    "cat", "dog", "sun", "run", "big", "red", "cup", "pen", "hat", "joy",
-    "sky", "pie", "gem", "key", "log", "map", "fox", "owl", "elf", "orb",
-    "air", "sea", "art", "war", "god", "soul", "star", "moon", "fire", "ice",
-    "wind", "rain", "snow", "tree", "leaf", "song", "king", "lord", "lady", "bow",
-    "life", "love", "hope", "path", "road", "gate", "wall", "ship", "boat", "wave",
-    "town", "home", "food", "wine", "bird", "wolf", "bear", "ring", "book", "rose"
+    "cat",
+    "dog",
+    "sun",
+    "run",
+    "big",
+    "red",
+    "cup",
+    "pen",
+    "hat",
+    "joy",
+    "sky",
+    "pie",
+    "gem",
+    "key",
+    "log",
+    "map",
+    "fox",
+    "owl",
+    "elf",
+    "orb",
+    "air",
+    "sea",
+    "art",
+    "war",
+    "god",
+    "soul",
+    "star",
+    "moon",
+    "fire",
+    "ice",
+    "wind",
+    "rain",
+    "snow",
+    "tree",
+    "leaf",
+    "song",
+    "king",
+    "lord",
+    "lady",
+    "bow",
+    "life",
+    "love",
+    "hope",
+    "path",
+    "road",
+    "gate",
+    "wall",
+    "ship",
+    "boat",
+    "wave",
+    "town",
+    "home",
+    "food",
+    "wine",
+    "bird",
+    "wolf",
+    "bear",
+    "ring",
+    "book",
+    "rose",
   ],
   medium: [
-    "apple", "brave", "cloud", "dream", "earth", "flame", "grace", "happy", "light", "magic",
-    "night", "ocean", "peace", "quick", "river", "shine", "tiger", "under", "water", "young",
-    "arrow", "blade", "crown", "eagle", "fairy", "giant", "horse", "jewel", "known", "lucky",
-    "mount", "noble", "power", "royal", "storm", "sword", "torch", "unite", "valor", "witch",
-    "amber", "brave", "chest", "dance", "event", "force", "glory", "heart", "image", "jolly"
+    "apple",
+    "brave",
+    "cloud",
+    "dream",
+    "earth",
+    "flame",
+    "grace",
+    "happy",
+    "light",
+    "magic",
+    "night",
+    "ocean",
+    "peace",
+    "quick",
+    "river",
+    "shine",
+    "tiger",
+    "under",
+    "water",
+    "young",
+    "arrow",
+    "blade",
+    "crown",
+    "eagle",
+    "fairy",
+    "giant",
+    "horse",
+    "jewel",
+    "known",
+    "lucky",
+    "mount",
+    "noble",
+    "power",
+    "royal",
+    "storm",
+    "sword",
+    "torch",
+    "unite",
+    "valor",
+    "witch",
+    "amber",
+    "brave",
+    "chest",
+    "dance",
+    "event",
+    "force",
+    "glory",
+    "heart",
+    "image",
+    "jolly",
   ],
   hard: [
-    "nightmare", "mystical", "sorcery", "prophecy", "twilight", "fortress", "champion", "treasure", "conquest", "phantasm",
-    "thunder", "lightning", "blizzard", "cyclone", "tornado", "earthquake", "avalanche", "tempest", "maelstrom", "cataclysm",
-    "guardian", "sentinel", "defender", "crusader", "gladiator", "berserker", "assassin", "mercenary", "wanderer", "explorer",
-    "ancient", "eternal", "infinite", "immortal", "invincible", "unstoppable", "legendary", "mythical", "celestial", "divine"
+    "nightmare",
+    "mystical",
+    "sorcery",
+    "prophecy",
+    "twilight",
+    "fortress",
+    "champion",
+    "treasure",
+    "conquest",
+    "phantasm",
+    "thunder",
+    "lightning",
+    "blizzard",
+    "cyclone",
+    "tornado",
+    "earthquake",
+    "avalanche",
+    "tempest",
+    "maelstrom",
+    "cataclysm",
+    "guardian",
+    "sentinel",
+    "defender",
+    "crusader",
+    "gladiator",
+    "berserker",
+    "assassin",
+    "mercenary",
+    "wanderer",
+    "explorer",
+    "ancient",
+    "eternal",
+    "infinite",
+    "immortal",
+    "invincible",
+    "unstoppable",
+    "legendary",
+    "mythical",
+    "celestial",
+    "divine",
   ],
   veryHard: [
-    "necromancer", "enchantment", "conjuration", "transmutation", "resurrection", "obliteration", "annihilation", "devastation", "armageddon", "apocalypse",
-    "magnificent", "spectacular", "extraordinary", "supernatural", "unprecedented", "unbelievable", "unforgettable", "unimaginable", "incomparable", "indescribable",
-    "philosopher", "alchemist", "astrologer", "astronomer", "mathematician", "architect", "strategist", "tactician", "historian", "chronicler",
-    "metamorphosis", "transformation", "reincarnation", "manifestation", "Configuration", "demonstration", "Configuration", "investigation", "interrogation", "acceleration"
+    "necromancer",
+    "enchantment",
+    "conjuration",
+    "transmutation",
+    "resurrection",
+    "obliteration",
+    "annihilation",
+    "devastation",
+    "armageddon",
+    "apocalypse",
+    "magnificent",
+    "spectacular",
+    "extraordinary",
+    "supernatural",
+    "unprecedented",
+    "unbelievable",
+    "unforgettable",
+    "unimaginable",
+    "incomparable",
+    "indescribable",
+    "philosopher",
+    "alchemist",
+    "astrologer",
+    "astronomer",
+    "mathematician",
+    "architect",
+    "strategist",
+    "tactician",
+    "historian",
+    "chronicler",
+    "metamorphosis",
+    "transformation",
+    "reincarnation",
+    "manifestation",
+    "Configuration",
+    "demonstration",
+    "Configuration",
+    "investigation",
+    "interrogation",
+    "acceleration",
   ],
   extreme: [
-    "prestidigitation", "thaumaturgy", "incomprehensibility", "uncharacteristically", "antidisestablishmentarianism", "floccinaucinihilipilification", "sesquipedalian", "magniloquent", "pusillanimous", "perspicacious",
-    "psychopharmaceutical", "immunodeficiency", "counterintelligence", "electroencephalogram", "telecommunications", "intercontinental", "multidimensional", "environmentalism", "revolutionaries", "internationalization",
-    "pseudopseudohypoparathyroidism", "hippopotomonstrosesquippedaliophobia", "pneumonoultramicroscopicsilicovolcanoconiosis", "supercalifragilisticexpialidocious", "dichlorodifluoromethane", "methylenedioxymethamphetamine", "trinitrophenylmethylnitramine", "ethylenediaminetetraacetic", "dihydroxyphenylalanine", "hexakosioihexekontahexaphobia"
+    "prestidigitation",
+    "thaumaturgy",
+    "incomprehensibility",
+    "uncharacteristically",
+    "antidisestablishmentarianism",
+    "floccinaucinihilipilification",
+    "sesquipedalian",
+    "magniloquent",
+    "pusillanimous",
+    "perspicacious",
+    "psychopharmaceutical",
+    "immunodeficiency",
+    "counterintelligence",
+    "electroencephalogram",
+    "telecommunications",
+    "intercontinental",
+    "multidimensional",
+    "environmentalism",
+    "revolutionaries",
+    "internationalization",
+    "pseudopseudohypoparathyroidism",
+    "hippopotomonstrosesquippedaliophobia",
+    "pneumonoultramicroscopicsilicovolcanoconiosis",
+    "supercalifragilisticexpialidocious",
+    "dichlorodifluoromethane",
+    "methylenedioxymethamphetamine",
+    "trinitrophenylmethylnitramine",
+    "ethylenediaminetetraacetic",
+    "dihydroxyphenylalanine",
+    "hexakosioihexekontahexaphobia",
   ],
 };
 
@@ -602,7 +800,7 @@ const BOSS_TYPES = [
       "apocalypse",
       "carnage",
       "decimation",
-      "extinction"
+      "extinction",
     ],
     health: 100,
     speed: 0.3,
@@ -630,7 +828,7 @@ const BOSS_TYPES = [
       "evocation",
       "arcane",
       "ethereal",
-      "supernatural"
+      "supernatural",
     ],
     health: 120,
     speed: 0.35,
@@ -658,7 +856,7 @@ const BOSS_TYPES = [
       "blasphemous",
       "unspeakable",
       "grotesque",
-      "macabre"
+      "macabre",
     ],
     health: 140,
     speed: 0.25,
@@ -686,7 +884,7 @@ const BOSS_TYPES = [
       "superintelligence",
       "cryptographic",
       "electromagnetic",
-      "cybernetic"
+      "cybernetic",
     ],
     health: 200,
     speed: 0.2,
@@ -742,13 +940,48 @@ const WAVE_REWARDS = [
 
 const SHOP_ITEMS = {
   breeds: [
-    { id: "orange_tabby", name: "Orange Tabby", cost: 0, colors: { primary: "#ff8800", secondary: "#ff6699" } },
-    { id: "siamese", name: "Siamese Sweetie", cost: 0, colors: { primary: "#f5deb3", secondary: "#8b4513" } },
-    { id: "tuxedo", name: "Tuxedo Tom", cost: 0, colors: { primary: "#000000", secondary: "#ffffff" } },
-    { id: "calico", name: "Calico Cutie", cost: 0, colors: { primary: "#ffffff", secondary: "#ff8800", tertiary: "#000000" } },
-    { id: "persian", name: "Persian Prince", cost: 0, colors: { primary: "#d3d3d3", secondary: "#ffb6c1" } },
-    { id: "russian_blue", name: "Russian Blue", cost: 0, colors: { primary: "#6699cc", secondary: "#b0c4de" } },
-    { id: "maine_coon", name: "Maine Coon", cost: 0, colors: { primary: "#8b4513", secondary: "#daa520" } },
+    {
+      id: "orange_tabby",
+      name: "Orange Tabby",
+      cost: 0,
+      colors: { primary: "#ff8800", secondary: "#ff6699" },
+    },
+    {
+      id: "siamese",
+      name: "Siamese Sweetie",
+      cost: 0,
+      colors: { primary: "#f5deb3", secondary: "#8b4513" },
+    },
+    {
+      id: "tuxedo",
+      name: "Tuxedo Tom",
+      cost: 0,
+      colors: { primary: "#000000", secondary: "#ffffff" },
+    },
+    {
+      id: "calico",
+      name: "Calico Cutie",
+      cost: 0,
+      colors: { primary: "#ffffff", secondary: "#ff8800", tertiary: "#000000" },
+    },
+    {
+      id: "persian",
+      name: "Persian Prince",
+      cost: 0,
+      colors: { primary: "#d3d3d3", secondary: "#ffb6c1" },
+    },
+    {
+      id: "russian_blue",
+      name: "Russian Blue",
+      cost: 0,
+      colors: { primary: "#6699cc", secondary: "#b0c4de" },
+    },
+    {
+      id: "maine_coon",
+      name: "Maine Coon",
+      cost: 0,
+      colors: { primary: "#8b4513", secondary: "#daa520" },
+    },
   ],
   cosmetics: [
     { id: "wizard_hat", name: "Wizard Hat", cost: 0 },
@@ -895,9 +1128,8 @@ const PHRASES = [
   "make a mountain out of a molehill",
   "off the top of my head",
   "on cloud nine",
-  "once bitten twice shy"
+  "once bitten twice shy",
 ];
-
 
 // ========================================
 // CAT CLASS
@@ -955,10 +1187,12 @@ class Cat {
     let primaryColor = "#ff8800"; // Default orange tabby
     let secondaryColor = "#ff6699"; // Default pink
     let tertiaryColor = null;
-    
+
     try {
       if (window.game && window.game.currentBreed) {
-        const breed = SHOP_ITEMS.breeds.find(b => b.id === window.game.currentBreed);
+        const breed = SHOP_ITEMS.breeds.find(
+          (b) => b.id === window.game.currentBreed
+        );
         if (breed) {
           primaryColor = breed.colors.primary;
           secondaryColor = breed.colors.secondary;
@@ -985,10 +1219,22 @@ class Cat {
     if (tertiaryColor) {
       ctx.fillStyle = tertiaryColor;
       ctx.beginPath();
-      ctx.roundRect(x + 18 * scale, y + 30 * scale + breathe, 8 * scale, 8 * scale, 2 * scale);
+      ctx.roundRect(
+        x + 18 * scale,
+        y + 30 * scale + breathe,
+        8 * scale,
+        8 * scale,
+        2 * scale
+      );
       ctx.fill();
       ctx.beginPath();
-      ctx.roundRect(x + 35 * scale, y + 38 * scale + breathe, 7 * scale, 7 * scale, 2 * scale);
+      ctx.roundRect(
+        x + 35 * scale,
+        y + 38 * scale + breathe,
+        7 * scale,
+        7 * scale,
+        2 * scale
+      );
       ctx.fill();
     }
 
@@ -1012,7 +1258,7 @@ class Cat {
     ctx.lineTo(x + 20 * scale, y + 10 * scale + breathe);
     ctx.closePath();
     ctx.fill();
-    
+
     ctx.beginPath();
     ctx.moveTo(x + 44 * scale, y + 13 * scale + breathe);
     ctx.lineTo(x + 48 * scale, y + 5 * scale + breathe);
@@ -1028,7 +1274,7 @@ class Cat {
     ctx.lineTo(x + 18 * scale, y + 10 * scale + breathe);
     ctx.closePath();
     ctx.fill();
-    
+
     ctx.beginPath();
     ctx.moveTo(x + 44 * scale, y + 12 * scale + breathe);
     ctx.lineTo(x + 46 * scale, y + 7 * scale + breathe);
@@ -1039,10 +1285,22 @@ class Cat {
     // Cute nose - small heart shape!
     ctx.fillStyle = "#ff69b4";
     ctx.beginPath();
-    ctx.arc(x + 28 * scale, y + 26 * scale + breathe, 2 * scale, 0, Math.PI * 2);
+    ctx.arc(
+      x + 28 * scale,
+      y + 26 * scale + breathe,
+      2 * scale,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(x + 32 * scale, y + 26 * scale + breathe, 2 * scale, 0, Math.PI * 2);
+    ctx.arc(
+      x + 32 * scale,
+      y + 26 * scale + breathe,
+      2 * scale,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
     ctx.fillStyle = "#ff69b4";
     ctx.beginPath();
@@ -1074,7 +1332,7 @@ class Cat {
       this.animationState === "typing"
         ? Math.sin(this.animationFrame * 0.5) * 3 * scale
         : 0;
-    
+
     // Left paw
     ctx.fillStyle = primaryColor;
     ctx.beginPath();
@@ -1086,7 +1344,7 @@ class Cat {
       3 * scale
     );
     ctx.fill();
-    
+
     // Right paw
     ctx.beginPath();
     ctx.roundRect(
@@ -1097,20 +1355,56 @@ class Cat {
       3 * scale
     );
     ctx.fill();
-    
+
     // Cute paw pads
     ctx.fillStyle = secondaryColor;
     // Left paw pads
     ctx.beginPath();
-    ctx.arc(x + 14 * scale, y + 50 * scale + pawOffset, 1.5 * scale, 0, Math.PI * 2);
-    ctx.arc(x + 17 * scale, y + 50 * scale + pawOffset, 1.5 * scale, 0, Math.PI * 2);
-    ctx.arc(x + 20 * scale, y + 50 * scale + pawOffset, 1.5 * scale, 0, Math.PI * 2);
+    ctx.arc(
+      x + 14 * scale,
+      y + 50 * scale + pawOffset,
+      1.5 * scale,
+      0,
+      Math.PI * 2
+    );
+    ctx.arc(
+      x + 17 * scale,
+      y + 50 * scale + pawOffset,
+      1.5 * scale,
+      0,
+      Math.PI * 2
+    );
+    ctx.arc(
+      x + 20 * scale,
+      y + 50 * scale + pawOffset,
+      1.5 * scale,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
     // Right paw pads
     ctx.beginPath();
-    ctx.arc(x + 40 * scale, y + 50 * scale - pawOffset, 1.5 * scale, 0, Math.PI * 2);
-    ctx.arc(x + 43 * scale, y + 50 * scale - pawOffset, 1.5 * scale, 0, Math.PI * 2);
-    ctx.arc(x + 46 * scale, y + 50 * scale - pawOffset, 1.5 * scale, 0, Math.PI * 2);
+    ctx.arc(
+      x + 40 * scale,
+      y + 50 * scale - pawOffset,
+      1.5 * scale,
+      0,
+      Math.PI * 2
+    );
+    ctx.arc(
+      x + 43 * scale,
+      y + 50 * scale - pawOffset,
+      1.5 * scale,
+      0,
+      Math.PI * 2
+    );
+    ctx.arc(
+      x + 46 * scale,
+      y + 50 * scale - pawOffset,
+      1.5 * scale,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
 
     // CARTOONY KEYBOARD! (bright and fun!) - SCALED!
@@ -1124,10 +1418,16 @@ class Cat {
     let keyboardBorder = "#ffb3e6";
     let keyboardInner = "#ff1493";
     let keyColors = [
-      "#ff6b6b", "#4ecdc4", "#ffe66d", "#a8e6cf",
-      "#ffa07a", "#b19cd9", "#ff6b9d", "#6bcf7f",
+      "#ff6b6b",
+      "#4ecdc4",
+      "#ffe66d",
+      "#a8e6cf",
+      "#ffa07a",
+      "#b19cd9",
+      "#ff6b9d",
+      "#6bcf7f",
     ];
-    
+
     try {
       if (window.game && window.game.currentKeyboard) {
         const kbd = window.game.currentKeyboard;
@@ -1135,27 +1435,72 @@ class Cat {
           keyboardBase = "#0a192f";
           keyboardBorder = "#64ffda";
           keyboardInner = "#112240";
-          keyColors = ["#64ffda", "#00d9ff", "#0099ff", "#0066ff", "#64ffda", "#00d9ff", "#0099ff", "#0066ff"];
+          keyColors = [
+            "#64ffda",
+            "#00d9ff",
+            "#0099ff",
+            "#0066ff",
+            "#64ffda",
+            "#00d9ff",
+            "#0099ff",
+            "#0066ff",
+          ];
         } else if (kbd === "neon") {
           keyboardBase = "#0d0d0d";
           keyboardBorder = "#39ff14";
           keyboardInner = "#1a1a1a";
-          keyColors = ["#39ff14", "#00ff00", "#adff2f", "#7fff00", "#39ff14", "#00ff00", "#adff2f", "#7fff00"];
+          keyColors = [
+            "#39ff14",
+            "#00ff00",
+            "#adff2f",
+            "#7fff00",
+            "#39ff14",
+            "#00ff00",
+            "#adff2f",
+            "#7fff00",
+          ];
         } else if (kbd === "pastel") {
           keyboardBase = "#ffccf9";
           keyboardBorder = "#fff5ba";
           keyboardInner = "#ffd6ff";
-          keyColors = ["#ffadad", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff"];
+          keyColors = [
+            "#ffadad",
+            "#ffd6a5",
+            "#fdffb6",
+            "#caffbf",
+            "#9bf6ff",
+            "#a0c4ff",
+            "#bdb2ff",
+            "#ffc6ff",
+          ];
         } else if (kbd === "galaxy") {
           keyboardBase = "#1a0033";
           keyboardBorder = "#9d00ff";
           keyboardInner = "#4d0099";
-          keyColors = ["#9d00ff", "#b300ff", "#cc00ff", "#e600ff", "#ff00ff", "#cc00ff", "#b300ff", "#9d00ff"];
+          keyColors = [
+            "#9d00ff",
+            "#b300ff",
+            "#cc00ff",
+            "#e600ff",
+            "#ff00ff",
+            "#cc00ff",
+            "#b300ff",
+            "#9d00ff",
+          ];
         } else if (kbd === "fire") {
           keyboardBase = "#8b0000";
           keyboardBorder = "#ff4500";
           keyboardInner = "#b22222";
-          keyColors = ["#ff6347", "#ff4500", "#ff8c00", "#ffa500", "#ff6347", "#ff4500", "#ff8c00", "#ffa500"];
+          keyColors = [
+            "#ff6347",
+            "#ff4500",
+            "#ff8c00",
+            "#ffa500",
+            "#ff6347",
+            "#ff4500",
+            "#ff8c00",
+            "#ffa500",
+          ];
         }
       }
     } catch (e) {
@@ -1384,18 +1729,42 @@ class Cat {
         // BIG CUTE EYES - circular and shiny
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(headCenterX - 10 * scale, headCenterY + 1 * scale + breathe, 7 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX - 10 * scale,
+          headCenterY + 1 * scale + breathe,
+          7 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(headCenterX + 10 * scale, headCenterY + 1 * scale + breathe, 7 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX + 10 * scale,
+          headCenterY + 1 * scale + breathe,
+          7 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
 
         // Pupils - big and sparkly (clamped to stay within eyes when glasses are on)
         const glowIntensity = this.animationState === "typing" ? 1 : 0.7;
-        const pupilLeftX = Math.max(headCenterX - 12 * scale, Math.min(headCenterX - 6 * scale, headCenterX - 9 * scale));
-        const pupilRightX = Math.max(headCenterX + 7 * scale, Math.min(headCenterX + 13 * scale, headCenterX + 11 * scale));
-        const pupilY = Math.max(headCenterY - 2 * scale + breathe, Math.min(headCenterY + 5 * scale + breathe, headCenterY + 2 * scale + breathe));
-        
+        const pupilLeftX = Math.max(
+          headCenterX - 12 * scale,
+          Math.min(headCenterX - 6 * scale, headCenterX - 9 * scale)
+        );
+        const pupilRightX = Math.max(
+          headCenterX + 7 * scale,
+          Math.min(headCenterX + 13 * scale, headCenterX + 11 * scale)
+        );
+        const pupilY = Math.max(
+          headCenterY - 2 * scale + breathe,
+          Math.min(
+            headCenterY + 5 * scale + breathe,
+            headCenterY + 2 * scale + breathe
+          )
+        );
+
         ctx.fillStyle = `rgba(88, 28, 135, ${glowIntensity})`;
         ctx.beginPath();
         ctx.arc(pupilLeftX, pupilY, 4 * scale, 0, Math.PI * 2);
@@ -1407,10 +1776,34 @@ class Cat {
         // Eye shine - super cute sparkles! (also clamped)
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(headCenterX - 11 * scale, Math.max(headCenterY - 5 * scale + breathe, Math.min(headCenterY + 3 * scale + breathe, headCenterY - 1 * scale + breathe)), 2.5 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX - 11 * scale,
+          Math.max(
+            headCenterY - 5 * scale + breathe,
+            Math.min(
+              headCenterY + 3 * scale + breathe,
+              headCenterY - 1 * scale + breathe
+            )
+          ),
+          2.5 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(headCenterX + 9 * scale, Math.max(headCenterY - 5 * scale + breathe, Math.min(headCenterY + 3 * scale + breathe, headCenterY - 1 * scale + breathe)), 2.5 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX + 9 * scale,
+          Math.max(
+            headCenterY - 5 * scale + breathe,
+            Math.min(
+              headCenterY + 3 * scale + breathe,
+              headCenterY - 1 * scale + breathe
+            )
+          ),
+          2.5 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
 
         if (this.animationState === "typing") {
@@ -1418,10 +1811,22 @@ class Cat {
           ctx.shadowColor = "#ff00ff";
           ctx.shadowBlur = 10;
           ctx.beginPath();
-          ctx.arc(headCenterX - 9 * scale, headCenterY + 2 * scale + breathe, 4 * scale, 0, Math.PI * 2);
+          ctx.arc(
+            headCenterX - 9 * scale,
+            headCenterY + 2 * scale + breathe,
+            4 * scale,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(headCenterX + 11 * scale, headCenterY + 2 * scale + breathe, 4 * scale, 0, Math.PI * 2);
+          ctx.arc(
+            headCenterX + 11 * scale,
+            headCenterY + 2 * scale + breathe,
+            4 * scale,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
           ctx.shadowBlur = 0;
         }
@@ -1431,7 +1836,13 @@ class Cat {
         ctx.lineWidth = 2 * scale;
         ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(headCenterX, headCenterY + 12 * scale + breathe, 6 * scale, 0.2, Math.PI - 0.2);
+        ctx.arc(
+          headCenterX,
+          headCenterY + 12 * scale + breathe,
+          6 * scale,
+          0.2,
+          Math.PI - 0.2
+        );
         ctx.stroke();
         break;
 
@@ -1442,10 +1853,22 @@ class Cat {
         // Big round happy eyes
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.arc(headCenterX - 10 * scale, headCenterY + breathe, 8 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX - 10 * scale,
+          headCenterY + breathe,
+          8 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(headCenterX + 10 * scale, headCenterY + breathe, 8 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX + 10 * scale,
+          headCenterY + breathe,
+          8 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
 
         // Star-shaped pupils (kawaii style!)
@@ -1496,10 +1919,22 @@ class Cat {
         // BIG HAPPY SMILE with rosy cheeks!
         ctx.fillStyle = "rgba(255, 182, 193, 0.8)";
         ctx.beginPath();
-        ctx.arc(headCenterX - 16 * scale, headCenterY + 8 * scale + breathe, 4 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX - 16 * scale,
+          headCenterY + 8 * scale + breathe,
+          4 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
         ctx.beginPath();
-        ctx.arc(headCenterX + 16 * scale, headCenterY + 8 * scale + breathe, 4 * scale, 0, Math.PI * 2);
+        ctx.arc(
+          headCenterX + 16 * scale,
+          headCenterY + 8 * scale + breathe,
+          4 * scale,
+          0,
+          Math.PI * 2
+        );
         ctx.fill();
 
         // Wide curved smile
@@ -1507,7 +1942,13 @@ class Cat {
         ctx.lineWidth = 3 * scale;
         ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(headCenterX, headCenterY + 13 * scale + breathe, 10 * scale, 0.1, Math.PI - 0.1);
+        ctx.arc(
+          headCenterX,
+          headCenterY + 13 * scale + breathe,
+          10 * scale,
+          0.1,
+          Math.PI - 0.1
+        );
         ctx.stroke();
         break;
 
@@ -1837,12 +2278,12 @@ class Boss {
     this.minions = [];
     this.lastMinionSpawn = 0;
     this.minionSpawnInterval = 5000; // Spawn minion every 5 seconds
-    
+
     // Boss 3 (Word Demon) shoots rockets
     this.rockets = [];
     this.lastRocketShoot = 0;
     this.rocketShootInterval = 4000; // Shoot rocket every 4 seconds
-    
+
     // Boss 4 (Ultimate Boss) charges laser
     this.laserCharging = false;
     this.laserChargeTime = 0;
@@ -1890,11 +2331,11 @@ class Boss {
       this.x += (this.dirX * this.speed * deltaTime) / 16;
       this.y += (this.dirY * this.speed * deltaTime) / 16;
     }
-    
+
     // Boss 2 (Spell Weaver) - Teleports and spawns minions
     if (this.bossIndex === 1) {
       const now = Date.now();
-      
+
       // Teleport every 6 seconds
       if (!this.lastTeleport) this.lastTeleport = now;
       if (now - this.lastTeleport > 6000) {
@@ -1906,46 +2347,53 @@ class Boss {
           setTimeout(() => this.spawnMinion(), i * 300);
         }
       }
-      
+
       // Update minions
-      this.minions.forEach(minion => minion.update(deltaTime));
-      this.minions = this.minions.filter(minion => minion.health > 0 && !minion.isOffScreen());
+      this.minions.forEach((minion) => minion.update(deltaTime));
+      this.minions = this.minions.filter(
+        (minion) => minion.health > 0 && !minion.isOffScreen()
+      );
     }
-    
+
     // Boss 3 (Word Demon) - Moves toward center and shoots rockets
     if (this.bossIndex === 2) {
       this.x += (this.dirX * this.speed * deltaTime) / 16;
       this.y += (this.dirY * this.speed * deltaTime) / 16;
-      
+
       const now = Date.now();
       if (now - this.lastRocketShoot > this.rocketShootInterval) {
         this.shootRocket();
         this.lastRocketShoot = now;
       }
-      
+
       // Update rockets
-      this.rockets.forEach(rocket => rocket.update(deltaTime));
-      this.rockets = this.rockets.filter(rocket => rocket.health > 0 && !rocket.isOffScreen());
+      this.rockets.forEach((rocket) => rocket.update(deltaTime));
+      this.rockets = this.rockets.filter(
+        (rocket) => rocket.health > 0 && !rocket.isOffScreen()
+      );
     }
-    
+
     // Boss 4 - charges laser attack that must be interrupted by typing
     if (this.bossIndex === 3) {
       this.x += (this.dirX * this.speed * deltaTime) / 16;
       this.y += (this.dirY * this.speed * deltaTime) / 16;
-      
+
       const now = Date.now();
-      
+
       // Start charging laser if not on cooldown and not already charging
-      if (!this.laserCharging && now - this.lastLaserCharge > this.laserCooldown) {
+      if (
+        !this.laserCharging &&
+        now - this.lastLaserCharge > this.laserCooldown
+      ) {
         this.laserCharging = true;
         this.laserChargeTime = 0;
         console.log("ULTIMATE BOSS: LASER CHARGING!");
       }
-      
+
       // Update laser charge
       if (this.laserCharging) {
         this.laserChargeTime += deltaTime;
-        
+
         // If fully charged, fire laser!
         if (this.laserChargeTime >= this.laserChargeMax) {
           this.fireLaser();
@@ -1955,7 +2403,7 @@ class Boss {
         }
       }
     }
-    
+
     this.animationFrame += deltaTime / 50;
   }
 
@@ -1963,28 +2411,39 @@ class Boss {
     // Teleport to a random position on screen (but not too close to center)
     const margin = 150;
     const minDistFromCenter = 200;
-    
+
     let newX, newY;
     do {
       newX = margin + Math.random() * (CONFIG.canvas.width - margin * 2);
       newY = margin + Math.random() * (CONFIG.canvas.height - margin * 2);
-      
+
       const centerX = CONFIG.canvas.width / 2;
       const centerY = CONFIG.canvas.height / 2;
-      const distFromCenter = Math.sqrt(Math.pow(newX - centerX, 2) + Math.pow(newY - centerY, 2));
-      
+      const distFromCenter = Math.sqrt(
+        Math.pow(newX - centerX, 2) + Math.pow(newY - centerY, 2)
+      );
+
       if (distFromCenter >= minDistFromCenter) break;
     } while (true);
-    
+
     this.x = newX;
     this.y = newY;
   }
 
   spawnMinion() {
     // Create a small enemy minion with short words
-    const minionWords = ['cat', 'dog', 'bat', 'rat', 'fox', 'owl', 'bee', 'ant'];
+    const minionWords = [
+      "cat",
+      "dog",
+      "bat",
+      "rat",
+      "fox",
+      "owl",
+      "bee",
+      "ant",
+    ];
     const word = minionWords[Math.floor(Math.random() * minionWords.length)];
-    
+
     const minion = {
       x: this.x + (Math.random() - 0.5) * 100,
       y: this.y + (Math.random() - 0.5) * 100,
@@ -1995,9 +2454,9 @@ class Boss {
       size: 30,
       speed: 0.5,
       targeted: false,
-      color: '#9370db', // Purple minion
-      
-      update: function(deltaTime) {
+      color: "#9370db", // Purple minion
+
+      update: function (deltaTime) {
         // Move toward cat
         try {
           const cat = window.game?.cat;
@@ -2005,16 +2464,16 @@ class Boss {
             const dx = cat.x - this.x;
             const dy = cat.y - this.y;
             const distance = Math.sqrt(dx * dx + dy * dy);
-            this.x += (dx / distance) * this.speed * deltaTime / 16;
-            this.y += (dy / distance) * this.speed * deltaTime / 16;
+            this.x += ((dx / distance) * this.speed * deltaTime) / 16;
+            this.y += ((dy / distance) * this.speed * deltaTime) / 16;
           }
         } catch (e) {
           // Fallback movement
-          this.y += this.speed * deltaTime / 16;
+          this.y += (this.speed * deltaTime) / 16;
         }
       },
-      
-      draw: function(ctx) {
+
+      draw: function (ctx) {
         // Draw minion
         ctx.fillStyle = this.color;
         ctx.shadowColor = this.color;
@@ -2023,37 +2482,49 @@ class Boss {
         ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
-        
+
         // Border if targeted
         if (this.targeted) {
-          ctx.strokeStyle = '#ffff00';
+          ctx.strokeStyle = "#ffff00";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(this.x, this.y, this.size / 2, 0, Math.PI * 2);
           ctx.stroke();
         }
-        
+
         // Draw word
         ctx.font = '12px "Press Start 2P"';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+
         const typedPart = this.word.substring(0, this.typedIndex);
         const remainingPart = this.word.substring(this.typedIndex);
-        
-        ctx.fillStyle = '#00ff00';
-        ctx.fillText(typedPart, this.x - ctx.measureText(remainingPart).width / 2, this.y + this.size / 2 + 5);
-        
-        ctx.fillStyle = this.targeted ? '#ffff00' : '#ffffff';
-        ctx.fillText(remainingPart, this.x + ctx.measureText(typedPart).width / 2, this.y + this.size / 2 + 5);
+
+        ctx.fillStyle = "#00ff00";
+        ctx.fillText(
+          typedPart,
+          this.x - ctx.measureText(remainingPart).width / 2,
+          this.y + this.size / 2 + 5
+        );
+
+        ctx.fillStyle = this.targeted ? "#ffff00" : "#ffffff";
+        ctx.fillText(
+          remainingPart,
+          this.x + ctx.measureText(typedPart).width / 2,
+          this.y + this.size / 2 + 5
+        );
       },
-      
-      isOffScreen: function() {
-        return this.x < -50 || this.x > CONFIG.canvas.width + 50 || 
-               this.y < -50 || this.y > CONFIG.canvas.height + 50;
-      }
+
+      isOffScreen: function () {
+        return (
+          this.x < -50 ||
+          this.x > CONFIG.canvas.width + 50 ||
+          this.y < -50 ||
+          this.y > CONFIG.canvas.height + 50
+        );
+      },
     };
-    
+
     this.minions.push(minion);
   }
 
@@ -2061,7 +2532,7 @@ class Boss {
     // Create a rocket projectile aimed at the cat
     let targetX = CONFIG.canvas.width / 2;
     let targetY = CONFIG.canvas.height / 2;
-    
+
     try {
       const cat = window.game?.cat;
       if (cat) {
@@ -2071,14 +2542,14 @@ class Boss {
     } catch (e) {
       // Use default target
     }
-    
+
     const dx = targetX - this.x;
     const dy = targetY - this.y;
     const distance = Math.sqrt(dx * dx + dy * dy);
-    
-    const rocketWords = ['fire', 'boom', 'blast', 'burn', 'heat', 'flame'];
+
+    const rocketWords = ["fire", "boom", "blast", "burn", "heat", "flame"];
     const word = rocketWords[Math.floor(Math.random() * rocketWords.length)];
-    
+
     const rocket = {
       x: this.x,
       y: this.y,
@@ -2091,19 +2562,19 @@ class Boss {
       dirX: dx / distance,
       dirY: dy / distance,
       targeted: false,
-      color: '#ff4500', // Orange-red rocket
+      color: "#ff4500", // Orange-red rocket
       rotation: Math.atan2(dy, dx),
-      
-      update: function(deltaTime) {
-        this.x += this.dirX * this.speed * deltaTime / 16;
-        this.y += this.dirY * this.speed * deltaTime / 16;
+
+      update: function (deltaTime) {
+        this.x += (this.dirX * this.speed * deltaTime) / 16;
+        this.y += (this.dirY * this.speed * deltaTime) / 16;
       },
-      
-      draw: function(ctx) {
+
+      draw: function (ctx) {
         ctx.save();
         ctx.translate(this.x, this.y);
         ctx.rotate(this.rotation);
-        
+
         // Draw rocket body
         ctx.fillStyle = this.color;
         ctx.shadowColor = this.color;
@@ -2115,16 +2586,16 @@ class Boss {
         ctx.closePath();
         ctx.fill();
         ctx.shadowBlur = 0;
-        
+
         // Rocket flame
-        ctx.fillStyle = '#ffff00';
+        ctx.fillStyle = "#ffff00";
         ctx.beginPath();
         ctx.arc(-10, 0, 5, 0, Math.PI * 2);
         ctx.fill();
-        
+
         // Border if targeted
         if (this.targeted) {
-          ctx.strokeStyle = '#ffff00';
+          ctx.strokeStyle = "#ffff00";
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(15, 0);
@@ -2133,40 +2604,52 @@ class Boss {
           ctx.closePath();
           ctx.stroke();
         }
-        
+
         ctx.restore();
-        
+
         // Draw word above rocket
         ctx.font = '12px "Press Start 2P"';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+
         const typedPart = this.word.substring(0, this.typedIndex);
         const remainingPart = this.word.substring(this.typedIndex);
-        
-        ctx.fillStyle = '#00ff00';
-        ctx.fillText(typedPart, this.x - ctx.measureText(remainingPart).width / 2, this.y - 15);
-        
-        ctx.fillStyle = this.targeted ? '#ffff00' : '#ffffff';
-        ctx.fillText(remainingPart, this.x + ctx.measureText(typedPart).width / 2, this.y - 15);
+
+        ctx.fillStyle = "#00ff00";
+        ctx.fillText(
+          typedPart,
+          this.x - ctx.measureText(remainingPart).width / 2,
+          this.y - 15
+        );
+
+        ctx.fillStyle = this.targeted ? "#ffff00" : "#ffffff";
+        ctx.fillText(
+          remainingPart,
+          this.x + ctx.measureText(typedPart).width / 2,
+          this.y - 15
+        );
       },
-      
-      isOffScreen: function() {
-        return this.x < -50 || this.x > CONFIG.canvas.width + 50 || 
-               this.y < -50 || this.y > CONFIG.canvas.height + 50;
-      }
+
+      isOffScreen: function () {
+        return (
+          this.x < -50 ||
+          this.x > CONFIG.canvas.width + 50 ||
+          this.y < -50 ||
+          this.y > CONFIG.canvas.height + 50
+        );
+      },
     };
-    
+
     this.rockets.push(rocket);
   }
 
   fireLaser() {
     console.log("ULTIMATE BOSS: FIRING LASER!");
-    
+
     // Get cat position
     let catX = CONFIG.canvas.width / 2;
     let catY = CONFIG.canvas.height / 2;
-    
+
     try {
       const cat = window.game?.cat;
       if (cat) {
@@ -2180,16 +2663,22 @@ class Boss {
     } catch (e) {
       console.error("Laser hit error:", e);
     }
-    
+
     // Create visual laser beam effect
     try {
-      const explosion = new SpellEffect("explosion", this.x, this.y, catX, catY);
+      const explosion = new SpellEffect(
+        "explosion",
+        this.x,
+        this.y,
+        catX,
+        catY
+      );
       window.game.spellEffects.push(explosion);
     } catch (e) {
       // Silent fail for visual
     }
   }
-  
+
   interruptLaser() {
     if (this.laserCharging) {
       console.log("LASER INTERRUPTED!");
@@ -2204,12 +2693,12 @@ class Boss {
   draw(ctx) {
     // Draw minions first (behind boss)
     if (this.bossIndex === 1) {
-      this.minions.forEach(minion => minion.draw(ctx));
+      this.minions.forEach((minion) => minion.draw(ctx));
     }
-    
+
     // Draw rockets
     if (this.bossIndex === 2) {
-      this.rockets.forEach(rocket => rocket.draw(ctx));
+      this.rockets.forEach((rocket) => rocket.draw(ctx));
     }
 
     // Use custom draw based on boss type
@@ -2240,7 +2729,7 @@ class Boss {
     // Shadow aura
     ctx.shadowColor = "#8b0000";
     ctx.shadowBlur = 40 + pulse;
-    
+
     // Main shadow body - wispy and dark
     ctx.fillStyle = "#1a0000";
     ctx.beginPath();
@@ -2441,34 +2930,34 @@ class Boss {
     for (let r = 0; r < ringCount; r++) {
       const ringRadius = size / 2 + r * 25;
       const rotation = this.animationFrame * 0.1 * (r % 2 === 0 ? 1 : -1);
-      
+
       ctx.strokeStyle = `rgba(255, ${100 - r * 30}, 0, ${0.8 - r * 0.2})`;
       ctx.lineWidth = 8 - r * 2;
       ctx.beginPath();
-      
+
       for (let i = 0; i < 6; i++) {
         const angle = (i * Math.PI * 2) / 6 + rotation;
         const x1 = x + Math.cos(angle) * ringRadius;
         const y1 = y + Math.sin(angle) * ringRadius;
-        
+
         if (i === 0) ctx.moveTo(x1, y1);
         else ctx.lineTo(x1, y1);
       }
       ctx.closePath();
       ctx.stroke();
-      
+
       // Eyes on the rings
       for (let i = 0; i < 6; i++) {
         const angle = (i * Math.PI * 2) / 6 + rotation;
         const eyeX = x + Math.cos(angle) * ringRadius;
         const eyeY = y + Math.sin(angle) * ringRadius;
-        
+
         // Eye socket
         ctx.fillStyle = "#000000";
         ctx.beginPath();
         ctx.arc(eyeX, eyeY, 8, 0, Math.PI * 2);
         ctx.fill();
-        
+
         // Glowing pupil
         ctx.shadowBlur = 15;
         ctx.fillStyle = "#ff0000";
@@ -2493,24 +2982,25 @@ class Boss {
     // Multiple eyes on the core (biblically accurate - BE NOT AFRAID)
     const coreEyeCount = 12;
     for (let i = 0; i < coreEyeCount; i++) {
-      const angle = (i * Math.PI * 2) / coreEyeCount + this.animationFrame * 0.05;
+      const angle =
+        (i * Math.PI * 2) / coreEyeCount + this.animationFrame * 0.05;
       const eyeRadius = size / 4;
       const eyeX = x + Math.cos(angle) * eyeRadius;
       const eyeY = y + Math.sin(angle) * eyeRadius;
-      
+
       // Eye white
       ctx.shadowBlur = 0;
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
       ctx.ellipse(eyeX, eyeY, 6, 8, angle, 0, Math.PI * 2);
       ctx.fill();
-      
+
       // Pupil looking at center
       ctx.fillStyle = "#000000";
       ctx.beginPath();
       ctx.arc(eyeX, eyeY, 3, 0, Math.PI * 2);
       ctx.fill();
-      
+
       // Red glow
       ctx.shadowBlur = 10;
       ctx.shadowColor = "#ff0000";
@@ -2525,7 +3015,7 @@ class Boss {
     ctx.fillStyle = "#1a0000";
     ctx.strokeStyle = "#000000";
     ctx.lineWidth = 4;
-    
+
     // Left wing - larger and more bat-like
     ctx.beginPath();
     ctx.moveTo(x - 40, y);
@@ -2535,7 +3025,7 @@ class Boss {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    
+
     // Wing veins
     ctx.strokeStyle = "#ff0000";
     ctx.lineWidth = 2;
@@ -2545,7 +3035,7 @@ class Boss {
     ctx.moveTo(x - 40, y + 10);
     ctx.lineTo(x - 80, y);
     ctx.stroke();
-    
+
     // Right wing
     ctx.fillStyle = "#1a0000";
     ctx.strokeStyle = "#000000";
@@ -2558,7 +3048,7 @@ class Boss {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    
+
     // Wing veins
     ctx.strokeStyle = "#ff0000";
     ctx.lineWidth = 2;
@@ -2573,7 +3063,7 @@ class Boss {
     ctx.fillStyle = "#000000";
     ctx.strokeStyle = "#ff0000";
     ctx.lineWidth = 2;
-    
+
     // Left horn - twisted
     ctx.beginPath();
     ctx.moveTo(x - 20, y - size / 3);
@@ -2583,7 +3073,7 @@ class Boss {
     ctx.closePath();
     ctx.fill();
     ctx.stroke();
-    
+
     // Right horn - twisted
     ctx.beginPath();
     ctx.moveTo(x + 20, y - size / 3);
@@ -2597,12 +3087,20 @@ class Boss {
     // Hellfire particles
     for (let i = 0; i < 12; i++) {
       const angle = (i * Math.PI * 2) / 12 + this.animationFrame * 0.15;
-      const flameRadius = size / 2 + 45 + Math.sin(this.animationFrame * 0.3 + i) * 15;
+      const flameRadius =
+        size / 2 + 45 + Math.sin(this.animationFrame * 0.3 + i) * 15;
       const flameX = x + Math.cos(angle) * flameRadius;
       const flameY = y + Math.sin(angle) * flameRadius;
       const flameSize = 18 + Math.sin(this.animationFrame * 0.4 + i) * 8;
 
-      const flameGradient = ctx.createRadialGradient(flameX, flameY, 0, flameX, flameY, flameSize);
+      const flameGradient = ctx.createRadialGradient(
+        flameX,
+        flameY,
+        0,
+        flameX,
+        flameY,
+        flameSize
+      );
       flameGradient.addColorStop(0, "#ffffff");
       flameGradient.addColorStop(0.3, "#ffff00");
       flameGradient.addColorStop(0.6, "#ff6600");
@@ -2639,7 +3137,12 @@ class Boss {
     ctx.shadowBlur = 30;
 
     // Robot body - metallic
-    const gradient = ctx.createLinearGradient(x - size / 2, y - size / 2, x + size / 2, y + size / 2);
+    const gradient = ctx.createLinearGradient(
+      x - size / 2,
+      y - size / 2,
+      x + size / 2,
+      y + size / 2
+    );
     gradient.addColorStop(0, "#666666");
     gradient.addColorStop(0.5, "#999999");
     gradient.addColorStop(1, "#333333");
@@ -2682,7 +3185,7 @@ class Boss {
     // Visor - scanning eyes
     ctx.fillStyle = "#000000";
     ctx.fillRect(x - 35, y - size / 2 - 5, 70, 20);
-    
+
     // Scanning effect
     const scanX = x - 35 + (scan / 100) * 70;
     const scanGradient = ctx.createLinearGradient(scanX - 20, 0, scanX + 20, 0);
@@ -2743,30 +3246,32 @@ class Boss {
       ctx.fillRect(dotX - 2, dotY - 6, 4, 12);
       ctx.fillRect(dotX - 6, dotY - 2, 12, 4);
     }
-    
+
     // LASER CHARGING VISUAL
     if (this.laserCharging) {
       const chargePercent = this.laserChargeTime / this.laserChargeMax;
-      
+
       // Pulsing warning glow
       ctx.shadowBlur = 40 * chargePercent;
       ctx.shadowColor = "#ff0000";
-      
+
       // Charging core
       ctx.fillStyle = `rgba(255, 0, 0, ${chargePercent})`;
       ctx.beginPath();
       ctx.arc(x, y, 20 + chargePercent * 30, 0, Math.PI * 2);
       ctx.fill();
-      
+
       // Warning rings
       for (let i = 0; i < 3; i++) {
-        ctx.strokeStyle = `rgba(255, ${255 * (1 - chargePercent)}, 0, ${1 - i * 0.3})`;
+        ctx.strokeStyle = `rgba(255, ${255 * (1 - chargePercent)}, 0, ${
+          1 - i * 0.3
+        })`;
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.arc(x, y, 30 + i * 20 + chargePercent * 20, 0, Math.PI * 2);
         ctx.stroke();
       }
-      
+
       // Charging text
       ctx.shadowBlur = 0;
       ctx.font = '16px "Press Start 2P"';
@@ -2936,7 +3441,7 @@ class Enemy {
     // Enemy body - cute blob shape with shiny gradient!
     const radius = this.size / 2;
     const bounce = Math.sin(this.animationFrame * 0.1) * 2;
-    
+
     // Main body - squished circle for blob effect
     ctx.beginPath();
     ctx.ellipse(
@@ -2948,26 +3453,26 @@ class Enemy {
       0,
       Math.PI * 2
     );
-    
+
     // Shiny gradient effect (lighter on top-left for 3D look)
     const gradient = ctx.createRadialGradient(
-      this.x - radius * 0.3, 
-      this.y - radius * 0.3 + bounce, 
+      this.x - radius * 0.3,
+      this.y - radius * 0.3 + bounce,
       0,
-      this.x, 
-      this.y + bounce, 
+      this.x,
+      this.y + bounce,
       radius
     );
-    gradient.addColorStop(0, this.type.color + 'dd');  // Bright highlight
-    gradient.addColorStop(0.4, this.type.color);         // Original color
-    gradient.addColorStop(1, this.type.color + '99');    // Darker edge
+    gradient.addColorStop(0, this.type.color + "dd"); // Bright highlight
+    gradient.addColorStop(0.4, this.type.color); // Original color
+    gradient.addColorStop(1, this.type.color + "99"); // Darker edge
     ctx.fillStyle = gradient;
     ctx.fill();
 
     // NO BLACK BORDER - enemies float freely!
     // Add subtle glow outline instead
     if (!this.targeted) {
-      ctx.strokeStyle = this.type.color + '88';
+      ctx.strokeStyle = this.type.color + "88";
       ctx.lineWidth = 2;
       ctx.stroke();
     }
@@ -2975,9 +3480,9 @@ class Enemy {
     // Cute kawaii eyes!
     const eyeOffsetX = radius * 0.35;
     const eyeY = this.y - radius * 0.2 + bounce;
-    
+
     const eyeBlink = Math.sin(this.animationFrame * 0.05) > 0.95 ? 0 : 1;
-    
+
     if (eyeBlink > 0) {
       // Left eye
       ctx.fillStyle = "#000000";
@@ -2992,7 +3497,7 @@ class Enemy {
         Math.PI * 2
       );
       ctx.fill();
-      
+
       // Eye shine
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
@@ -3018,7 +3523,7 @@ class Enemy {
         Math.PI * 2
       );
       ctx.fill();
-      
+
       // Eye shine
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
@@ -3064,37 +3569,65 @@ class Enemy {
     if (this.type === ENEMY_TYPES.IMP || this.type === ENEMY_TYPES.BOMB) {
       // Cute little antenna with bobbles
       ctx.fillStyle = this.type.color;
-      ctx.strokeStyle = this.type.color + '66';
+      ctx.strokeStyle = this.type.color + "66";
       ctx.lineWidth = 2;
-      
+
       // Left antenna
       ctx.beginPath();
       ctx.moveTo(this.x - radius * 0.3, this.y - radius * 0.5 + bounce);
       ctx.lineTo(this.x - radius * 0.4, this.y - radius * 0.85 + bounce);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(this.x - radius * 0.4, this.y - radius * 0.85 + bounce, radius * 0.12, 0, Math.PI * 2);
+      ctx.arc(
+        this.x - radius * 0.4,
+        this.y - radius * 0.85 + bounce,
+        radius * 0.12,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
       ctx.stroke();
-      
+
       // Right antenna
       ctx.beginPath();
       ctx.moveTo(this.x + radius * 0.3, this.y - radius * 0.5 + bounce);
       ctx.lineTo(this.x + radius * 0.4, this.y - radius * 0.85 + bounce);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(this.x + radius * 0.4, this.y - radius * 0.85 + bounce, radius * 0.12, 0, Math.PI * 2);
+      ctx.arc(
+        this.x + radius * 0.4,
+        this.y - radius * 0.85 + bounce,
+        radius * 0.12,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
       ctx.stroke();
     }
-    
+
     // Cute cheek blush!
     ctx.fillStyle = "rgba(255, 182, 193, 0.6)";
     ctx.beginPath();
-    ctx.ellipse(this.x - radius * 0.55, this.y + radius * 0.1 + bounce, radius * 0.15, radius * 0.12, 0, 0, Math.PI * 2);
+    ctx.ellipse(
+      this.x - radius * 0.55,
+      this.y + radius * 0.1 + bounce,
+      radius * 0.15,
+      radius * 0.12,
+      0,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(this.x + radius * 0.55, this.y + radius * 0.1 + bounce, radius * 0.15, radius * 0.12, 0, 0, Math.PI * 2);
+    ctx.ellipse(
+      this.x + radius * 0.55,
+      this.y + radius * 0.1 + bounce,
+      radius * 0.15,
+      radius * 0.12,
+      0,
+      0,
+      Math.PI * 2
+    );
     ctx.fill();
 
     // Draw word
@@ -3121,11 +3654,11 @@ class Enemy {
     ctx.fillStyle = this.type.color;
     const radius = this.size / 2;
     const bounce = Math.sin(this.animationFrame * 0.1) * 3;
-    
+
     // Main body - wavy irregular shape (stylized but not too complex)
     ctx.save();
     ctx.translate(this.x, this.y + bounce);
-    
+
     // Draw wavy shape
     ctx.beginPath();
     const points = 12;
@@ -3136,18 +3669,25 @@ class Enemy {
       ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
     }
     ctx.closePath();
-    
+
     // Gradient for depth - darker, more mysterious
-    const gradient = ctx.createRadialGradient(0, -radius * 0.3, radius * 0.2, 0, 0, radius);
-    gradient.addColorStop(0, this.type.color + 'ee');  // Bright spot
-    gradient.addColorStop(0.6, this.type.color);         // Original color
-    gradient.addColorStop(1, this.type.color + '66');    // Darker edge
+    const gradient = ctx.createRadialGradient(
+      0,
+      -radius * 0.3,
+      radius * 0.2,
+      0,
+      0,
+      radius
+    );
+    gradient.addColorStop(0, this.type.color + "ee"); // Bright spot
+    gradient.addColorStop(0.6, this.type.color); // Original color
+    gradient.addColorStop(1, this.type.color + "66"); // Darker edge
     ctx.fillStyle = gradient;
     ctx.fill();
 
     // NO BLACK BORDER - subtle dark glow instead
     if (!this.targeted) {
-      ctx.strokeStyle = this.type.color + '44';
+      ctx.strokeStyle = this.type.color + "44";
       ctx.lineWidth = 2;
       ctx.stroke();
     } else {
@@ -3161,27 +3701,21 @@ class Enemy {
     // Mischievous eyes - orange/yellow instead of red!
     const eyeOffsetX = radius * 0.35;
     const eyeY = this.y - radius * 0.2 + bounce;
-    
+
     const eyeBlink = Math.sin(this.animationFrame * 0.05) > 0.96 ? 0 : 1;
-    
+
     if (eyeBlink > 0) {
       // Glowing eyes - orange/yellow (mischievous not evil)
       ctx.save();
       ctx.shadowColor = "#ff8800";
       ctx.shadowBlur = 10;
-      
+
       // Left eye - round and expressive
       ctx.fillStyle = "#ffaa00";
       ctx.beginPath();
-      ctx.arc(
-        this.x - eyeOffsetX,
-        eyeY,
-        radius * 0.22,
-        0,
-        Math.PI * 2
-      );
+      ctx.arc(this.x - eyeOffsetX, eyeY, radius * 0.22, 0, Math.PI * 2);
       ctx.fill();
-      
+
       // Pupil - round, not slit (less scary)
       ctx.fillStyle = "#000000";
       ctx.beginPath();
@@ -3193,7 +3727,7 @@ class Enemy {
         Math.PI * 2
       );
       ctx.fill();
-      
+
       // Eye shine - playful
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
@@ -3209,15 +3743,9 @@ class Enemy {
       // Right eye - round and expressive
       ctx.fillStyle = "#ffaa00";
       ctx.beginPath();
-      ctx.arc(
-        this.x + eyeOffsetX,
-        eyeY,
-        radius * 0.22,
-        0,
-        Math.PI * 2
-      );
+      ctx.arc(this.x + eyeOffsetX, eyeY, radius * 0.22, 0, Math.PI * 2);
       ctx.fill();
-      
+
       // Pupil - round
       ctx.fillStyle = "#000000";
       ctx.beginPath();
@@ -3229,7 +3757,7 @@ class Enemy {
         Math.PI * 2
       );
       ctx.fill();
-      
+
       // Eye shine
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
@@ -3241,7 +3769,7 @@ class Enemy {
         Math.PI * 2
       );
       ctx.fill();
-      
+
       ctx.restore();
     } else {
       // Blink - curved lines (playful)
@@ -3249,10 +3777,24 @@ class Enemy {
       ctx.lineWidth = 3;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.arc(this.x - eyeOffsetX, eyeY, radius * 0.15, 0.3, Math.PI - 0.3, false);
+      ctx.arc(
+        this.x - eyeOffsetX,
+        eyeY,
+        radius * 0.15,
+        0.3,
+        Math.PI - 0.3,
+        false
+      );
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(this.x + eyeOffsetX, eyeY, radius * 0.15, 0.3, Math.PI - 0.3, false);
+      ctx.arc(
+        this.x + eyeOffsetX,
+        eyeY,
+        radius * 0.15,
+        0.3,
+        Math.PI - 0.3,
+        false
+      );
       ctx.stroke();
     }
 
@@ -3273,16 +3815,16 @@ class Enemy {
 
     // Mischievous grin - toothy but playful!
     const mouthY = this.y + radius * 0.25 + bounce;
-    
+
     ctx.strokeStyle = "#000000";
     ctx.lineWidth = 3;
     ctx.lineCap = "round";
-    
+
     // Curved grin
     ctx.beginPath();
     ctx.arc(this.x, mouthY, radius * 0.3, 0.2, Math.PI - 0.2, false);
     ctx.stroke();
-    
+
     // Small fangs - cute not scary!
     ctx.fillStyle = "#ffffff";
     // Left fang
@@ -3295,7 +3837,7 @@ class Enemy {
     ctx.strokeStyle = "#000000";
     ctx.lineWidth = 1.5;
     ctx.stroke();
-    
+
     // Right fang
     ctx.fillStyle = "#ffffff";
     ctx.beginPath();
@@ -3314,30 +3856,54 @@ class Enemy {
       ctx.fillStyle = this.type.color;
       ctx.strokeStyle = "#000000";
       ctx.lineWidth = 2;
-      
+
       // Left horn - rounded nub
       ctx.beginPath();
-      ctx.arc(this.x - radius * 0.4, this.y - radius * 0.7 + bounce, radius * 0.15, 0, Math.PI * 2);
+      ctx.arc(
+        this.x - radius * 0.4,
+        this.y - radius * 0.7 + bounce,
+        radius * 0.15,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
       ctx.stroke();
-      
+
       // Horn highlight
       ctx.fillStyle = "rgba(255, 200, 100, 0.6)";
       ctx.beginPath();
-      ctx.arc(this.x - radius * 0.42, this.y - radius * 0.72 + bounce, radius * 0.06, 0, Math.PI * 2);
+      ctx.arc(
+        this.x - radius * 0.42,
+        this.y - radius * 0.72 + bounce,
+        radius * 0.06,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
-      
+
       // Right horn - rounded nub
       ctx.fillStyle = this.type.color;
       ctx.beginPath();
-      ctx.arc(this.x + radius * 0.4, this.y - radius * 0.7 + bounce, radius * 0.15, 0, Math.PI * 2);
+      ctx.arc(
+        this.x + radius * 0.4,
+        this.y - radius * 0.7 + bounce,
+        radius * 0.15,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
       ctx.stroke();
-      
+
       // Horn highlight
       ctx.fillStyle = "rgba(255, 200, 100, 0.6)";
       ctx.beginPath();
-      ctx.arc(this.x + radius * 0.42, this.y - radius * 0.72 + bounce, radius * 0.06, 0, Math.PI * 2);
+      ctx.arc(
+        this.x + radius * 0.42,
+        this.y - radius * 0.72 + bounce,
+        radius * 0.06,
+        0,
+        Math.PI * 2
+      );
       ctx.fill();
     }
 
@@ -3596,22 +4162,22 @@ class Game {
     this.showHelp = false; // Help overlay
     this.helpScrollY = 0; // For scrolling help text
     this.shopScrollY = 0; // For scrolling shop text
-    
+
     // WPM tracking
     this.wpmHistory = []; // Array of {timestamp, char} objects
     this.currentWPM = 0;
-    
+
     // Cat breeds
     this.currentBreed = "orange_tabby"; // Default breed
     this.unlockedBreeds = ["orange_tabby"]; // Start with default unlocked
-    
+
     // Keyboard skins
     this.currentKeyboard = "default"; // Default keyboard
     this.unlockedKeyboards = ["default"]; // Start with default unlocked
-    
+
     // Enemy appearance style
     this.enemyStyle = "evil"; // "cute" or "evil"
-    
+
     // Cosmetics and unlocks
     this.cosmetics = [
       { id: "none", name: "Default", draw: () => {} },
@@ -3623,13 +4189,14 @@ class Game {
           const x = cat.x;
           const y = cat.y - 38 * size;
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
-          
+
           // Magical sparkles around hat!
           const sparkleTime = Date.now() / 200;
           for (let i = 0; i < 4; i++) {
             const angle = sparkleTime + (i * Math.PI * 2) / 4;
             const sparkleX = x + Math.cos(angle) * 25 * size;
-            const sparkleY = y + 8 * size + Math.sin(angle) * 15 * size + breathe;
+            const sparkleY =
+              y + 8 * size + Math.sin(angle) * 15 * size + breathe;
             ctx.fillStyle = i % 2 === 0 ? "#ffff00" : "#ff00ff";
             ctx.save();
             ctx.translate(sparkleX, sparkleY);
@@ -3638,7 +4205,7 @@ class Game {
             ctx.fillRect(-1 * size, -3 * size, 2 * size, 6 * size);
             ctx.restore();
           }
-          
+
           // Hat base with shadow
           ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
           ctx.beginPath();
@@ -3647,7 +4214,7 @@ class Game {
           ctx.lineTo(x + 22 * size, y + 26 * size + breathe);
           ctx.closePath();
           ctx.fill();
-          
+
           // Main hat - deep purple with stars!
           ctx.fillStyle = "#4b0082";
           ctx.beginPath();
@@ -3659,7 +4226,7 @@ class Game {
           ctx.strokeStyle = "#6a0dad";
           ctx.lineWidth = 2 * size;
           ctx.stroke();
-          
+
           // Magical stars on hat!
           ctx.fillStyle = "#ffd700";
           for (let i = 0; i < 3; i++) {
@@ -3677,20 +4244,33 @@ class Game {
             ctx.fill();
             ctx.restore();
           }
-          
+
           // Golden band - with gems!
           ctx.fillStyle = "#ffd700";
-          ctx.fillRect(x - 22 * size, y + 20 * size + breathe, 44 * size, 5 * size);
+          ctx.fillRect(
+            x - 22 * size,
+            y + 20 * size + breathe,
+            44 * size,
+            5 * size
+          );
           ctx.strokeStyle = "#ff8c00";
           ctx.lineWidth = 1 * size;
-          ctx.strokeRect(x - 22 * size, y + 20 * size + breathe, 44 * size, 5 * size);
-          
+          ctx.strokeRect(
+            x - 22 * size,
+            y + 20 * size + breathe,
+            44 * size,
+            5 * size
+          );
+
           // Gems on band
           const gemColors = ["#ff0000", "#00ff00", "#0000ff"];
           for (let i = 0; i < 3; i++) {
             ctx.fillStyle = gemColors[i];
             ctx.save();
-            ctx.translate(x - 12 * size + i * 12 * size, y + 22.5 * size + breathe);
+            ctx.translate(
+              x - 12 * size + i * 12 * size,
+              y + 22.5 * size + breathe
+            );
             ctx.rotate(Math.PI / 4);
             ctx.fillRect(-2 * size, -2 * size, 4 * size, 4 * size);
             ctx.restore();
@@ -3705,18 +4285,30 @@ class Game {
           const cx = cat.x;
           const cy = cat.y - 8 * size;
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
-          
+
           // Cute round glasses with shine!
           ctx.save();
-          
+
           // Frame shadow for depth
           ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
           ctx.lineWidth = 4 * size;
           ctx.beginPath();
-          ctx.arc(cx - 8 * size, cy + 1 * size + breathe, 7 * size, 0, Math.PI * 2);
-          ctx.arc(cx + 8 * size, cy + 1 * size + breathe, 7 * size, 0, Math.PI * 2);
+          ctx.arc(
+            cx - 8 * size,
+            cy + 1 * size + breathe,
+            7 * size,
+            0,
+            Math.PI * 2
+          );
+          ctx.arc(
+            cx + 8 * size,
+            cy + 1 * size + breathe,
+            7 * size,
+            0,
+            Math.PI * 2
+          );
           ctx.stroke();
-          
+
           // Glass lenses - semi-transparent blue
           ctx.fillStyle = "rgba(135, 206, 250, 0.3)";
           ctx.beginPath();
@@ -3725,7 +4317,7 @@ class Game {
           ctx.beginPath();
           ctx.arc(cx + 8 * size, cy + breathe, 7 * size, 0, Math.PI * 2);
           ctx.fill();
-          
+
           // Thick cute frame
           ctx.strokeStyle = "#000000";
           ctx.lineWidth = 3 * size;
@@ -3735,22 +4327,34 @@ class Game {
           ctx.beginPath();
           ctx.arc(cx + 8 * size, cy + breathe, 7 * size, 0, Math.PI * 2);
           ctx.stroke();
-          
+
           // Bridge
           ctx.beginPath();
           ctx.moveTo(cx - 1 * size, cy + breathe);
           ctx.lineTo(cx + 1 * size, cy + breathe);
           ctx.stroke();
-          
+
           // Anime-style lens shine!
           ctx.fillStyle = "rgba(255, 255, 255, 0.8)";
           ctx.beginPath();
-          ctx.arc(cx - 10 * size, cy - 3 * size + breathe, 2.5 * size, 0, Math.PI * 2);
+          ctx.arc(
+            cx - 10 * size,
+            cy - 3 * size + breathe,
+            2.5 * size,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(cx + 6 * size, cy - 3 * size + breathe, 2.5 * size, 0, Math.PI * 2);
+          ctx.arc(
+            cx + 6 * size,
+            cy - 3 * size + breathe,
+            2.5 * size,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
-          
+
           ctx.restore();
         },
       },
@@ -3762,8 +4366,11 @@ class Game {
           const x = cat.x;
           const y = cat.y + 8 * size;
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
-          const bounce = cat.animationState === "typing" ? Math.sin(cat.animationFrame * 0.3) * 2 * size : 0;
-          
+          const bounce =
+            cat.animationState === "typing"
+              ? Math.sin(cat.animationFrame * 0.3) * 2 * size
+              : 0;
+
           // Shadow
           ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
           ctx.beginPath();
@@ -3778,7 +4385,7 @@ class Game {
           ctx.lineTo(x + 13 * size, y + 5 * size + breathe + bounce);
           ctx.closePath();
           ctx.fill();
-          
+
           // Left bow - bright red with pattern!
           ctx.fillStyle = "#ff0000";
           ctx.beginPath();
@@ -3790,7 +4397,7 @@ class Game {
           ctx.strokeStyle = "#8b0000";
           ctx.lineWidth = 1.5 * size;
           ctx.stroke();
-          
+
           // Right bow
           ctx.fillStyle = "#ff0000";
           ctx.beginPath();
@@ -3802,26 +4409,53 @@ class Game {
           ctx.strokeStyle = "#8b0000";
           ctx.lineWidth = 1.5 * size;
           ctx.stroke();
-          
+
           // Polka dots!
           ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(x - 8 * size, y - 1 * size + breathe + bounce, 1.5 * size, 0, Math.PI * 2);
+          ctx.arc(
+            x - 8 * size,
+            y - 1 * size + breathe + bounce,
+            1.5 * size,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
           ctx.beginPath();
-          ctx.arc(x + 8 * size, y + 1 * size + breathe + bounce, 1.5 * size, 0, Math.PI * 2);
+          ctx.arc(
+            x + 8 * size,
+            y + 1 * size + breathe + bounce,
+            1.5 * size,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
-          
+
           // Center knot - darker and 3D
           ctx.fillStyle = "#8b0000";
-          ctx.fillRect(x - 3 * size, y - 3 * size + breathe + bounce, 6 * size, 6 * size);
+          ctx.fillRect(
+            x - 3 * size,
+            y - 3 * size + breathe + bounce,
+            6 * size,
+            6 * size
+          );
           ctx.strokeStyle = "#000000";
           ctx.lineWidth = 1 * size;
-          ctx.strokeRect(x - 3 * size, y - 3 * size + breathe + bounce, 6 * size, 6 * size);
-          
+          ctx.strokeRect(
+            x - 3 * size,
+            y - 3 * size + breathe + bounce,
+            6 * size,
+            6 * size
+          );
+
           // Highlight on knot
           ctx.fillStyle = "#ff4444";
-          ctx.fillRect(x - 2 * size, y - 2 * size + breathe + bounce, 2 * size, 2 * size);
+          ctx.fillRect(
+            x - 2 * size,
+            y - 2 * size + breathe + bounce,
+            2 * size,
+            2 * size
+          );
         },
       },
       {
@@ -3833,22 +4467,42 @@ class Game {
           const y = cat.y - 40 * size;
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
           const shine = Math.sin(Date.now() / 300) * 0.3 + 0.7;
-          
+
           // Shadow
           ctx.fillStyle = "rgba(0, 0, 0, 0.3)";
-          ctx.fillRect(x - 17 * size, y + 14 * size + breathe, 34 * size, 6 * size);
-          
+          ctx.fillRect(
+            x - 17 * size,
+            y + 14 * size + breathe,
+            34 * size,
+            6 * size
+          );
+
           // Crown base - shiny gold!
-          const gradient = ctx.createLinearGradient(x, y + 12 * size, x, y + 17 * size);
+          const gradient = ctx.createLinearGradient(
+            x,
+            y + 12 * size,
+            x,
+            y + 17 * size
+          );
           gradient.addColorStop(0, "#ffed4e");
           gradient.addColorStop(0.5, "#ffd700");
           gradient.addColorStop(1, "#ff8c00");
           ctx.fillStyle = gradient;
-          ctx.fillRect(x - 16 * size, y + 12 * size + breathe, 32 * size, 6 * size);
+          ctx.fillRect(
+            x - 16 * size,
+            y + 12 * size + breathe,
+            32 * size,
+            6 * size
+          );
           ctx.strokeStyle = "#ff8c00";
           ctx.lineWidth = 2 * size;
-          ctx.strokeRect(x - 16 * size, y + 12 * size + breathe, 32 * size, 6 * size);
-          
+          ctx.strokeRect(
+            x - 16 * size,
+            y + 12 * size + breathe,
+            32 * size,
+            6 * size
+          );
+
           // Crown points - royal style!
           ctx.fillStyle = "#ffd700";
           for (let i = 0; i < 3; i++) {
@@ -3866,7 +4520,7 @@ class Game {
             ctx.stroke();
             ctx.restore();
           }
-          
+
           // Precious gems - colorful and shiny!
           const gemColors = [
             { color: "#ff0000", shine: "#ff6b6b" },
@@ -3876,12 +4530,12 @@ class Game {
           for (let i = 0; i < 3; i++) {
             const gemX = x - 12 * size + i * 12 * size;
             const gemY = y + 4 * size + breathe;
-            
+
             // Gem glow
             ctx.save();
             ctx.shadowColor = gemColors[i].color;
             ctx.shadowBlur = 10 * size * shine;
-            
+
             // Gem shape - diamond!
             ctx.fillStyle = gemColors[i].color;
             ctx.save();
@@ -3889,7 +4543,7 @@ class Game {
             ctx.rotate(Math.PI / 4);
             ctx.fillRect(-3 * size, -3 * size, 6 * size, 6 * size);
             ctx.restore();
-            
+
             // Gem shine
             ctx.fillStyle = gemColors[i].shine;
             ctx.save();
@@ -3897,15 +4551,21 @@ class Game {
             ctx.rotate(Math.PI / 4);
             ctx.fillRect(-1 * size, -1 * size, 2 * size, 2 * size);
             ctx.restore();
-            
+
             ctx.restore();
           }
-          
+
           // Extra decorative details
           ctx.fillStyle = "#ff8c00";
           for (let i = 0; i < 4; i++) {
             ctx.beginPath();
-            ctx.arc(x - 14 * size + i * 9.3 * size, y + 15 * size + breathe, 1.5 * size, 0, Math.PI * 2);
+            ctx.arc(
+              x - 14 * size + i * 9.3 * size,
+              y + 15 * size + breathe,
+              1.5 * size,
+              0,
+              Math.PI * 2
+            );
             ctx.fill();
           }
         },
@@ -3919,34 +4579,59 @@ class Game {
           const y = cat.y + 6 * size;
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
           const sway = Math.sin(Date.now() / 400) * 3 * size;
-          
+
           // Main scarf - cozy and soft!
           ctx.fillStyle = "#ff6b6b";
           ctx.fillRect(x - 18 * size, y + breathe, 36 * size, 10 * size);
-          
+
           // Border for depth
           ctx.strokeStyle = "#cc5555";
           ctx.lineWidth = 2 * size;
           ctx.strokeRect(x - 18 * size, y + breathe, 36 * size, 10 * size);
-          
+
           // Cute stripes!
           ctx.fillStyle = "#ffffff";
           for (let i = 0; i < 5; i++) {
-            ctx.fillRect(x - 16 * size + i * 8 * size, y + breathe, 2.5 * size, 10 * size);
+            ctx.fillRect(
+              x - 16 * size + i * 8 * size,
+              y + breathe,
+              2.5 * size,
+              10 * size
+            );
           }
-          
+
           // Hanging part with sway
           ctx.fillStyle = "#ff6b6b";
-          ctx.fillRect(x + 12 * size + sway, y + 10 * size + breathe, 7 * size, 14 * size);
+          ctx.fillRect(
+            x + 12 * size + sway,
+            y + 10 * size + breathe,
+            7 * size,
+            14 * size
+          );
           ctx.strokeStyle = "#cc5555";
           ctx.lineWidth = 1.5 * size;
-          ctx.strokeRect(x + 12 * size + sway, y + 10 * size + breathe, 7 * size, 14 * size);
-          
+          ctx.strokeRect(
+            x + 12 * size + sway,
+            y + 10 * size + breathe,
+            7 * size,
+            14 * size
+          );
+
           // Stripe on hanging part
           ctx.fillStyle = "#ffffff";
-          ctx.fillRect(x + 12 * size + sway, y + 12 * size + breathe, 7 * size, 2.5 * size);
-          ctx.fillRect(x + 12 * size + sway, y + 18 * size + breathe, 7 * size, 2.5 * size);
-          
+          ctx.fillRect(
+            x + 12 * size + sway,
+            y + 12 * size + breathe,
+            7 * size,
+            2.5 * size
+          );
+          ctx.fillRect(
+            x + 12 * size + sway,
+            y + 18 * size + breathe,
+            7 * size,
+            2.5 * size
+          );
+
           // Fringe - cute tassels!
           for (let i = 0; i < 3; i++) {
             const tassel = Math.sin(Date.now() / 200 + i) * 1.5 * size;
@@ -3970,30 +4655,41 @@ class Game {
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
           const flutter = Math.sin(Date.now() / 150) * 3 * size;
           const glow = Math.sin(Date.now() / 300) * 0.3 + 0.7;
-          
+
           ctx.save();
-          
+
           // Heavenly glow
           ctx.shadowColor = "#ffffff";
           ctx.shadowBlur = 15 * size * glow;
-          
+
           // Left wing - smaller and more proportional!
           ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
           ctx.strokeStyle = "#ffd700";
           ctx.lineWidth = 1.5 * size;
-          
+
           // Main wing shape
           ctx.beginPath();
-          ctx.ellipse(x - 16 * size, y - flutter + breathe, 10 * size, 18 * size, -0.3, 0, Math.PI * 2);
+          ctx.ellipse(
+            x - 16 * size,
+            y - flutter + breathe,
+            10 * size,
+            18 * size,
+            -0.3,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
           ctx.stroke();
-          
+
           // Feather details
           ctx.strokeStyle = "rgba(255, 215, 0, 0.4)";
           ctx.lineWidth = 1 * size;
           for (let i = 0; i < 4; i++) {
             ctx.beginPath();
-            ctx.moveTo(x - 16 * size, y - 14 * size + i * 7 * size - flutter + breathe);
+            ctx.moveTo(
+              x - 16 * size,
+              y - 14 * size + i * 7 * size - flutter + breathe
+            );
             ctx.quadraticCurveTo(
               x - 21 * size,
               y - 11 * size + i * 7 * size - flutter + breathe,
@@ -4002,23 +4698,34 @@ class Game {
             );
             ctx.stroke();
           }
-          
+
           // Right wing - smaller and more proportional!
           ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
           ctx.strokeStyle = "#ffd700";
           ctx.lineWidth = 1.5 * size;
-          
+
           ctx.beginPath();
-          ctx.ellipse(x + 16 * size, y + flutter + breathe, 10 * size, 18 * size, 0.3, 0, Math.PI * 2);
+          ctx.ellipse(
+            x + 16 * size,
+            y + flutter + breathe,
+            10 * size,
+            18 * size,
+            0.3,
+            0,
+            Math.PI * 2
+          );
           ctx.fill();
           ctx.stroke();
-          
+
           // Feather details
           ctx.strokeStyle = "rgba(255, 215, 0, 0.4)";
           ctx.lineWidth = 1 * size;
           for (let i = 0; i < 4; i++) {
             ctx.beginPath();
-            ctx.moveTo(x + 16 * size, y - 14 * size + i * 7 * size + flutter + breathe);
+            ctx.moveTo(
+              x + 16 * size,
+              y - 14 * size + i * 7 * size + flutter + breathe
+            );
             ctx.quadraticCurveTo(
               x + 21 * size,
               y - 11 * size + i * 7 * size + flutter + breathe,
@@ -4027,23 +4734,34 @@ class Game {
             );
             ctx.stroke();
           }
-          
+
           // Smaller sparkles around wings!
           ctx.fillStyle = "#ffffff";
           for (let i = 0; i < 5; i++) {
             const angle = (i * Math.PI * 2) / 5 + Date.now() / 500;
             const sparkleX = x + Math.cos(angle) * 24 * size;
             const sparkleY = y + Math.sin(angle) * 16 * size + breathe;
-            const sparkleSize = Math.sin(Date.now() / 200 + i) * 0.8 * size + 1.2 * size;
-            
+            const sparkleSize =
+              Math.sin(Date.now() / 200 + i) * 0.8 * size + 1.2 * size;
+
             ctx.save();
             ctx.translate(sparkleX, sparkleY);
             ctx.rotate(angle);
-            ctx.fillRect(-sparkleSize / 2, -sparkleSize / 2, sparkleSize, sparkleSize);
-            ctx.fillRect(-sparkleSize / 4, -sparkleSize, sparkleSize / 2, sparkleSize * 2);
+            ctx.fillRect(
+              -sparkleSize / 2,
+              -sparkleSize / 2,
+              sparkleSize,
+              sparkleSize
+            );
+            ctx.fillRect(
+              -sparkleSize / 4,
+              -sparkleSize,
+              sparkleSize / 2,
+              sparkleSize * 2
+            );
             ctx.restore();
           }
-          
+
           ctx.restore();
         },
         draw: (ctx, cat) => {
@@ -4052,23 +4770,23 @@ class Game {
           const x = cat.x;
           const y = cat.y;
           const breathe = Math.sin(cat.animationFrame * 0.1) * 2;
-          
+
           ctx.save();
-          
+
           // Halo!
           ctx.strokeStyle = "#ffd700";
           ctx.lineWidth = 2.5 * size;
           ctx.beginPath();
           ctx.arc(x, y - 42 * size + breathe, 10 * size, 0, Math.PI * 2);
           ctx.stroke();
-          
+
           // Halo inner glow
           ctx.strokeStyle = "rgba(255, 255, 0, 0.5)";
           ctx.lineWidth = 1.2 * size;
           ctx.beginPath();
           ctx.arc(x, y - 42 * size + breathe, 8.5 * size, 0, Math.PI * 2);
           ctx.stroke();
-          
+
           ctx.restore();
         },
       },
@@ -4086,9 +4804,9 @@ class Game {
     const coins = this.coins;
     let display;
     if (coins >= 1000000) {
-      display = (coins / 1000000).toFixed(1) + 'M';
+      display = (coins / 1000000).toFixed(1) + "M";
     } else if (coins >= 1000) {
-      display = (coins / 1000).toFixed(1) + 'K';
+      display = (coins / 1000).toFixed(1) + "K";
     } else {
       display = coins;
     }
@@ -4130,23 +4848,23 @@ class Game {
   saveHighScore(score, wave) {
     try {
       let scores = this.loadHighScores();
-      
+
       // Add new score
       scores.push({
         score: score,
         wave: wave,
         date: new Date().toLocaleDateString(),
-        mode: this.gameMode || "normal"
+        mode: this.gameMode || "normal",
       });
-      
+
       // Sort by score descending
       scores.sort((a, b) => b.score - a.score);
-      
+
       // Keep only top 10
       scores = scores.slice(0, 10);
-      
+
       localStorage.setItem("typeacat_highscores", JSON.stringify(scores));
-      
+
       // Check if this is a new high score
       return scores[0].score === score;
     } catch (e) {
@@ -4186,7 +4904,10 @@ class Game {
       this.unlockedCosmetics = Array.isArray(state.unlockedCosmetics)
         ? state.unlockedCosmetics
         : ["none", "wizard_hat", "glasses"];
-      this.powerUpInventory = typeof state.powerUpInventory === 'object' ? state.powerUpInventory : {};
+      this.powerUpInventory =
+        typeof state.powerUpInventory === "object"
+          ? state.powerUpInventory
+          : {};
       this.currentBreed = state.currentBreed || "orange_tabby";
       this.unlockedBreeds = Array.isArray(state.unlockedBreeds)
         ? state.unlockedBreeds
@@ -4253,8 +4974,10 @@ class Game {
     // Cycle to the next unlocked cat breed
     if (!this.unlockedBreeds) this.unlockedBreeds = ["orange_tabby"];
     const len = SHOP_ITEMS.breeds.length;
-    const currentIndex = SHOP_ITEMS.breeds.findIndex(b => b.id === this.currentBreed);
-    
+    const currentIndex = SHOP_ITEMS.breeds.findIndex(
+      (b) => b.id === this.currentBreed
+    );
+
     for (let i = 1; i <= len; i++) {
       const candidate = (currentIndex + i) % len;
       const id = SHOP_ITEMS.breeds[candidate].id;
@@ -4271,15 +4994,19 @@ class Game {
     // Cycle to the next unlocked keyboard skin
     if (!this.unlockedKeyboards) this.unlockedKeyboards = ["default"];
     const len = SHOP_ITEMS.keyboards.length;
-    const currentIndex = SHOP_ITEMS.keyboards.findIndex(k => k.id === this.currentKeyboard);
-    
+    const currentIndex = SHOP_ITEMS.keyboards.findIndex(
+      (k) => k.id === this.currentKeyboard
+    );
+
     for (let i = 1; i <= len; i++) {
       const candidate = (currentIndex + i) % len;
       const id = SHOP_ITEMS.keyboards[candidate].id;
       if (this.unlockedKeyboards.includes(id)) {
         this.currentKeyboard = id;
         this.saveState();
-        console.log(`Switched to keyboard: ${SHOP_ITEMS.keyboards[candidate].name}`);
+        console.log(
+          `Switched to keyboard: ${SHOP_ITEMS.keyboards[candidate].name}`
+        );
         break;
       }
     }
@@ -4334,14 +5061,14 @@ class Game {
           this.usePowerUpBySlot(parseInt(e.key));
           return;
         }
-        
+
         // Allow 3 and 4 to also trigger slot 2 (for convenience)
         if (e.key === "3" || e.key === "4") {
           e.preventDefault();
           this.usePowerUpBySlot(2); // Map to slot 2
           return;
         }
-        
+
         // Typing letters
         if (e.key.length === 1 && /[a-zA-Z]/.test(e.key)) {
           e.preventDefault();
@@ -4398,11 +5125,13 @@ class Game {
         const rect = this.canvas.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
-        
+
         // Adjust y coordinate for scroll position
         const adjustedY = y + this.shopScrollY;
-        
-        console.log(`Shop click at y=${y}, adjustedY=${adjustedY}, scrollY=${this.shopScrollY}`);
+
+        console.log(
+          `Shop click at y=${y}, adjustedY=${adjustedY}, scrollY=${this.shopScrollY}`
+        );
 
         // Cat breeds purchasing - text drawn at y, clickable area from y-15 to y+5
         let itemY = 155; // Starting y position (130 header + 25 offset)
@@ -4425,7 +5154,11 @@ class Game {
         });
 
         // Cosmetics purchasing
-        itemY = 155 + SHOP_ITEMS.breeds.length * 20 + SHOP_ITEMS.keyboards.length * 20 + 80;
+        itemY =
+          155 +
+          SHOP_ITEMS.breeds.length * 20 +
+          SHOP_ITEMS.keyboards.length * 20 +
+          80;
         SHOP_ITEMS.cosmetics.forEach((item) => {
           if (adjustedY >= itemY - 15 && adjustedY <= itemY + 5) {
             console.log(`Purchasing cosmetic: ${item.id}`);
@@ -4435,9 +5168,15 @@ class Game {
         });
 
         // Power-ups purchasing - these have 35px spacing instead of 20px
-        itemY = 155 + SHOP_ITEMS.breeds.length * 20 + SHOP_ITEMS.keyboards.length * 20 + SHOP_ITEMS.cosmetics.length * 20 + 120;
+        itemY =
+          155 +
+          SHOP_ITEMS.breeds.length * 20 +
+          SHOP_ITEMS.keyboards.length * 20 +
+          SHOP_ITEMS.cosmetics.length * 20 +
+          120;
         SHOP_ITEMS.powerUps.forEach((item) => {
-          if (adjustedY >= itemY - 15 && adjustedY <= itemY + 20) { // Larger hitbox for powerups
+          if (adjustedY >= itemY - 15 && adjustedY <= itemY + 20) {
+            // Larger hitbox for powerups
             console.log(`Purchasing powerup: ${item.id}`);
             this.purchaseItem(item.id, "powerup");
           }
@@ -4487,12 +5226,18 @@ class Game {
 
         // Check for game mode toggle clicks (y=250)
         if (y > 235 && y < 265) {
-          if (x > CONFIG.canvas.width / 2 - 120 && x < CONFIG.canvas.width / 2 - 40) {
+          if (
+            x > CONFIG.canvas.width / 2 - 120 &&
+            x < CONFIG.canvas.width / 2 - 40
+          ) {
             this.gameMode = "arcade";
             this.showStartScreen();
             return;
           }
-          if (x > CONFIG.canvas.width / 2 + 40 && x < CONFIG.canvas.width / 2 + 120) {
+          if (
+            x > CONFIG.canvas.width / 2 + 40 &&
+            x < CONFIG.canvas.width / 2 + 120
+          ) {
             this.gameMode = "endless";
             this.showStartScreen();
             return;
@@ -4500,47 +5245,68 @@ class Game {
         }
 
         // Check for difficulty modifier clicks (y=290)
-        if (this.gameMode === 'endless' && y > 275 && y < 305) {
-            if (x > CONFIG.canvas.width / 2 - 160 && x < CONFIG.canvas.width / 2 - 80) {
-                this.difficultyModifier = "easy";
-                this.showStartScreen();
-                return;
-            }
-            if (x > CONFIG.canvas.width / 2 - 40 && x < CONFIG.canvas.width / 2 + 40) {
-                this.difficultyModifier = "hard";
-                this.showStartScreen();
-                return;
-            }
-            if (x > CONFIG.canvas.width / 2 + 80 && x < CONFIG.canvas.width / 2 + 160) {
-                this.difficultyModifier = "insane";
-                this.showStartScreen();
-                return;
-            }
+        if (this.gameMode === "endless" && y > 275 && y < 305) {
+          if (
+            x > CONFIG.canvas.width / 2 - 160 &&
+            x < CONFIG.canvas.width / 2 - 80
+          ) {
+            this.difficultyModifier = "easy";
+            this.showStartScreen();
+            return;
+          }
+          if (
+            x > CONFIG.canvas.width / 2 - 40 &&
+            x < CONFIG.canvas.width / 2 + 40
+          ) {
+            this.difficultyModifier = "hard";
+            this.showStartScreen();
+            return;
+          }
+          if (
+            x > CONFIG.canvas.width / 2 + 80 &&
+            x < CONFIG.canvas.width / 2 + 160
+          ) {
+            this.difficultyModifier = "insane";
+            this.showStartScreen();
+            return;
+          }
         }
 
         // Check for typing mode clicks (y=320)
-        if (this.gameMode === 'endless' && y > 305 && y < 335) {
-            if (x > CONFIG.canvas.width / 2 - 100 && x < CONFIG.canvas.width / 2 - 20) {
-                this.typingMode = "words";
-                this.showStartScreen();
-                return;
-            }
-            if (x > CONFIG.canvas.width / 2 + 20 && x < CONFIG.canvas.width / 2 + 100) {
-                this.typingMode = "phrases";
-                this.showStartScreen();
-                return;
-            }
+        if (this.gameMode === "endless" && y > 305 && y < 335) {
+          if (
+            x > CONFIG.canvas.width / 2 - 100 &&
+            x < CONFIG.canvas.width / 2 - 20
+          ) {
+            this.typingMode = "words";
+            this.showStartScreen();
+            return;
+          }
+          if (
+            x > CONFIG.canvas.width / 2 + 20 &&
+            x < CONFIG.canvas.width / 2 + 100
+          ) {
+            this.typingMode = "phrases";
+            this.showStartScreen();
+            return;
+          }
         }
 
         // Check for enemy style toggle (y=580)
         if (y > 565 && y < 595) {
-          if (x > CONFIG.canvas.width / 2 - 80 && x < CONFIG.canvas.width / 2 - 20) {
+          if (
+            x > CONFIG.canvas.width / 2 - 80 &&
+            x < CONFIG.canvas.width / 2 - 20
+          ) {
             this.enemyStyle = "cute";
             this.saveState();
             this.showStartScreen();
             return;
           }
-          if (x > CONFIG.canvas.width / 2 + 20 && x < CONFIG.canvas.width / 2 + 80) {
+          if (
+            x > CONFIG.canvas.width / 2 + 20 &&
+            x < CONFIG.canvas.width / 2 + 80
+          ) {
             this.enemyStyle = "evil";
             this.saveState();
             this.showStartScreen();
@@ -4577,20 +5343,24 @@ class Game {
     this.ctx.fillText("Endless", CONFIG.canvas.width / 2 + 80, 250);
 
     // Difficulty Modifiers (only for Endless mode)
-    if (this.gameMode === 'endless') {
-        this.ctx.font = '12px "Press Start 2P"';
-        this.ctx.fillStyle = this.difficultyModifier === "easy" ? "#00ff00" : "#555555";
-        this.ctx.fillText("Easy", CONFIG.canvas.width / 2 - 120, 290);
-        this.ctx.fillStyle = this.difficultyModifier === "hard" ? "#ffaa00" : "#555555";
-        this.ctx.fillText("Hard", CONFIG.canvas.width / 2, 290);
-        this.ctx.fillStyle = this.difficultyModifier === "insane" ? "#ff0000" : "#555555";
-        this.ctx.fillText("Insane", CONFIG.canvas.width / 2 + 120, 290);
+    if (this.gameMode === "endless") {
+      this.ctx.font = '12px "Press Start 2P"';
+      this.ctx.fillStyle =
+        this.difficultyModifier === "easy" ? "#00ff00" : "#555555";
+      this.ctx.fillText("Easy", CONFIG.canvas.width / 2 - 120, 290);
+      this.ctx.fillStyle =
+        this.difficultyModifier === "hard" ? "#ffaa00" : "#555555";
+      this.ctx.fillText("Hard", CONFIG.canvas.width / 2, 290);
+      this.ctx.fillStyle =
+        this.difficultyModifier === "insane" ? "#ff0000" : "#555555";
+      this.ctx.fillText("Insane", CONFIG.canvas.width / 2 + 120, 290);
 
-        this.ctx.font = '10px "Press Start 2P"';
-        this.ctx.fillStyle = this.typingMode === "words" ? "#00ffff" : "#555555";
-        this.ctx.fillText("Words", CONFIG.canvas.width / 2 - 60, 320);
-        this.ctx.fillStyle = this.typingMode === "phrases" ? "#00ffff" : "#555555";
-        this.ctx.fillText("Phrases", CONFIG.canvas.width / 2 + 60, 320);
+      this.ctx.font = '10px "Press Start 2P"';
+      this.ctx.fillStyle = this.typingMode === "words" ? "#00ffff" : "#555555";
+      this.ctx.fillText("Words", CONFIG.canvas.width / 2 - 60, 320);
+      this.ctx.fillStyle =
+        this.typingMode === "phrases" ? "#00ffff" : "#555555";
+      this.ctx.fillText("Phrases", CONFIG.canvas.width / 2 + 60, 320);
     }
 
     // Simplified instructions
@@ -4614,8 +5384,12 @@ class Game {
     this.ctx.font = '8px "Press Start 2P"';
     this.ctx.fillStyle = "#666666";
     this.ctx.fillText("` (backtick) = Shop", CONFIG.canvas.width / 2, 600);
-    this.ctx.fillText("Earn coins defeat enemies", CONFIG.canvas.width / 2, 620);
-    
+    this.ctx.fillText(
+      "Earn coins defeat enemies",
+      CONFIG.canvas.width / 2,
+      620
+    );
+
     // Enemy style toggle
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
@@ -4651,7 +5425,7 @@ class Game {
     this.ctx.font = '20px "Press Start 2P"';
     this.ctx.fillStyle = "#ffffff";
     this.ctx.fillText(`Score: ${this.score}`, CONFIG.canvas.width / 2, 170);
-    
+
     // New high score notification
     if (this.isNewHighScore) {
       this.ctx.font = '16px "Press Start 2P"';
@@ -4669,31 +5443,32 @@ class Game {
 
     const scores = this.loadHighScores();
     this.ctx.font = '10px "Press Start 2P"';
-    
+
     for (let i = 0; i < Math.min(5, scores.length); i++) {
       const yPos = 290 + i * 35;
-      const isCurrentScore = scores[i].score === this.score && i === 0 && this.isNewHighScore;
-      
+      const isCurrentScore =
+        scores[i].score === this.score && i === 0 && this.isNewHighScore;
+
       // Rank
       this.ctx.textAlign = "right";
       this.ctx.fillStyle = isCurrentScore ? "#ffff00" : "#888888";
       this.ctx.fillText(`${i + 1}.`, 180, yPos);
-      
+
       // Score
       this.ctx.textAlign = "left";
       this.ctx.fillStyle = isCurrentScore ? "#ffff00" : "#ffffff";
       this.ctx.fillText(scores[i].score.toString(), 200, yPos);
-      
+
       // Wave
       this.ctx.fillStyle = isCurrentScore ? "#ffaa00" : "#aaaaaa";
       this.ctx.fillText(`Wave ${scores[i].wave}`, 200, yPos + 15);
-      
+
       // Date
       this.ctx.textAlign = "right";
       this.ctx.fillStyle = isCurrentScore ? "#ffaa00" : "#666666";
       this.ctx.fillText(scores[i].date, 620, yPos + 7);
     }
-    
+
     if (scores.length === 0) {
       this.ctx.textAlign = "center";
       this.ctx.fillStyle = "#666666";
@@ -4707,7 +5482,7 @@ class Game {
     if (blink) {
       this.ctx.fillText("Click to Respawn", CONFIG.canvas.width / 2, 530);
     }
-    
+
     // Add option to return to menu
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
@@ -4750,7 +5525,7 @@ class Game {
     document.getElementById("wave").textContent = "1";
     this.updateCoinsDisplay();
     document.getElementById("health-bar").style.width = "100%";
-    
+
     // Hide wave display in endless mode
     const waveDisplay = document.getElementById("wave-display");
     if (this.gameMode === "endless") {
@@ -4763,7 +5538,9 @@ class Game {
     BackgroundMusic.start();
 
     // Don't spawn initial enemies - let the wave system handle it
-    console.log(`=== WAVE 1 START - ${this.maxEnemiesThisWave} enemies total ===`);
+    console.log(
+      `=== WAVE 1 START - ${this.maxEnemiesThisWave} enemies total ===`
+    );
 
     this.lastTime = performance.now();
     this.gameLoop(this.lastTime);
@@ -4790,8 +5567,10 @@ class Game {
   }
 
   purchaseItem(itemId, itemType) {
-    console.log(`purchaseItem called with: itemId="${itemId}", itemType="${itemType}"`);
-    
+    console.log(
+      `purchaseItem called with: itemId="${itemId}", itemType="${itemType}"`
+    );
+
     let item;
     if (itemType === "breed") {
       item = SHOP_ITEMS.breeds.find((b) => b.id === itemId);
@@ -4807,7 +5586,7 @@ class Game {
       console.log("Item not found!");
       return;
     }
-    
+
     console.log(`Found item: ${item.name}, cost: ${item.cost}`);
 
     if (this.coins >= item.cost) {
@@ -4846,10 +5625,14 @@ class Game {
         // Powerup - add to inventory count
         this.addCoins(-item.cost);
         if (!this.powerUpInventory) this.powerUpInventory = {};
-        this.powerUpInventory[item.id] = (this.powerUpInventory[item.id] || 0) + 1;
+        this.powerUpInventory[item.id] =
+          (this.powerUpInventory[item.id] || 0) + 1;
         this.saveState();
         SoundFX.rewardGranted();
-        console.log(`Added powerup ${item.id}. Inventory:`, this.powerUpInventory);
+        console.log(
+          `Added powerup ${item.id}. Inventory:`,
+          this.powerUpInventory
+        );
       }
     } else {
       SoundFX.wrongType();
@@ -4867,12 +5650,8 @@ class Game {
 
     this.ctx.font = '11px "Press Start 2P"';
     this.ctx.fillStyle = "#ffffff";
-    this.ctx.fillText(
-      `Your Coins: ${this.coins}`,
-      CONFIG.canvas.width / 2,
-      90
-    );
-    
+    this.ctx.fillText(`Your Coins: ${this.coins}`, CONFIG.canvas.width / 2, 90);
+
     // Scroll hint
     this.ctx.font = '8px "Press Start 2P"';
     this.ctx.fillStyle = "#666666";
@@ -4881,12 +5660,20 @@ class Game {
     // Calculate total content height
     const headerHeight = 130;
     const footerHeight = 50; // Space for exit instructions
-    const breedsHeight = 25 + (SHOP_ITEMS.breeds.length * 20) + 15;
-    const keyboardsHeight = 25 + (SHOP_ITEMS.keyboards.length * 20) + 15;
-    const cosmeticsHeight = 25 + (SHOP_ITEMS.cosmetics.length * 20) + 15;
-    const powerUpsHeight = 25 + (SHOP_ITEMS.powerUps.length * 35) + 15;
-    const totalContentHeight = headerHeight + breedsHeight + keyboardsHeight + cosmeticsHeight + powerUpsHeight;
-    const maxScrollY = Math.max(0, totalContentHeight - CONFIG.canvas.height + footerHeight);
+    const breedsHeight = 25 + SHOP_ITEMS.breeds.length * 20 + 15;
+    const keyboardsHeight = 25 + SHOP_ITEMS.keyboards.length * 20 + 15;
+    const cosmeticsHeight = 25 + SHOP_ITEMS.cosmetics.length * 20 + 15;
+    const powerUpsHeight = 25 + SHOP_ITEMS.powerUps.length * 35 + 15;
+    const totalContentHeight =
+      headerHeight +
+      breedsHeight +
+      keyboardsHeight +
+      cosmeticsHeight +
+      powerUpsHeight;
+    const maxScrollY = Math.max(
+      0,
+      totalContentHeight - CONFIG.canvas.height + footerHeight
+    );
 
     // Apply scroll offset to content
     this.ctx.save();
@@ -4894,7 +5681,7 @@ class Game {
 
     let y = 130;
     this.ctx.textAlign = "left";
-    
+
     // Cat Breeds Section
     this.ctx.font = '12px "Press Start 2P"';
     this.ctx.fillStyle = "#ffa500";
@@ -4905,14 +5692,18 @@ class Game {
     SHOP_ITEMS.breeds.forEach((item) => {
       const isUnlocked = this.unlockedBreeds.includes(item.id);
       const isCurrent = this.currentBreed === item.id;
-      this.ctx.fillStyle = isUnlocked ? (isCurrent ? "#00ff00" : "#888888") : "#ffffff";
+      this.ctx.fillStyle = isUnlocked
+        ? isCurrent
+          ? "#00ff00"
+          : "#888888"
+        : "#ffffff";
       const text = `${item.name} - ${
         isUnlocked ? (isCurrent ? "Equipped" : "Unlocked") : `FREE`
       }`;
       this.ctx.fillText(text, 120, y);
       y += 20;
     });
-    
+
     // Keyboard Skins Section
     y += 15;
     this.ctx.font = '12px "Press Start 2P"';
@@ -4924,14 +5715,18 @@ class Game {
     SHOP_ITEMS.keyboards.forEach((item) => {
       const isUnlocked = this.unlockedKeyboards.includes(item.id);
       const isCurrent = this.currentKeyboard === item.id;
-      this.ctx.fillStyle = isUnlocked ? (isCurrent ? "#00ff00" : "#888888") : "#ffffff";
+      this.ctx.fillStyle = isUnlocked
+        ? isCurrent
+          ? "#00ff00"
+          : "#888888"
+        : "#ffffff";
       const text = `${item.name} - ${
         isUnlocked ? (isCurrent ? "Equipped" : "Unlocked") : `FREE`
       }`;
       this.ctx.fillText(text, 120, y);
       y += 20;
     });
-    
+
     // Cosmetics Section
     y += 15;
     this.ctx.font = '12px "Press Start 2P"';
@@ -4943,9 +5738,7 @@ class Game {
     SHOP_ITEMS.cosmetics.forEach((item) => {
       const isUnlocked = this.isCosmeticUnlocked(item.id);
       this.ctx.fillStyle = isUnlocked ? "#888888" : "#ffffff";
-      const text = `${item.name} - ${
-        isUnlocked ? "Unlocked" : `FREE`
-      }`;
+      const text = `${item.name} - ${isUnlocked ? "Unlocked" : `FREE`}`;
       this.ctx.fillText(text, 120, y);
       y += 20;
     });
@@ -4960,10 +5753,15 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     SHOP_ITEMS.powerUps.forEach((item) => {
       this.ctx.fillStyle = "#ffffff";
-      const ownedCount = this.powerUpInventory && this.powerUpInventory[item.id] ? this.powerUpInventory[item.id] : 0;
-      const text = `${item.name} - FREE ${ownedCount > 0 ? `(Owned: ${ownedCount})` : ''}`;
+      const ownedCount =
+        this.powerUpInventory && this.powerUpInventory[item.id]
+          ? this.powerUpInventory[item.id]
+          : 0;
+      const text = `${item.name} - FREE ${
+        ownedCount > 0 ? `(Owned: ${ownedCount})` : ""
+      }`;
       this.ctx.fillText(text, 120, y);
-      
+
       // Description
       this.ctx.font = '7px "Press Start 2P"';
       this.ctx.fillStyle = "#888888";
@@ -4980,14 +5778,24 @@ class Game {
       const scrollbarY = 120;
       const scrollbarHeight = CONFIG.canvas.height - 170;
       const scrollbarWidth = 8;
-      
+
       // Scrollbar track
       this.ctx.fillStyle = "#333333";
-      this.ctx.fillRect(scrollbarX, scrollbarY, scrollbarWidth, scrollbarHeight);
-      
+      this.ctx.fillRect(
+        scrollbarX,
+        scrollbarY,
+        scrollbarWidth,
+        scrollbarHeight
+      );
+
       // Scrollbar thumb
-      const thumbHeight = Math.max(30, scrollbarHeight * (CONFIG.canvas.height / totalContentHeight));
-      const thumbY = scrollbarY + (this.shopScrollY / maxScrollY) * (scrollbarHeight - thumbHeight);
+      const thumbHeight = Math.max(
+        30,
+        scrollbarHeight * (CONFIG.canvas.height / totalContentHeight)
+      );
+      const thumbY =
+        scrollbarY +
+        (this.shopScrollY / maxScrollY) * (scrollbarHeight - thumbHeight);
       this.ctx.fillStyle = "#888888";
       this.ctx.fillRect(scrollbarX, thumbY, scrollbarWidth, thumbHeight);
     }
@@ -4996,37 +5804,45 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
     this.ctx.textAlign = "center";
-    this.ctx.fillText("Press ESC or ` to exit shop", CONFIG.canvas.width / 2, CONFIG.canvas.height - 30);
-    
+    this.ctx.fillText(
+      "Press ESC or ` to exit shop",
+      CONFIG.canvas.width / 2,
+      CONFIG.canvas.height - 30
+    );
+
     // Store maxScrollY for use in scroll event
     this.shopMaxScrollY = maxScrollY;
   }
 
   getWordDifficulty() {
     // In endless mode, use the difficulty modifier
-    if (this.gameMode === 'endless') {
+    if (this.gameMode === "endless") {
       switch (this.difficultyModifier) {
-        case 'easy': return 'easy';
-        case 'hard': return 'hard';
-        case 'insane': return 'extreme';
-        default: return 'medium';
+        case "easy":
+          return "easy";
+        case "hard":
+          return "hard";
+        case "insane":
+          return "extreme";
+        default:
+          return "medium";
       }
     }
-    
+
     // In arcade mode, difficulty scales more gradually with wave
-    if (this.wave <= 3) return 'easy';       // Waves 1-3: Easy
-    if (this.wave <= 7) return 'medium';     // Waves 4-7: Medium
-    if (this.wave <= 12) return 'hard';      // Waves 8-12: Hard
-    if (this.wave <= 18) return 'veryHard';  // Waves 13-18: Very Hard
-    return 'extreme';                        // Waves 19+: Extreme
+    if (this.wave <= 3) return "easy"; // Waves 1-3: Easy
+    if (this.wave <= 7) return "medium"; // Waves 4-7: Medium
+    if (this.wave <= 12) return "hard"; // Waves 8-12: Hard
+    if (this.wave <= 18) return "veryHard"; // Waves 13-18: Very Hard
+    return "extreme"; // Waves 19+: Extreme
   }
 
   getRandomWord() {
     // Handle phrases mode
-    if (this.typingMode === 'phrases') {
+    if (this.typingMode === "phrases") {
       return PHRASES[Math.floor(Math.random() * PHRASES.length)];
     }
-    
+
     // Handle words mode - use difficulty-based pools
     const difficulty = this.getWordDifficulty();
     const pool = WORD_POOLS[difficulty];
@@ -5076,12 +5892,12 @@ class Game {
     // Increased speed scaling per wave
     let speed = CONFIG.enemy.baseSpeed * (1 + this.wave * 0.25);
 
-    if (this.gameMode === 'endless') {
-        if (this.difficultyModifier === 'hard') {
-            speed *= 1.25;
-        } else if (this.difficultyModifier === 'insane') {
-            speed *= 1.6;
-        }
+    if (this.gameMode === "endless") {
+      if (this.difficultyModifier === "hard") {
+        speed *= 1.25;
+      } else if (this.difficultyModifier === "insane") {
+        speed *= 1.6;
+      }
     }
 
     // Apply slow effect if active (50% speed)
@@ -5149,17 +5965,19 @@ class Game {
     // Track WPM
     const now = Date.now();
     this.wpmHistory.push({ timestamp: now, char: key });
-    
+
     // Remove entries older than 60 seconds
-    this.wpmHistory = this.wpmHistory.filter(entry => now - entry.timestamp < 60000);
-    
+    this.wpmHistory = this.wpmHistory.filter(
+      (entry) => now - entry.timestamp < 60000
+    );
+
     // Calculate WPM (chars / 5 = words, then multiply by time factor to get per minute)
     if (this.wpmHistory.length > 0) {
       const timeSpan = (now - this.wpmHistory[0].timestamp) / 1000 / 60; // minutes
       const charCount = this.wpmHistory.length;
-      this.currentWPM = timeSpan > 0 ? Math.round((charCount / 5) / timeSpan) : 0;
+      this.currentWPM = timeSpan > 0 ? Math.round(charCount / 5 / timeSpan) : 0;
     }
-    
+
     // Add to current input
     this.currentInput += key;
 
@@ -5167,7 +5985,7 @@ class Game {
     if (this.boss && this.boss.bossIndex === 2) {
       const moveSpeed = 25;
       const input = this.currentInput.toLowerCase();
-      
+
       if (input === "up") {
         this.cat.y = Math.max(CONFIG.cat.size, this.cat.y - moveSpeed);
         this.currentInput = "";
@@ -5175,7 +5993,10 @@ class Game {
         SoundFX.correctType();
         return;
       } else if (input === "down") {
-        this.cat.y = Math.min(CONFIG.canvas.height - CONFIG.cat.size, this.cat.y + moveSpeed);
+        this.cat.y = Math.min(
+          CONFIG.canvas.height - CONFIG.cat.size,
+          this.cat.y + moveSpeed
+        );
         this.currentInput = "";
         this.createParticles(this.cat.x, this.cat.y, "#00ffff");
         SoundFX.correctType();
@@ -5187,7 +6008,10 @@ class Game {
         SoundFX.correctType();
         return;
       } else if (input === "right") {
-        this.cat.x = Math.min(CONFIG.canvas.width - CONFIG.cat.size, this.cat.x + moveSpeed);
+        this.cat.x = Math.min(
+          CONFIG.canvas.width - CONFIG.cat.size,
+          this.cat.x + moveSpeed
+        );
         this.currentInput = "";
         this.createParticles(this.cat.x, this.cat.y, "#00ffff");
         SoundFX.correctType();
@@ -5215,7 +6039,7 @@ class Game {
         const defeated = this.boss.takeDamage(25);
         SoundFX.comboHit(5);
         this.createParticles(this.boss.x, this.boss.y, "#ff0000");
-        
+
         // Interrupt laser charging if it's the Ultimate Boss
         if (this.boss.bossIndex === 3) {
           const interrupted = this.boss.interruptLaser();
@@ -5241,17 +6065,17 @@ class Game {
     if (this.boss) {
       // Check minions (Boss 2)
       if (this.boss.minions && this.boss.minions.length > 0) {
-        const minion = this.boss.minions.find(m => 
+        const minion = this.boss.minions.find((m) =>
           m.word.toLowerCase().startsWith(this.currentInput.toLowerCase())
         );
-        
+
         if (minion) {
           minion.typedIndex = this.currentInput.length;
           minion.targeted = true;
           SoundFX.correctType();
           this.cat.setTyping(true);
           this.createParticles(minion.x, minion.y, "#00ff00");
-          
+
           if (minion.typedIndex >= minion.word.length) {
             // Minion defeated!
             minion.health = 0;
@@ -5259,27 +6083,29 @@ class Game {
             this.createParticles(minion.x, minion.y, "#9370db");
             this.score += 50;
             this.currentInput = "";
-            document.getElementById("score").textContent = Math.floor(this.score);
+            document.getElementById("score").textContent = Math.floor(
+              this.score
+            );
           }
-          
+
           setTimeout(() => this.cat.setTyping(false), 100);
           return;
         }
       }
-      
+
       // Check rockets (Boss 3)
       if (this.boss.rockets && this.boss.rockets.length > 0) {
-        const rocket = this.boss.rockets.find(r => 
+        const rocket = this.boss.rockets.find((r) =>
           r.word.toLowerCase().startsWith(this.currentInput.toLowerCase())
         );
-        
+
         if (rocket) {
           rocket.typedIndex = this.currentInput.length;
           rocket.targeted = true;
           SoundFX.correctType();
           this.cat.setTyping(true);
           this.createParticles(rocket.x, rocket.y, "#00ff00");
-          
+
           if (rocket.typedIndex >= rocket.word.length) {
             // Rocket destroyed!
             rocket.health = 0;
@@ -5287,9 +6113,11 @@ class Game {
             this.createParticles(rocket.x, rocket.y, "#ff4500");
             this.score += 50;
             this.currentInput = "";
-            document.getElementById("score").textContent = Math.floor(this.score);
+            document.getElementById("score").textContent = Math.floor(
+              this.score
+            );
           }
-          
+
           setTimeout(() => this.cat.setTyping(false), 100);
           return;
         }
@@ -5335,11 +6163,19 @@ class Game {
 
       // Check if enemy is frozen - mark for death instead of defeating immediately
       if (this.freezeActive && this.activeTarget.frozen) {
-        const frozenEntry = this.frozenEnemies.find(f => f.enemy === this.activeTarget);
+        const frozenEntry = this.frozenEnemies.find(
+          (f) => f.enemy === this.activeTarget
+        );
         if (frozenEntry) {
           frozenEntry.wasTyped = true; // Mark as typed - will die when freeze ends
-          this.createParticles(this.activeTarget.x, this.activeTarget.y, "#00ffff");
-          console.log(`Frozen enemy "${this.activeTarget.word}" marked for death!`);
+          this.createParticles(
+            this.activeTarget.x,
+            this.activeTarget.y,
+            "#00ffff"
+          );
+          console.log(
+            `Frozen enemy "${this.activeTarget.word}" marked for death!`
+          );
           this.currentInput = "";
           this.activeTarget = null;
           setTimeout(() => this.cat.setTyping(false), 100);
@@ -5423,7 +6259,7 @@ class Game {
         this.cat.setEmotion("confident");
       }
     }, 3000);
-    
+
     // Return cat to center after boss 2 (Word Demon) fight
     if (wasBoss2) {
       this.cat.x = CONFIG.canvas.width / 2;
@@ -5433,7 +6269,7 @@ class Game {
     // Clear boss
     this.boss = null;
     this.isBossWave = false;
-    
+
     // Progress to next wave after boss defeat
     this.wave++;
     document.getElementById("wave").textContent = this.wave;
@@ -5514,12 +6350,12 @@ class Game {
     let scoreGained = CONFIG.game.pointsPerEnemy * (1 + comboMultiplier * 0.2);
     let coinGained = 0;
 
-    if (this.gameMode === 'endless') {
-        if (this.difficultyModifier === 'hard') {
-            scoreGained *= 1.1;
-        } else if (this.difficultyModifier === 'insane') {
-            scoreGained *= 1.25;
-        }
+    if (this.gameMode === "endless") {
+      if (this.difficultyModifier === "hard") {
+        scoreGained *= 1.1;
+      } else if (this.difficultyModifier === "insane") {
+        scoreGained *= 1.25;
+      }
     }
     this.score += scoreGained;
     document.getElementById("score").textContent = Math.floor(this.score);
@@ -5533,15 +6369,14 @@ class Game {
       coinGained += 1;
     }
 
-    if (this.gameMode === 'endless') {
-        if (this.difficultyModifier === 'hard') {
-            coinGained *= 1.05;
-        } else if (this.difficultyModifier === 'insane') {
-            coinGained *= 1.15;
-        }
+    if (this.gameMode === "endless") {
+      if (this.difficultyModifier === "hard") {
+        coinGained *= 1.05;
+      } else if (this.difficultyModifier === "insane") {
+        coinGained *= 1.15;
+      }
     }
     this.addCoins(coinGained);
-
 
     // Remove enemy
     const index = this.enemies.indexOf(enemy);
@@ -5588,48 +6423,54 @@ class Game {
       this.powerUpInventory = {};
       return;
     }
-    
+
     let powerUpId;
-    
+
     // Slot 1 is ALWAYS shield (hardcoded)
     if (slotNumber === 1) {
       powerUpId = "shield";
-    } 
+    }
     // Slot 2 cycles through other powerups
     else if (slotNumber === 2) {
       const otherPowerUps = ["apocalypse", "heal", "freeze"];
-      const availableOthers = otherPowerUps.filter(id => 
-        this.powerUpInventory[id] && this.powerUpInventory[id] > 0
+      const availableOthers = otherPowerUps.filter(
+        (id) => this.powerUpInventory[id] && this.powerUpInventory[id] > 0
       );
-      
+
       if (availableOthers.length === 0) {
         console.log("No other powerups available");
         return;
       }
-      
+
       // Use the first available other powerup
       powerUpId = availableOthers[0];
     } else {
       return; // Only 2 keys now
     }
-    
+
     // Check if we have this powerup
-    if (!this.powerUpInventory[powerUpId] || this.powerUpInventory[powerUpId] <= 0) {
+    if (
+      !this.powerUpInventory[powerUpId] ||
+      this.powerUpInventory[powerUpId] <= 0
+    ) {
       console.log(`No ${powerUpId} in inventory`);
       return;
     }
-    
+
     // Check if any powerup is already active (prevent stacking)
     if (this.shieldActive || this.freezeActive) {
       console.log("Cannot use powerup - another powerup is already active!");
       return;
     }
-    
+
     // Use the powerup
     this.powerUpInventory[powerUpId]--;
     this.activatePowerUp(powerUpId);
     this.saveState();
-    console.log(`Used powerup ${powerUpId} from slot ${slotNumber}. Remaining:`, this.powerUpInventory[powerUpId]);
+    console.log(
+      `Used powerup ${powerUpId} from slot ${slotNumber}. Remaining:`,
+      this.powerUpInventory[powerUpId]
+    );
   }
 
   createParticles(x, y, color) {
@@ -5651,56 +6492,60 @@ class Game {
     // In arcade mode, waves advance when all enemies are defeated (not score-based)
     // Boss waves are handled separately in defeatBoss()
     // This function is now mainly just for endless mode score tracking
-    if (this.gameMode === 'endless') {
-        // In endless mode, the wave is just the score divided by a constant
-        const newWave = Math.floor(this.score / 500) + 1;
-        if (newWave > this.wave) {
-            this.wave = newWave;
-            document.getElementById("wave").textContent = this.wave;
-            this.showWaveNotification(this.wave);
-            SoundFX.waveComplete();
-        }
-        return;
+    if (this.gameMode === "endless") {
+      // In endless mode, the wave is just the score divided by a constant
+      const newWave = Math.floor(this.score / 500) + 1;
+      if (newWave > this.wave) {
+        this.wave = newWave;
+        document.getElementById("wave").textContent = this.wave;
+        this.showWaveNotification(this.wave);
+        SoundFX.waveComplete();
+      }
+      return;
     }
     // Arcade mode now uses checkWaveAdvancement() instead
   }
-  
+
   checkWaveAdvancement() {
     // Only advance wave in arcade mode when all enemies are cleared
-    if (this.gameMode !== 'arcade') return;
+    if (this.gameMode !== "arcade") return;
     if (this.isBossWave || this.boss) return; // Don't advance during boss fight
-    
+
     // Check if all enemies have been defeated AND we've spawned all enemies for this wave
-    if (this.enemies.length === 0 && 
-        this.enemiesSpawnedThisWave >= this.maxEnemiesThisWave && 
-        !this.waveCleared) {
+    if (
+      this.enemies.length === 0 &&
+      this.enemiesSpawnedThisWave >= this.maxEnemiesThisWave &&
+      !this.waveCleared
+    ) {
       this.waveCleared = true; // Mark as cleared
-      
+
       // Small delay before advancing to next wave
       setTimeout(() => {
         this.wave++;
         document.getElementById("wave").textContent = this.wave;
         this.waveCleared = false; // Reset flag
-        
+
         // Calculate enemies for next wave: 10, 12, 14, 16, 18, 20 (capped at 20)
         this.maxEnemiesThisWave = Math.min(10 + (this.wave - 1) * 2, 20);
         this.enemiesSpawnedThisWave = 0; // Reset spawn counter
-        
+
         // Check if next wave is a boss wave
         if (this.wave % CONFIG.boss.spawnEveryWaves === 0) {
           this.spawnBoss();
         } else {
           // Show wave notification
           this.showWaveNotification(this.wave);
-          
+
           // Grant wave reward
           this.grantWaveReward();
-          
+
           // Play wave complete sound
           SoundFX.waveComplete();
         }
-        
-        console.log(`=== WAVE ${this.wave} START - ${this.maxEnemiesThisWave} enemies total ===`);
+
+        console.log(
+          `=== WAVE ${this.wave} START - ${this.maxEnemiesThisWave} enemies total ===`
+        );
       }, 500); // 0.5 second delay between waves (faster pace)
     }
   }
@@ -5773,7 +6618,7 @@ class Game {
         this.freezeActive = true;
         this.freezeDuration = 8000; // 8 seconds
         this.frozenEnemies = [];
-        
+
         // Freeze all enemies in place
         this.enemies.forEach((enemy) => {
           this.frozenEnemies.push({
@@ -5781,14 +6626,16 @@ class Game {
             originalSpeed: enemy.speed,
             originalX: enemy.x,
             originalY: enemy.y,
-            wasTyped: false
+            wasTyped: false,
           });
           enemy.speed = 0; // Completely freeze
           enemy.frozen = true;
         });
-        
+
         SoundFX.timeFreeze();
-        console.log(`Froze ${this.frozenEnemies.length} enemies! Type them to mark for death.`);
+        console.log(
+          `Froze ${this.frozenEnemies.length} enemies! Type them to mark for death.`
+        );
         break;
     }
   }
@@ -5809,17 +6656,21 @@ class Game {
     if (Math.random() < 0.3) {
       // Pick random powerup to add to inventory
       const powerUpTypes = ["shield", "apocalypse", "heal", "freeze"];
-      const chosenPowerUp = powerUpTypes[Math.floor(Math.random() * powerUpTypes.length)];
-      
+      const chosenPowerUp =
+        powerUpTypes[Math.floor(Math.random() * powerUpTypes.length)];
+
       // Add to inventory
       if (!this.powerUpInventory) {
         this.powerUpInventory = {};
       }
-      this.powerUpInventory[chosenPowerUp] = (this.powerUpInventory[chosenPowerUp] || 0) + 1;
-      
+      this.powerUpInventory[chosenPowerUp] =
+        (this.powerUpInventory[chosenPowerUp] || 0) + 1;
+
       // Find powerup info for display
-      const powerUpItem = SHOP_ITEMS.powerUps.find(p => p.id === chosenPowerUp);
-      
+      const powerUpItem = SHOP_ITEMS.powerUps.find(
+        (p) => p.id === chosenPowerUp
+      );
+
       // Show reward notification
       this.rewardNotification = {
         name: `${powerUpItem.name} +1`,
@@ -5829,7 +6680,7 @@ class Game {
         time: 0,
         duration: 3000,
       };
-      
+
       console.log(`WAVE REWARD: ${powerUpItem.name} added to inventory!`);
       SoundFX.rewardGranted();
     } else {
@@ -5871,18 +6722,18 @@ class Game {
         this.gameOver();
       }
     }
-    
+
     // Check HALO collision damage for Boss 2 (Spell Weaver) and Boss 3 (Word Demon)
     if (this.boss && (this.boss.bossIndex === 1 || this.boss.bossIndex === 2)) {
       // Check if cat is within halo/ring range but not touching the boss body
       const dx = this.boss.x - centerX;
       const dy = this.boss.y - centerY;
       const distance = Math.sqrt(dx * dx + dy * dy);
-      
+
       // Halo damage zone: between size/2 + 50 and size/2 + 150
       const haloInnerRadius = this.boss.size / 2 + 50;
       const haloOuterRadius = this.boss.size / 2 + 150;
-      
+
       if (distance > haloInnerRadius && distance < haloOuterRadius) {
         // Only damage occasionally (every ~1 second) to avoid instant death
         if (!this.lastHaloDamage || Date.now() - this.lastHaloDamage > 1000) {
@@ -5895,7 +6746,7 @@ class Game {
             this.createParticles(this.cat.x, this.cat.y, "#00ffff");
             SoundFX.shieldBlock();
           }
-          
+
           if (this.cat.health <= 0) {
             this.gameOver();
           }
@@ -5910,7 +6761,7 @@ class Game {
         const dx = minion.x - centerX;
         const dy = minion.y - centerY;
         const distance = Math.sqrt(dx * dx + dy * dy);
-        
+
         if (distance < minion.size + 30) {
           const blocked = !this.cat.tryTakeDamage(5, this.shieldActive);
           if (!blocked) {
@@ -5920,10 +6771,10 @@ class Game {
             this.createParticles(this.cat.x, this.cat.y, "#00ffff");
             SoundFX.shieldBlock();
           }
-          
+
           // Remove minion
           this.boss.minions.splice(i, 1);
-          
+
           if (this.cat.health <= 0) {
             this.gameOver();
           }
@@ -5938,7 +6789,7 @@ class Game {
         const dx = rocket.x - centerX;
         const dy = rocket.y - centerY;
         const distance = Math.sqrt(dx * dx + dy * dy);
-        
+
         if (distance < rocket.size + 30) {
           const blocked = !this.cat.tryTakeDamage(15, this.shieldActive); // Rockets hit hard!
           if (!blocked) {
@@ -5948,13 +6799,13 @@ class Game {
             this.createParticles(this.cat.x, this.cat.y, "#00ffff");
             SoundFX.shieldBlock();
           }
-          
+
           // Explosion effect
           this.createParticles(rocket.x, rocket.y, "#ff4500");
-          
+
           // Remove rocket
           this.boss.rockets.splice(i, 1);
-          
+
           if (this.cat.health <= 0) {
             this.gameOver();
           }
@@ -5974,31 +6825,36 @@ class Game {
           this.createParticles(this.cat.x, this.cat.y, "#00ffff");
           SoundFX.shieldBlock();
         }
-        
+
         // Handle typing progress on collision
         // If this colliding enemy is the one we're actively typing, reset progress
         if (this.activeTarget === collidedEnemy) {
           // Check if there's another enemy with the same word to transfer progress to
           const sameWordEnemy = this.enemies.find(
-            (e) => e !== collidedEnemy && 
-                   e.word.toLowerCase() === collidedEnemy.word.toLowerCase()
+            (e) =>
+              e !== collidedEnemy &&
+              e.word.toLowerCase() === collidedEnemy.word.toLowerCase()
           );
-          
+
           if (sameWordEnemy) {
             // Transfer progress to the other enemy with the same word
             sameWordEnemy.typedIndex = collidedEnemy.typedIndex;
             sameWordEnemy.targeted = true;
             this.activeTarget = sameWordEnemy;
-            console.log(`Progress transferred to another "${sameWordEnemy.word}"`);
+            console.log(
+              `Progress transferred to another "${sameWordEnemy.word}"`
+            );
           } else {
             // No other enemy with same word, reset typing progress
             this.currentInput = "";
             this.activeTarget = null;
-            console.log(`Typing progress reset - "${collidedEnemy.word}" collided`);
+            console.log(
+              `Typing progress reset - "${collidedEnemy.word}" collided`
+            );
           }
         }
         // If a different enemy collided (not the one we're typing), keep progress
-        
+
         this.enemies.splice(i, 1);
 
         if (this.cat.health <= 0) {
@@ -6013,10 +6869,10 @@ class Game {
     this.cat.setEmotion("defeated"); // X_X
     BackgroundMusic.stop();
     SoundFX.gameOver();
-    
+
     // Save high score
     this.isNewHighScore = this.saveHighScore(this.score, this.wave);
-    
+
     this.showGameOverScreen();
   }
 
@@ -6036,17 +6892,21 @@ class Game {
     // Only spawn normal enemies if not boss wave
     if (!this.isBossWave) {
       // Arcade mode: spawn a set number of enemies per wave
-      if (this.gameMode === 'arcade') {
+      if (this.gameMode === "arcade") {
         const spawnRate = CONFIG.enemy.spawnInterval / (1 + this.wave * 0.1);
         const currentTime = Date.now();
 
         // Only spawn if we haven't reached the max for this wave
-        if (this.enemiesSpawnedThisWave < this.maxEnemiesThisWave && 
-            currentTime - this.lastSpawnTime > spawnRate) {
+        if (
+          this.enemiesSpawnedThisWave < this.maxEnemiesThisWave &&
+          currentTime - this.lastSpawnTime > spawnRate
+        ) {
           this.spawnEnemy();
           this.enemiesSpawnedThisWave++;
           this.lastSpawnTime = currentTime;
-          console.log(`Spawned enemy ${this.enemiesSpawnedThisWave}/${this.maxEnemiesThisWave} for wave ${this.wave}`);
+          console.log(
+            `Spawned enemy ${this.enemiesSpawnedThisWave}/${this.maxEnemiesThisWave} for wave ${this.wave}`
+          );
         }
       } else {
         // Endless mode: keep spawning continuously
@@ -6142,9 +7002,9 @@ class Game {
       this.freezeDuration -= deltaTime;
       if (this.freezeDuration <= 0) {
         this.freezeActive = false;
-        
+
         // When freeze ends, kill all typed enemies and unfreeze the rest
-        this.frozenEnemies.forEach(frozenEntry => {
+        this.frozenEnemies.forEach((frozenEntry) => {
           const enemy = frozenEntry.enemy;
           if (this.enemies.includes(enemy)) {
             if (frozenEntry.wasTyped) {
@@ -6157,7 +7017,7 @@ class Game {
             }
           }
         });
-        
+
         this.frozenEnemies = [];
         console.log("Freeze effect expired - typed enemies destroyed!");
       }
@@ -6168,13 +7028,16 @@ class Game {
 
     // Update wave (endless mode only uses score-based progression)
     this.updateWave();
-    
+
     // Check wave advancement (arcade mode uses enemy-clear-based progression)
     this.checkWaveAdvancement();
   }
 
   drawPowerUpInventory() {
-    if (!this.powerUpInventory || Object.keys(this.powerUpInventory).length === 0) {
+    if (
+      !this.powerUpInventory ||
+      Object.keys(this.powerUpInventory).length === 0
+    ) {
       return;
     }
 
@@ -6191,34 +7054,34 @@ class Game {
       { id: "shield", symbol: "⬢", color: "#00bfff" },
       { id: "apocalypse", symbol: "✦", color: "#ff0000" },
       { id: "heal", symbol: "♥", color: "#00ff00" },
-      { id: "freeze", symbol: "❄", color: "#aaddff" }
+      { id: "freeze", symbol: "❄", color: "#aaddff" },
     ];
-    
+
     let xOffset = 0;
     powerUps.forEach((powerUp) => {
       const count = this.powerUpInventory[powerUp.id] || 0;
       const x = startX + xOffset;
       const y = startY;
-      
+
       // Draw icon
       this.ctx.font = `${iconSize}px Arial`;
       this.ctx.fillStyle = powerUp.color;
-      this.ctx.textAlign = 'center';
-      this.ctx.textBaseline = 'middle';
-      this.ctx.fillText(powerUp.symbol, x + iconSize/2, y + iconSize/2);
-      
+      this.ctx.textAlign = "center";
+      this.ctx.textBaseline = "middle";
+      this.ctx.fillText(powerUp.symbol, x + iconSize / 2, y + iconSize / 2);
+
       // Draw count in bottom-right of icon (if > 0)
       if (count > 0) {
         this.ctx.font = '10px "Press Start 2P"';
-        this.ctx.fillStyle = '#ffffff';
-        this.ctx.strokeStyle = '#000000';
+        this.ctx.fillStyle = "#ffffff";
+        this.ctx.strokeStyle = "#000000";
         this.ctx.lineWidth = 3;
-        this.ctx.textAlign = 'right';
-        this.ctx.textBaseline = 'bottom';
+        this.ctx.textAlign = "right";
+        this.ctx.textBaseline = "bottom";
         this.ctx.strokeText(count.toString(), x + iconSize, y + iconSize);
         this.ctx.fillText(count.toString(), x + iconSize, y + iconSize);
       }
-      
+
       xOffset += iconSize + padding;
     });
 
@@ -6411,13 +7274,17 @@ class Game {
 
     // Powerup Inventory Display (bottom right)
     this.drawPowerUpInventory();
-    
+
     // Movement hint for Word Demon boss fight
     if (this.boss && this.boss.bossIndex === 2) {
       this.ctx.font = '10px "Press Start 2P"';
       this.ctx.fillStyle = "#00ffff";
       this.ctx.textAlign = "center";
-      this.ctx.fillText("Type: up, down, left, right to dodge!", CONFIG.canvas.width / 2, CONFIG.canvas.height - 20);
+      this.ctx.fillText(
+        "Type: up, down, left, right to dodge!",
+        CONFIG.canvas.width / 2,
+        CONFIG.canvas.height - 20
+      );
     }
 
     // WPM Counter
@@ -6474,7 +7341,11 @@ class Game {
 
     this.ctx.font = '8px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
-    this.ctx.fillText("Use mouse wheel to scroll", CONFIG.canvas.width / 2, 105);
+    this.ctx.fillText(
+      "Use mouse wheel to scroll",
+      CONFIG.canvas.width / 2,
+      105
+    );
 
     this.ctx.textAlign = "left";
     let y = 150;
@@ -6651,7 +7522,10 @@ class Game {
 
     // Calculate total content height and max scroll
     const totalContentHeight = y + 50; // Add padding at bottom
-    const maxScroll = Math.max(0, totalContentHeight - CONFIG.canvas.height + 100);
+    const maxScroll = Math.max(
+      0,
+      totalContentHeight - CONFIG.canvas.height + 100
+    );
 
     // Fixed footer
     this.ctx.restore();
@@ -6660,23 +7534,37 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#ffff00";
     this.ctx.textAlign = "center";
-    this.ctx.fillText("Press . to close", CONFIG.canvas.width / 2, CONFIG.canvas.height - 40);
+    this.ctx.fillText(
+      "Press . to close",
+      CONFIG.canvas.width / 2,
+      CONFIG.canvas.height - 40
+    );
 
     // Scroll indicator
     if (maxScroll > 0) {
       const scrollBarHeight = CONFIG.canvas.height - 150;
       const scrollBarY = 120;
-      const thumbHeight = Math.max(30, scrollBarHeight * (CONFIG.canvas.height / totalContentHeight));
-      const thumbY = scrollBarY + (this.helpScrollY / maxScroll) * (scrollBarHeight - thumbHeight);
+      const thumbHeight = Math.max(
+        30,
+        scrollBarHeight * (CONFIG.canvas.height / totalContentHeight)
+      );
+      const thumbY =
+        scrollBarY +
+        (this.helpScrollY / maxScroll) * (scrollBarHeight - thumbHeight);
 
       this.ctx.fillStyle = "#333333";
-      this.ctx.fillRect(CONFIG.canvas.width - 20, scrollBarY, 10, scrollBarHeight);
+      this.ctx.fillRect(
+        CONFIG.canvas.width - 20,
+        scrollBarY,
+        10,
+        scrollBarHeight
+      );
       this.ctx.fillStyle = "#888888";
       this.ctx.fillRect(CONFIG.canvas.width - 20, thumbY, 10, thumbHeight);
     }
 
     this.ctx.restore();
-    
+
     // Store maxScroll for use in scroll event
     this.helpMaxScrollY = maxScroll;
   }
@@ -6710,7 +7598,7 @@ class Game {
       requestAnimationFrame((t) => this.gameLoop(t));
       return;
     }
-    
+
     // Handle start/gameover states
     if (this.state === "start") {
       this.showStartScreen();
@@ -6720,7 +7608,7 @@ class Game {
       requestAnimationFrame((t) => this.gameLoop(t));
       return;
     }
-    
+
     if (this.state === "gameover") {
       this.showGameOverScreen();
       if (this.showHelp) {
@@ -6736,7 +7624,7 @@ class Game {
       requestAnimationFrame((t) => this.gameLoop(t));
       return;
     }
-    
+
     // Handle help overlay during gameplay - pause game updates
     if (this.showHelp && this.state === "playing") {
       this.draw();
