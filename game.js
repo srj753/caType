@@ -5124,13 +5124,13 @@ class Game {
         } else if (e.key === "`") {
           e.preventDefault();
           this.enterShop();
-        } else if (e.key === "l" || e.key === "L") {
+        } else if (e.key === "Tab") {
           e.preventDefault();
           this.state = "leaderboard";
           this.showLeaderboard();
         }
       } else if (this.state === "leaderboard") {
-        if (e.key === "Escape" || e.key === "l" || e.key === "L") {
+        if (e.key === "Escape" || e.key === "Tab") {
           e.preventDefault();
           this.state = "start";
           this.showStartScreen();
@@ -5389,7 +5389,7 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#00ffff";
     this.ctx.fillText("Press . for HELP", CONFIG.canvas.width / 2, 440);
-    this.ctx.fillText("Press L for LEADERBOARD", CONFIG.canvas.width / 2, 460);
+    this.ctx.fillText("Press TAB for LEADERBOARD", CONFIG.canvas.width / 2, 460);
 
     // Blinking start indicator
     this.ctx.font = '18px "Press Start 2P"';
@@ -5589,7 +5589,7 @@ class Game {
     this.ctx.fillStyle = "#00ff00";
     const blink = Math.floor(Date.now() / 500) % 2;
     if (blink) {
-      this.ctx.fillText("Press ESC or L to Return", CONFIG.canvas.width / 2, 640);
+      this.ctx.fillText("Press ESC or TAB to Return", CONFIG.canvas.width / 2, 640);
     }
   }
 
