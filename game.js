@@ -5389,7 +5389,11 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#00ffff";
     this.ctx.fillText("Press . for HELP", CONFIG.canvas.width / 2, 440);
-    this.ctx.fillText("Press TAB for LEADERBOARD", CONFIG.canvas.width / 2, 460);
+    this.ctx.fillText(
+      "Press TAB for LEADERBOARD",
+      CONFIG.canvas.width / 2,
+      460
+    );
 
     // Blinking start indicator
     this.ctx.font = '18px "Press Start 2P"';
@@ -5527,7 +5531,7 @@ class Game {
 
     // Load scores
     const scores = this.loadHighScores();
-    
+
     // Column headers
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
@@ -5544,7 +5548,7 @@ class Game {
     // Draw all scores (top 10)
     for (let i = 0; i < Math.min(10, scores.length); i++) {
       const yPos = 180 + i * 40;
-      
+
       // Rank
       this.ctx.textAlign = "right";
       this.ctx.fillStyle = i < 3 ? "#ffaa00" : "#888888";
@@ -5589,7 +5593,11 @@ class Game {
     this.ctx.fillStyle = "#00ff00";
     const blink = Math.floor(Date.now() / 500) % 2;
     if (blink) {
-      this.ctx.fillText("Press ESC or TAB to Return", CONFIG.canvas.width / 2, 640);
+      this.ctx.fillText(
+        "Press ESC or TAB to Return",
+        CONFIG.canvas.width / 2,
+        640
+      );
     }
   }
 
@@ -5622,7 +5630,7 @@ class Game {
     this.freezeActive = false;
     this.freezeDuration = 0;
     this.frozenEnemies = [];
-    
+
     // Clear apocalypse countdown if active
     if (this.apocalypseCountdownInterval) {
       clearInterval(this.apocalypseCountdownInterval);
@@ -5631,6 +5639,9 @@ class Game {
     this.apocalypseCountdown = 0;
     // Don't reset powerUpInventory - it's persistent!
     this.lastSpawnTime = Date.now();
+  // Powerup cooldown tracking
+  this.powerupCooldownMs = 3000; // 3 seconds between uses
+  this.lastPowerupUsedAt = 0;
 
     document.getElementById("score").textContent = "0";
     document.getElementById("wave").textContent = "1";
@@ -6535,29 +6546,16 @@ class Game {
       return;
     }
 
-    let powerUpId;
+    // Map direct keys: 1 -> shield, 2 -> apocalypse, 3 -> heal, 4 -> freeze
+    const mapping = {
+      1: "shield",
+      2: "apocalypse",
+      3: "heal",
+      4: "freeze",
+    };
 
-    // Slot 1 is ALWAYS shield (hardcoded)
-    if (slotNumber === 1) {
-      powerUpId = "shield";
-    }
-    // Slot 2 cycles through other powerups
-    else if (slotNumber === 2) {
-      const otherPowerUps = ["apocalypse", "heal", "freeze"];
-      const availableOthers = otherPowerUps.filter(
-        (id) => this.powerUpInventory[id] && this.powerUpInventory[id] > 0
-      );
-
-      if (availableOthers.length === 0) {
-        console.log("No other powerups available");
-        return;
-      }
-
-      // Use the first available other powerup
-      powerUpId = availableOthers[0];
-    } else {
-      return; // Only 2 keys now
-    }
+    const powerUpId = mapping[slotNumber];
+    if (!powerUpId) return;
 
     // Check if we have this powerup
     if (
@@ -6565,6 +6563,13 @@ class Game {
       this.powerUpInventory[powerUpId] <= 0
     ) {
       console.log(`No ${powerUpId} in inventory`);
+      return;
+    }
+
+    // Check cooldown
+    const now = Date.now();
+    if (now - (this.lastPowerupUsedAt || 0) < this.powerupCooldownMs) {
+      console.log("Powerup is on cooldown");
       return;
     }
 
@@ -6576,10 +6581,11 @@ class Game {
 
     // Use the powerup
     this.powerUpInventory[powerUpId]--;
+    this.lastPowerupUsedAt = now;
     this.activatePowerUp(powerUpId);
     this.saveState();
     console.log(
-      `Used powerup ${powerUpId} from slot ${slotNumber}. Remaining:`,
+      `Used powerup ${powerUpId} (key ${slotNumber}). Remaining:`,
       this.powerUpInventory[powerUpId]
     );
   }
@@ -6697,14 +6703,14 @@ class Game {
         SoundFX.shieldActivate();
         break;
       case "apocalypse":
-        // Show countdown notification
-        this.apocalypseCountdown = 5; // 5 seconds
+  // Show countdown notification
+  this.apocalypseCountdown = 3; // 3 seconds
         this.apocalypseCountdownInterval = setInterval(() => {
           this.apocalypseCountdown--;
           if (this.apocalypseCountdown <= 0) {
             clearInterval(this.apocalypseCountdownInterval);
             this.apocalypseCountdownInterval = null;
-            
+
             // Now trigger the apocalypse
             SoundFX.apocalypse();
             const enemiesCopy = [...this.enemies];
@@ -7333,13 +7339,13 @@ class Game {
       this.ctx.fillStyle = "#ff0000";
       this.ctx.shadowColor = "#ff0000";
       this.ctx.shadowBlur = 30;
-      
+
       this.ctx.fillText(
         `APOCALYPSE IN ${this.apocalypseCountdown}`,
         CONFIG.canvas.width / 2,
         CONFIG.canvas.height / 2
       );
-      
+
       this.ctx.shadowBlur = 0;
       this.ctx.restore();
     }
@@ -7611,19 +7617,31 @@ class Game {
     this.ctx.fillStyle = "#ff0000";
     this.ctx.fillText("APOCALYPSE", 140, y);
     this.ctx.fillStyle = "#ffffff";
-    this.ctx.fillText("- 5s countdown, then clears all enemies", 140, y + lineHeight - 5);
+    this.ctx.fillText(
+      "- 5s countdown, then clears all enemies",
+      140,
+      y + lineHeight - 5
+    );
     y += lineHeight * 2;
 
     this.ctx.fillStyle = "#00ff00";
     this.ctx.fillText("HEAL", 140, y);
     this.ctx.fillStyle = "#ffffff";
-    this.ctx.fillText("- Restores 30 health instantly", 140, y + lineHeight - 5);
+    this.ctx.fillText(
+      "- Restores 30 health instantly",
+      140,
+      y + lineHeight - 5
+    );
     y += lineHeight * 2;
 
     this.ctx.fillStyle = "#00bfff";
     this.ctx.fillText("FREEZE", 140, y);
     this.ctx.fillStyle = "#ffffff";
-    this.ctx.fillText("- Freeze enemies for 5s, stops spawning", 140, y + lineHeight - 5);
+    this.ctx.fillText(
+      "- Freeze enemies for 5s, stops spawning",
+      140,
+      y + lineHeight - 5
+    );
     y += lineHeight * 2;
 
     y += sectionGap;
