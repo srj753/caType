@@ -2518,12 +2518,51 @@ class Boss {
         }
       }
 
-      // Increase difficulty: add more clones as fight progresses
-      const maxSimultaneousClones = 1 + Math.floor(this.clonesDefeated / 3); // Start with 1, increase every 3 defeats
-      if (maxSimultaneousClones > 1 && this.physicalClone && now - this.lastCloneWave > 6000) {
-        // After initial wave, can spawn additional clones periodically
-        // This makes the fight progressively harder
-        this.cloneWaveInterval = Math.max(3000, 4000 - this.clonesDefeated * 200); // Faster spawns as fight goes on
+      // BLAST MECHANIC: If both real boss AND clone reach center, they BLAST
+      if (this.reachedCenter && this.physicalClone && this.physicalClone.reachedCenter) {
+        if (!this.blastTriggered) {
+          this.blastTriggered = true;
+          
+          // Show warning
+          if (window.game) {
+            window.game.showNotification("FAILED! They reached you!", "#ff0000", 2000);
+          }
+          
+          // Both deal damage
+          setTimeout(() => {
+            if (window.game && window.game.cat) {
+              const blocked1 = !window.game.cat.tryTakeDamage(15, window.game.shieldActive);
+              if (!blocked1) {
+                window.game.updateHealthBar();
+                SoundFX.damage();
+              } else {
+                SoundFX.shieldBlock();
+              }
+              
+              // Second hit from clone
+              setTimeout(() => {
+                const blocked2 = !window.game.cat.tryTakeDamage(15, window.game.shieldActive);
+                if (!blocked2) {
+                  window.game.updateHealthBar();
+                  SoundFX.damage();
+                } else {
+                  SoundFX.shieldBlock();
+                }
+                
+                if (window.game.cat.health <= 0) {
+                  window.game.gameOver();
+                } else {
+                  // Respawn with increased difficulty
+                  this.clonesDefeated++; // Track failed attempts
+                  this.physicalClone = null;
+                  this.needsInitialSpawn = true;
+                  this.reachedCenter = false;
+                  this.blastTriggered = false;
+                }
+              }, 200);
+            }
+          }, 500);
+        }
       }
     }
 
@@ -3501,7 +3540,18 @@ class Boss {
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
 
-    const wordY = this.y + this.size / 2 + 10;
+    // Position word based on where boss is approaching from
+    let wordY = this.y + this.size / 2 + 10;
+    
+    // If boss is above screen center and moving down, put word above
+    const centerY = CONFIG.canvas.height / 2;
+    if (this.y < centerY && this.dirY > 0) {
+      wordY = this.y - this.size / 2 - 30; // Above boss
+      ctx.textBaseline = "bottom";
+    }
+    // If boss is below screen center and moving up, put word below (default)
+    // If boss is left/right, word below is fine
+    
     let currentX = this.x - (this.currentWord.length * 10) / 2;
 
     for (let i = 0; i < this.currentWord.length; i++) {
@@ -3517,6 +3567,7 @@ class Boss {
       currentX += 12;
     }
     ctx.shadowBlur = 0;
+    ctx.textBaseline = "top"; // Reset
   }
 
   drawCloneWord(ctx, clone) {
@@ -3525,7 +3576,16 @@ class Boss {
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
 
-    const wordY = clone.y + this.size / 2 + 10;
+    // Position word based on where clone is approaching from
+    let wordY = clone.y + this.size / 2 + 10;
+    
+    // If clone is above screen center and moving down, put word above
+    const centerY = CONFIG.canvas.height / 2;
+    if (clone.y < centerY && clone.dirY > 0) {
+      wordY = clone.y - this.size / 2 - 30; // Above clone
+      ctx.textBaseline = "bottom";
+    }
+    
     let currentX = clone.x - (clone.word.length * 10) / 2;
 
     for (let i = 0; i < clone.word.length; i++) {
@@ -3541,6 +3601,7 @@ class Boss {
       currentX += 12;
     }
     ctx.shadowBlur = 0;
+    ctx.textBaseline = "top"; // Reset
   }
 
   typeNextLetter(letter) {
@@ -4368,9 +4429,10 @@ class Game {
     this.notification = null;
     this.notificationTimeout = null;
 
-    // WPM tracking
-    this.wpmHistory = []; // Array of {timestamp, char} objects
+    // WPM tracking - only count completed words
+    this.completedWords = []; // Array of {timestamp, wordLength} objects
     this.currentWPM = 0;
+    this.totalCorrectChars = 0; // Track total correct characters typed
 
     // Cat breeds
     this.currentBreed = "orange_tabby"; // Default breed
@@ -5298,11 +5360,6 @@ class Game {
       }
 
       if (this.state === "playing") {
-        // Don't allow gameplay typing during name input (in case state is still "playing")
-        if (this.showNameInput) {
-          return;
-        }
-        
         // Number keys for powerups (1: shield, 2: apocalypse, 3: heal, 4: freeze)
         if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4") {
           e.preventDefault();
@@ -5805,16 +5862,11 @@ class Game {
       this.ctx.fillStyle = "#ffffff";
       this.ctx.fillText("Enter your name (optional):", CONFIG.canvas.width / 2, boxY + 75);
       
-      // Warning text - game paused
-      this.ctx.font = '8px "Press Start 2P"';
-      this.ctx.fillStyle = "#ff8800";
-      this.ctx.fillText("Game input disabled during name entry", CONFIG.canvas.width / 2, boxY + 90);
-      
       // Input field background
       const inputWidth = 400;
       const inputHeight = 40;
       const inputX = (CONFIG.canvas.width - inputWidth) / 2;
-      const inputY = boxY + 105;
+      const inputY = boxY + 90;
       
       this.ctx.fillStyle = "#000000";
       this.ctx.fillRect(inputX, inputY, inputWidth, inputHeight);
@@ -6512,22 +6564,9 @@ class Game {
   }
 
   handleTyping(key) {
-    // Track WPM
-    const now = Date.now();
-    this.wpmHistory.push({ timestamp: now, char: key });
-
-    // Remove entries older than 60 seconds
-    this.wpmHistory = this.wpmHistory.filter(
-      (entry) => now - entry.timestamp < 60000
-    );
-
-    // Calculate WPM (chars / 5 = words, then multiply by time factor to get per minute)
-    if (this.wpmHistory.length > 0) {
-      const timeSpan = (now - this.wpmHistory[0].timestamp) / 1000 / 60; // minutes
-      const charCount = this.wpmHistory.length;
-      this.currentWPM = timeSpan > 0 ? Math.round(charCount / 5 / timeSpan) : 0;
-    }
-
+    // WPM tracking moved to only count CORRECT keypresses
+    // This happens later when we confirm the key is correct
+    
     // Add to current input
     this.currentInput += key;
 
@@ -6598,6 +6637,9 @@ class Game {
         }
         
         // Boss word complete - damage boss!
+        // Update WPM for boss word
+        this.updateWPM(this.boss.currentWord.length);
+        
         const defeated = this.boss.takeDamage(25);
         SoundFX.comboHit(5);
         this.createParticles(this.boss.x, this.boss.y, "#ff0000");
@@ -6644,6 +6686,7 @@ class Game {
 
           if (minion.typedIndex >= minion.word.length) {
             // Minion defeated!
+            this.updateWPM(minion.word.length); // Track WPM
             minion.health = 0;
             SoundFX.comboHit(2);
             this.createParticles(minion.x, minion.y, "#9370db");
@@ -6674,6 +6717,7 @@ class Game {
 
           if (shield.typedIndex >= shield.word.length) {
             // Shield destroyed!
+            this.updateWPM(shield.word.length); // Track WPM
             shield.health = 0;
             SoundFX.comboHit(2);
             this.createParticles(shield.x, shield.y, "#ff00ff");
@@ -6743,6 +6787,12 @@ class Game {
         this.createParticles(this.cat.x, this.cat.y, "#ff0000");
         this.updateHealthBar();
         SoundFX.wrongType();
+        
+        // Check for game over
+        if (this.cat.health <= 0) {
+          this.gameOver();
+          return;
+        }
       } else {
         this.createParticles(this.cat.x, this.cat.y, "#00ffff");
         SoundFX.shieldBlock();
@@ -6909,6 +6959,9 @@ class Game {
   }
 
   defeatEnemy(enemy) {
+    // Update WPM based on completed word
+    this.updateWPM(enemy.word.length);
+    
     // Create projectile
     const projectile = new SpellEffect(
       "projectile",
@@ -7062,6 +7115,34 @@ class Game {
     this.activatePowerUp(powerUpId);
     this.saveState();
     console.log(`Used powerup ${powerUpId} (key ${slotNumber}). Remaining:`, this.powerUpInventory[powerUpId]);
+  }
+
+  updateWPM(wordLength) {
+    // Track completed word for WPM calculation
+    const now = Date.now();
+    this.completedWords.push({ timestamp: now, wordLength: wordLength });
+    this.totalCorrectChars += wordLength;
+
+    // Keep only last 10 seconds of data for more responsive WPM
+    this.completedWords = this.completedWords.filter(
+      (entry) => now - entry.timestamp < 10000
+    );
+
+    // Calculate WPM based on completed words in last 10 seconds
+    if (this.completedWords.length > 0) {
+      const timeSpan = (now - this.completedWords[0].timestamp) / 1000 / 60; // minutes
+      
+      // Sum up all word lengths (actual character count)
+      const totalChars = this.completedWords.reduce((sum, entry) => sum + entry.wordLength, 0);
+      
+      // Standard WPM: characters / 5 (average word length) per minute
+      // But we're using actual word lengths for more accuracy
+      if (timeSpan > 0) {
+        this.currentWPM = Math.round((totalChars / 5) / timeSpan);
+      }
+    } else {
+      this.currentWPM = 0;
+    }
   }
 
   createParticles(x, y, color) {
@@ -7249,6 +7330,13 @@ class Game {
       time: 0,
       duration: 3000,
     };
+
+    // Show hint after 1 second
+    setTimeout(() => {
+      if (this.boss) {
+        this.showNotification("Type the word below the boss!", "#00ffff", 2500);
+      }
+    }, 1000);
 
     SoundFX.apocalypse(); // Dramatic sound
   }
