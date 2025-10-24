@@ -1070,7 +1070,7 @@ const SHOP_ITEMS = {
       id: "shield",
       name: "Shield",
       cost: 50,
-      description: "Blocks next damage. Press 1 to use.",
+      description: "Blocks 50 HP damage for 15s. Press 1 to use.",
     },
     {
       id: "apocalypse",
@@ -2303,13 +2303,13 @@ class Cat {
     }, 300);
   }
 
-  tryTakeDamage(amount, shieldActive) {
-    if (shieldActive) {
-      console.log("SHIELD BLOCKED DAMAGE!");
-      return false; // Damage blocked
+  tryTakeDamage(amount, shieldActive, shieldHP) {
+    if (shieldActive && shieldHP > 0) {
+      console.log(`SHIELD BLOCKED ${amount} DAMAGE! Shield HP: ${shieldHP} -> ${Math.max(0, shieldHP - amount)}`);
+      return { blocked: true, shieldDamage: amount }; // Return how much damage shield took
     }
     this.takeDamage(amount);
-    return true; // Damage taken
+    return { blocked: false, shieldDamage: 0 }; // Damage taken by cat
   }
 
   setTyping(isTyping) {
@@ -2465,7 +2465,7 @@ class Boss {
 
       // Update shields (they orbit around the boss)
       this.shields.forEach((shield, index) => {
-        shield.angle += 0.02; // Rotation speed
+        shield.angle += 0.008; // Rotation speed (slowed down for readability)
         const radius = 120; // Distance from boss
         shield.x = this.x + Math.cos(shield.angle) * radius;
         shield.y = this.y + Math.sin(shield.angle) * radius;
@@ -2530,24 +2530,12 @@ class Boss {
           
           // Both deal damage
           setTimeout(() => {
-            if (window.game && window.game.cat) {
-              const blocked1 = !window.game.cat.tryTakeDamage(15, window.game.shieldActive);
-              if (!blocked1) {
-                window.game.updateHealthBar();
-                SoundFX.damage();
-              } else {
-                SoundFX.shieldBlock();
-              }
+            if (window.game) {
+              window.game.applyDamage(15);
               
               // Second hit from clone
               setTimeout(() => {
-                const blocked2 = !window.game.cat.tryTakeDamage(15, window.game.shieldActive);
-                if (!blocked2) {
-                  window.game.updateHealthBar();
-                  SoundFX.damage();
-                } else {
-                  SoundFX.shieldBlock();
-                }
+                window.game.applyDamage(15);
                 
                 if (window.game.cat.health <= 0) {
                   window.game.gameOver();
@@ -3540,17 +3528,15 @@ class Boss {
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
 
-    // Position word based on where boss is approaching from
-    let wordY = this.y + this.size / 2 + 10;
+    // Position word to avoid overlapping with boss body
+    // Default: below boss
+    let wordY = this.y + this.size / 2 + 20;
     
-    // If boss is above screen center and moving down, put word above
-    const centerY = CONFIG.canvas.height / 2;
-    if (this.y < centerY && this.dirY > 0) {
-      wordY = this.y - this.size / 2 - 30; // Above boss
-      ctx.textBaseline = "bottom";
+    // If boss is approaching from top (dirY positive = moving down), put word above
+    if (this.dirY > 0.5) {
+      wordY = this.y - this.size / 2 - 40;
     }
-    // If boss is below screen center and moving up, put word below (default)
-    // If boss is left/right, word below is fine
+    // If boss is approaching from left or right, keep word below (default is fine)
     
     let currentX = this.x - (this.currentWord.length * 10) / 2;
 
@@ -3567,7 +3553,6 @@ class Boss {
       currentX += 12;
     }
     ctx.shadowBlur = 0;
-    ctx.textBaseline = "top"; // Reset
   }
 
   drawCloneWord(ctx, clone) {
@@ -3576,14 +3561,13 @@ class Boss {
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
 
-    // Position word based on where clone is approaching from
-    let wordY = clone.y + this.size / 2 + 10;
+    // Position word to avoid overlapping with clone body
+    // Default: below clone
+    let wordY = clone.y + this.size / 2 + 20;
     
-    // If clone is above screen center and moving down, put word above
-    const centerY = CONFIG.canvas.height / 2;
-    if (clone.y < centerY && clone.dirY > 0) {
-      wordY = clone.y - this.size / 2 - 30; // Above clone
-      ctx.textBaseline = "bottom";
+    // If clone is approaching from top (dirY positive = moving down), put word above
+    if (clone.dirY > 0.5) {
+      wordY = clone.y - this.size / 2 - 40;
     }
     
     let currentX = clone.x - (clone.word.length * 10) / 2;
@@ -3601,7 +3585,6 @@ class Boss {
       currentX += 12;
     }
     ctx.shadowBlur = 0;
-    ctx.textBaseline = "top"; // Reset
   }
 
   typeNextLetter(letter) {
@@ -4407,6 +4390,8 @@ class Game {
     // Active buffs
     this.shieldActive = false;
     this.shieldDuration = 0;
+    this.shieldHP = 0; // Shield can absorb limited damage (50 HP)
+    this.maxShieldHP = 50; // Maximum shield capacity
     this.slowEnemiesActive = false;
     this.slowEnemiesDuration = 0;
     this.freezeActive = false;
@@ -6750,13 +6735,7 @@ class Game {
             this.showNotification("THAT'S THE CLONE!", "#ff0000", 2000);
             
             // Take damage for typing the wrong one
-            const blocked = !this.cat.tryTakeDamage(15, this.shieldActive);
-            if (!blocked) {
-              this.updateHealthBar();
-            } else {
-              this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-              SoundFX.shieldBlock();
-            }
+            this.applyDamage(15);
 
             // Reset both boss and clone
             this.boss.typedIndex = 0;
@@ -6779,13 +6758,10 @@ class Game {
       // No matching enemy - miss!
       console.log(`MISS! No enemy matches "${this.currentInput}"`);
       this.currentInput = ""; // Reset input
-      const blocked = !this.cat.tryTakeDamage(
-        CONFIG.game.missHealthPenalty,
-        this.shieldActive
-      );
-      if (!blocked) {
+      
+      const damageTaken = this.applyDamage(CONFIG.game.missHealthPenalty);
+      if (damageTaken) {
         this.createParticles(this.cat.x, this.cat.y, "#ff0000");
-        this.updateHealthBar();
         SoundFX.wrongType();
         
         // Check for game over
@@ -6793,9 +6769,6 @@ class Game {
           this.gameOver();
           return;
         }
-      } else {
-        this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-        SoundFX.shieldBlock();
       }
       this.comboCount = 0; // Break combo
       return;
@@ -7254,7 +7227,9 @@ class Game {
     switch (powerUpId) {
       case "shield":
         this.shieldActive = true;
-        this.shieldDuration = 8000; // 8 seconds (reduced from 10)
+        this.shieldDuration = 15000; // 15 seconds
+        this.shieldHP = this.maxShieldHP; // 50 HP shield
+        console.log(`Shield activated! Can absorb up to ${this.maxShieldHP} damage for 15 seconds`);
         SoundFX.shieldActivate();
         break;
       case "apocalypse":
@@ -7411,20 +7386,37 @@ class Game {
     }, duration);
   }
 
+  applyDamage(amount) {
+    // Helper method to apply damage with shield check
+    const damageResult = this.cat.tryTakeDamage(amount, this.shieldActive, this.shieldHP);
+    
+    if (damageResult.blocked) {
+      // Shield absorbed damage
+      this.shieldHP = Math.max(0, this.shieldHP - damageResult.shieldDamage);
+      this.createParticles(this.cat.x, this.cat.y, "#00ffff");
+      SoundFX.shieldBlock();
+      
+      // Check if shield broke
+      if (this.shieldHP <= 0) {
+        this.shieldActive = false;
+        this.showNotification("Shield broken!", "#ff8800", 1500);
+      }
+      return false; // Damage was blocked
+    } else {
+      // Damage taken
+      this.updateHealthBar();
+      SoundFX.damage();
+      return true; // Damage was taken
+    }
+  }
+
   checkCollisions() {
     const centerX = CONFIG.canvas.width / 2;
     const centerY = CONFIG.canvas.height / 2;
 
     // Check boss collision (body contact only)
     if (this.boss && this.boss.isNearCenter(centerX, centerY)) {
-      const blocked = !this.cat.tryTakeDamage(20, this.shieldActive); // Boss hits harder!
-      if (!blocked) {
-        this.updateHealthBar();
-        SoundFX.damage();
-      } else {
-        this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-        SoundFX.shieldBlock();
-      }
+      this.applyDamage(20); // Boss hits harder!
 
       // Boss doesn't disappear on hit, just bounces back
       this.boss.x -= this.boss.dirX * 50;
@@ -7448,15 +7440,7 @@ class Game {
         if (!this.boss.lastProximityDamage) this.boss.lastProximityDamage = 0;
         
         if (now - this.boss.lastProximityDamage > 1000) {
-          const blocked = !this.cat.tryTakeDamage(8, this.shieldActive);
-          if (!blocked) {
-            this.updateHealthBar();
-            SoundFX.damage();
-          } else {
-            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-            SoundFX.shieldBlock();
-          }
-          
+          this.applyDamage(8);
           this.boss.lastProximityDamage = now;
           
           if (this.cat.health <= 0) {
@@ -7475,14 +7459,7 @@ class Game {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 40) { // Shield collision radius
-          const blocked = !this.cat.tryTakeDamage(10, this.shieldActive);
-          if (!blocked) {
-            this.updateHealthBar();
-            SoundFX.damage();
-          } else {
-            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-            SoundFX.shieldBlock();
-          }
+          this.applyDamage(10);
 
           // Shields don't get destroyed on collision with player
           
@@ -7501,14 +7478,7 @@ class Game {
       const distance = Math.sqrt(dx * dx + dy * dy);
 
       if (distance < this.boss.size / 2 + 30) {
-        const blocked = !this.cat.tryTakeDamage(15, this.shieldActive);
-        if (!blocked) {
-          this.updateHealthBar();
-          SoundFX.damage();
-        } else {
-          this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-          SoundFX.shieldBlock();
-        }
+        this.applyDamage(15);
 
         // Clone bounces back
         clone.x -= clone.dirX * 50;
@@ -7529,14 +7499,7 @@ class Game {
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < minion.size + 30) {
-          const blocked = !this.cat.tryTakeDamage(5, this.shieldActive);
-          if (!blocked) {
-            this.updateHealthBar();
-            SoundFX.damage();
-          } else {
-            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-            SoundFX.shieldBlock();
-          }
+          this.applyDamage(5);
 
           // Remove minion
           this.boss.minions.splice(i, 1);
@@ -7552,14 +7515,7 @@ class Game {
     for (let i = this.enemies.length - 1; i >= 0; i--) {
       if (this.enemies[i].isNearCenter(centerX, centerY)) {
         const collidedEnemy = this.enemies[i];
-        const blocked = !this.cat.tryTakeDamage(10, this.shieldActive);
-        if (!blocked) {
-          this.updateHealthBar();
-          SoundFX.damage();
-        } else {
-          this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-          SoundFX.shieldBlock();
-        }
+        this.applyDamage(10);
 
         // Handle typing progress on collision
         // If this colliding enemy is the one we're actively typing, reset progress
@@ -7742,6 +7698,7 @@ class Game {
       this.shieldDuration -= deltaTime;
       if (this.shieldDuration <= 0) {
         this.shieldActive = false;
+        this.shieldHP = 0; // Reset shield HP when timer expires
         // Start cooldown timer when shield expires
         this.lastPowerupUsedAt = Date.now();
         console.log("Shield expired - cooldown started");
@@ -8107,12 +8064,30 @@ class Game {
     this.ctx.textAlign = "left";
     this.ctx.fillText(`WPM: ${this.currentWPM}`, 10, 70);
 
+    // Shield HP indicator (only show when shield is active)
+    if (this.shieldActive) {
+      const shieldPercent = this.shieldHP / this.maxShieldHP;
+      let shieldColor;
+      if (shieldPercent > 0.6) {
+        shieldColor = "#00ff00"; // Green
+      } else if (shieldPercent > 0.3) {
+        shieldColor = "#ffff00"; // Yellow
+      } else {
+        shieldColor = "#ff0000"; // Red
+      }
+      this.ctx.font = '11px "Press Start 2P"';
+      this.ctx.fillStyle = shieldColor;
+      this.ctx.textAlign = "left";
+      this.ctx.fillText(`Shield: ${this.shieldHP}/${this.maxShieldHP}`, 10, 85);
+    }
+
     // Music indicator - moved lower to not conflict with coins
     const musicBounce = Math.sin(Date.now() / 100) * 3;
+    const musicY = this.shieldActive ? 105 : 90; // Move down if shield is showing
     this.ctx.font = "20px Arial";
     this.ctx.fillStyle = this.isBossWave ? "#ff0000" : "#00ff00";
     this.ctx.textAlign = "left";
-    this.ctx.fillText("♪", 10, 90 + musicBounce);
+    this.ctx.fillText("♪", 10, musicY + musicBounce);
 
     // Debug info
     this.ctx.font = '10px "Press Start 2P"';
