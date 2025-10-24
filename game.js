@@ -479,26 +479,26 @@ const CONFIG = {
     size: 80, // Bigger cat for more expressive details!
   },
   enemy: {
-    baseSpeed: 0.5, // Even slower enemies
-    spawnInterval: 2000, // Faster spawning for better progression
+    baseSpeed: 0.35, // Slower enemies (was 0.5)
+    spawnInterval: 2500, // Slower spawning (was 2000)
     size: 40,
   },
   boss: {
-    spawnEveryWaves: 5, // Boss every 5 waves (was 3 - too frequent)
+    spawnEveryWaves: 4, // Boss every 4 waves
     baseHealth: 100,
     size: 120,
   },
   game: {
-    difficultyIncrease: 0.08, // Slower difficulty ramp
+    difficultyIncrease: 0.05, // Even slower difficulty ramp (was 0.08)
     pointsPerEnemy: 25,
-    missHealthPenalty: 3, // Less punishing
+    missHealthPenalty: 2, // Less punishing (was 3)
     bossPoints: 400, // Increased from 250 - helps progression
   },
 };
 
-// Word pools
+// Word pools (8 levels: from very easy to extreme)
 const WORD_POOLS = {
-  easy: [
+  l1_easy: [
     "cat",
     "dog",
     "sun",
@@ -560,7 +560,51 @@ const WORD_POOLS = {
     "book",
     "rose",
   ],
-  medium: [
+  l2_easyPlus: [
+    "blue",
+    "fast",
+    "ship",
+    "tree",
+    "rain",
+    "snow",
+    "king",
+    "lady",
+    "road",
+    "gate",
+    "wolf",
+    "ring",
+    "book",
+    "rose",
+    "stone",
+    "music",
+    "green",
+    "happy",
+    "light",
+    "magic",
+  ],
+  l3_normal: [
+    "apple",
+    "brave",
+    "cloud",
+    "dream",
+    "earth",
+    "flame",
+    "grace",
+    "ocean",
+    "peace",
+    "quick",
+    "river",
+    "shine",
+    "tiger",
+    "under",
+    "water",
+    "young",
+    "arrow",
+    "blade",
+    "crown",
+    "eagle",
+  ],
+  l4_medium: [
     "apple",
     "brave",
     "cloud",
@@ -612,7 +656,29 @@ const WORD_POOLS = {
     "image",
     "jolly",
   ],
-  hard: [
+  l5_mediumPlus: [
+    "silver",
+    "planet",
+    "moment",
+    "spirit",
+    "hunter",
+    "dragon",
+    "castle",
+    "galaxy",
+    "voyage",
+    "legend",
+    "amber",
+    "dance",
+    "glory",
+    "image",
+    "valor",
+    "wizard",
+    "phoenix",
+    "shadow",
+    "thunder",
+    "crystal",
+  ],
+  l6_hard: [
     "nightmare",
     "mystical",
     "sorcery",
@@ -654,7 +720,7 @@ const WORD_POOLS = {
     "celestial",
     "divine",
   ],
-  veryHard: [
+  l7_veryHard: [
     "necromancer",
     "enchantment",
     "conjuration",
@@ -696,7 +762,7 @@ const WORD_POOLS = {
     "interrogation",
     "acceleration",
   ],
-  extreme: [
+  l8_extreme: [
     "prestidigitation",
     "thaumaturgy",
     "incomprehensibility",
@@ -858,8 +924,8 @@ const BOSS_TYPES = [
       "grotesque",
       "macabre",
     ],
-    health: 140,
-    speed: 0.25,
+    health: 110, // Reduced from 140
+    speed: 0.20, // Reduced from 0.25
     description: "Harbinger of complex vocabulary!",
   },
   {
@@ -943,86 +1009,86 @@ const SHOP_ITEMS = {
     {
       id: "orange_tabby",
       name: "Orange Tabby",
-      cost: 0,
+      cost: 100,
       colors: { primary: "#ff8800", secondary: "#ff6699" },
     },
     {
       id: "siamese",
       name: "Siamese Sweetie",
-      cost: 0,
+      cost: 150,
       colors: { primary: "#f5deb3", secondary: "#8b4513" },
     },
     {
       id: "tuxedo",
       name: "Tuxedo Tom",
-      cost: 0,
+      cost: 150,
       colors: { primary: "#000000", secondary: "#ffffff" },
     },
     {
       id: "calico",
       name: "Calico Cutie",
-      cost: 0,
+      cost: 200,
       colors: { primary: "#ffffff", secondary: "#ff8800", tertiary: "#000000" },
     },
     {
       id: "persian",
       name: "Persian Prince",
-      cost: 0,
+      cost: 200,
       colors: { primary: "#d3d3d3", secondary: "#ffb6c1" },
     },
     {
       id: "russian_blue",
       name: "Russian Blue",
-      cost: 0,
+      cost: 250,
       colors: { primary: "#6699cc", secondary: "#b0c4de" },
     },
     {
       id: "maine_coon",
       name: "Maine Coon",
-      cost: 0,
+      cost: 300,
       colors: { primary: "#8b4513", secondary: "#daa520" },
     },
   ],
   cosmetics: [
-    { id: "wizard_hat", name: "Wizard Hat", cost: 0 },
-    { id: "glasses", name: "Glasses", cost: 0 },
-    { id: "bow_tie", name: "Bow Tie", cost: 0 },
-    { id: "crown", name: "Crown", cost: 0 },
-    { id: "scarf", name: "Scarf", cost: 0 },
-    { id: "angel_wings", name: "Angel Wings", cost: 0 },
+    { id: "wizard_hat", name: "Wizard Hat", cost: 50 },
+    { id: "glasses", name: "Glasses", cost: 50 },
+    { id: "bow_tie", name: "Bow Tie", cost: 50 },
+    { id: "crown", name: "Crown", cost: 100 },
+    { id: "scarf", name: "Scarf", cost: 50 },
+    { id: "angel_wings", name: "Angel Wings", cost: 150 },
   ],
   keyboards: [
     { id: "default", name: "Hot Pink Keyboard", cost: 0 },
-    { id: "cyber", name: "Cyber Blue", cost: 0 },
-    { id: "neon", name: "Neon Green", cost: 0 },
-    { id: "pastel", name: "Pastel Rainbow", cost: 0 },
-    { id: "galaxy", name: "Galaxy Purple", cost: 0 },
-    { id: "fire", name: "Fire Red", cost: 0 },
+    { id: "cyber", name: "Cyber Blue", cost: 100 },
+    { id: "neon", name: "Neon Green", cost: 100 },
+    { id: "pastel", name: "Pastel Rainbow", cost: 150 },
+    { id: "galaxy", name: "Galaxy Purple", cost: 150 },
+    { id: "fire", name: "Fire Red", cost: 150 },
   ],
   powerUps: [
     {
       id: "shield",
       name: "Shield",
-      cost: 0,
-      description: "Blocks next damage. Press 1-4 to use.",
+      cost: 50,
+      description: "Blocks next damage. Press 1 to use.",
     },
     {
       id: "apocalypse",
       name: "Apocalypse",
-      cost: 0,
-      description: "Clears all enemies. Press 1-4 to use.",
+      cost: 100,
+      description: "Clears all enemies. Press 2 to use.",
     },
     {
       id: "heal",
       name: "Heal",
-      cost: 0,
-      description: "Restores health. Press 1-4 to use.",
+      cost: 30,
+      description: "Restores 30 health. Press 3 to use.",
     },
     {
       id: "freeze",
       name: "Freeze",
-      cost: 0,
-      description: "Slows enemies. Press 1-4 to use.",
+      cost: 40,
+      description: "Slows enemies for 5s. Press 4 to use.",
     },
   ],
 };
@@ -2267,7 +2333,8 @@ class Boss {
     this.health = this.maxHealth;
     this.words = [...bossType.words];
     this.currentWordIndex = 0;
-    this.currentWord = this.words[0];
+    // Start with a random word instead of always starting at index 0
+    this.currentWord = this.words[Math.floor(Math.random() * this.words.length)];
     this.typedIndex = 0;
     this.speed = bossType.speed;
     this.size = CONFIG.boss.size;
@@ -2279,47 +2346,58 @@ class Boss {
     this.lastMinionSpawn = 0;
     this.minionSpawnInterval = 5000; // Spawn minion every 5 seconds
 
-    // Boss 3 (Word Demon) shoots rockets
-    this.rockets = [];
-    this.lastRocketShoot = 0;
-    this.rocketShootInterval = 4000; // Shoot rocket every 4 seconds
+    // Boss 3 (Word Demon) - Word Shield mechanic
+    this.shields = []; // Array of word shields protecting the boss
+    this.shieldActive = false;
+    this.lastShieldSpawn = 0;
+    this.shieldSpawnInterval = 8000; // Create shields every 8 seconds
+    this.maxShields = 3; // Maximum number of shields at once
 
-    // Boss 4 (Ultimate Boss) charges laser
-    this.laserCharging = false;
-    this.laserChargeTime = 0;
-    this.laserChargeMax = 3000; // 3 seconds to charge
-    this.lastLaserCharge = 0;
-    this.laserCooldown = 6000; // 6 seconds between laser attempts
+    // Boss 4 (Ultimate Boss) - Word Clone mechanic
+    this.clones = []; // Array of word clones
+    this.lastCloneSpawn = 0;
+    this.cloneSpawnInterval = 7000; // Spawn clones every 7 seconds
+    this.maxClones = 4; // Maximum number of clones at once
 
-    // Start from random edge
-    const side = Math.floor(Math.random() * 4);
-    switch (side) {
-      case 0:
-        this.x = Math.random() * CONFIG.canvas.width;
-        this.y = -this.size;
-        break;
-      case 1:
-        this.x = CONFIG.canvas.width + this.size;
-        this.y = Math.random() * CONFIG.canvas.height;
-        break;
-      case 2:
-        this.x = Math.random() * CONFIG.canvas.width;
-        this.y = CONFIG.canvas.height + this.size;
-        break;
-      case 3:
-        this.x = -this.size;
-        this.y = Math.random() * CONFIG.canvas.height;
-        break;
+    // Start position based on boss type
+    if (this.bossIndex === 2) {
+      // Boss 3 (Word Demon) starts on-screen since it teleports
+      const margin = 150;
+      this.x = margin + Math.random() * (CONFIG.canvas.width - margin * 2);
+      this.y = margin + Math.random() * (CONFIG.canvas.height - margin * 2);
+      this.dirX = 0;
+      this.dirY = 0;
+    } else {
+      // Other bosses start from random edge
+      const side = Math.floor(Math.random() * 4);
+      switch (side) {
+        case 0:
+          this.x = Math.random() * CONFIG.canvas.width;
+          this.y = -this.size;
+          break;
+        case 1:
+          this.x = CONFIG.canvas.width + this.size;
+          this.y = Math.random() * CONFIG.canvas.height;
+          break;
+        case 2:
+          this.x = Math.random() * CONFIG.canvas.width;
+          this.y = CONFIG.canvas.height + this.size;
+          break;
+        case 3:
+          this.x = -this.size;
+          this.y = Math.random() * CONFIG.canvas.height;
+          break;
+      }
+
+      // Move toward center slowly
+      const centerX = CONFIG.canvas.width / 2;
+      const centerY = CONFIG.canvas.height / 2;
+      const dx = centerX - this.x;
+      const dy = centerY - this.y;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      this.dirX = dx / distance;
+      this.dirY = dy / distance;
     }
-
-    // Move toward center slowly
-    const centerX = CONFIG.canvas.width / 2;
-    const centerY = CONFIG.canvas.height / 2;
-    const dx = centerX - this.x;
-    const dy = centerY - this.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-    this.dirX = dx / distance;
-    this.dirY = dy / distance;
 
     this.targeted = false;
     this.animationFrame = 0;
@@ -2355,53 +2433,66 @@ class Boss {
       );
     }
 
-    // Boss 3 (Word Demon) - Moves toward center and shoots rockets
+    // Boss 3 (Word Demon) - Stays in place and teleports, spawns shields
     if (this.bossIndex === 2) {
-      this.x += (this.dirX * this.speed * deltaTime) / 16;
-      this.y += (this.dirY * this.speed * deltaTime) / 16;
-
       const now = Date.now();
-      if (now - this.lastRocketShoot > this.rocketShootInterval) {
-        this.shootRocket();
-        this.lastRocketShoot = now;
+      
+      // Teleport every 10 seconds
+      if (!this.lastTeleport) this.lastTeleport = now;
+      if (now - this.lastTeleport > 10000) {
+        this.teleport();
+        this.lastTeleport = now;
+        // Spawn a shield on teleport if below max
+        if (this.shields.length < this.maxShields) {
+          this.createShield();
+        }
+      }
+      
+      // Spawn shields periodically
+      if (now - this.lastShieldSpawn > this.shieldSpawnInterval && this.shields.length < this.maxShields) {
+        this.createShield();
+        this.lastShieldSpawn = now;
       }
 
-      // Update rockets
-      this.rockets.forEach((rocket) => rocket.update(deltaTime));
-      this.rockets = this.rockets.filter(
-        (rocket) => rocket.health > 0 && !rocket.isOffScreen()
-      );
+      // Update shields (they orbit around the boss)
+      this.shields.forEach((shield, index) => {
+        shield.angle += 0.02; // Rotation speed
+        const radius = 120; // Distance from boss
+        shield.x = this.x + Math.cos(shield.angle) * radius;
+        shield.y = this.y + Math.sin(shield.angle) * radius;
+      });
+      
+      // Remove destroyed shields
+      this.shields = this.shields.filter(shield => shield.health > 0);
     }
 
-    // Boss 4 - charges laser attack that must be interrupted by typing
+    // Boss 4 (Ultimate Boss) - Spawns word clones (text only, no body)
     if (this.bossIndex === 3) {
       this.x += (this.dirX * this.speed * deltaTime) / 16;
       this.y += (this.dirY * this.speed * deltaTime) / 16;
 
       const now = Date.now();
 
-      // Start charging laser if not on cooldown and not already charging
-      if (
-        !this.laserCharging &&
-        now - this.lastLaserCharge > this.laserCooldown
-      ) {
-        this.laserCharging = true;
-        this.laserChargeTime = 0;
-        console.log("ULTIMATE BOSS: LASER CHARGING!");
+      // Spawn clones periodically
+      if (now - this.lastCloneSpawn > this.cloneSpawnInterval && this.clones.length < this.maxClones) {
+        this.spawnClone();
+        this.lastCloneSpawn = now;
       }
 
-      // Update laser charge
-      if (this.laserCharging) {
-        this.laserChargeTime += deltaTime;
-
-        // If fully charged, fire laser!
-        if (this.laserChargeTime >= this.laserChargeMax) {
-          this.fireLaser();
-          this.laserCharging = false;
-          this.laserChargeTime = 0;
-          this.lastLaserCharge = now;
-        }
-      }
+      // Update clones - they move around the screen independently
+      this.clones.forEach((clone) => {
+        clone.age += deltaTime;
+        // Random floating movement
+        clone.x += Math.sin(clone.age / 500 + clone.offset) * 0.3;
+        clone.y += Math.cos(clone.age / 600 + clone.offset) * 0.3;
+        
+        // Keep in bounds
+        clone.x = Math.max(100, Math.min(CONFIG.canvas.width - 100, clone.x));
+        clone.y = Math.max(100, Math.min(CONFIG.canvas.height - 100, clone.y));
+      });
+      
+      // Remove destroyed clones
+      this.clones = this.clones.filter(clone => clone.health > 0);
     }
 
     this.animationFrame += deltaTime / 50;
@@ -2528,86 +2619,53 @@ class Boss {
     this.minions.push(minion);
   }
 
-  shootRocket() {
-    // Create a rocket projectile aimed at the cat
-    let targetX = CONFIG.canvas.width / 2;
-    let targetY = CONFIG.canvas.height / 2;
-
-    try {
-      const cat = window.game?.cat;
-      if (cat) {
-        targetX = cat.x;
-        targetY = cat.y;
-      }
-    } catch (e) {
-      // Use default target
-    }
-
-    const dx = targetX - this.x;
-    const dy = targetY - this.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-
-    const rocketWords = ["fire", "boom", "blast", "burn", "heat", "flame"];
-    const word = rocketWords[Math.floor(Math.random() * rocketWords.length)];
-
-    const rocket = {
-      x: this.x,
-      y: this.y,
+  createShield() {
+    // Create a word shield that orbits the boss
+    const shieldWords = ["barrier", "guard", "wall", "block", "shield"];
+    const word = shieldWords[Math.floor(Math.random() * shieldWords.length)];
+    
+    const shield = {
       word: word,
       typedIndex: 0,
       health: 1,
       maxHealth: 1,
-      size: 25,
-      speed: 1.5,
-      dirX: dx / distance,
-      dirY: dy / distance,
+      angle: (this.shields.length * Math.PI * 2) / this.maxShields, // Evenly space shields
+      x: this.x,
+      y: this.y,
+      size: 35,
       targeted: false,
-      color: "#ff4500", // Orange-red rocket
-      rotation: Math.atan2(dy, dx),
-
-      update: function (deltaTime) {
-        this.x += (this.dirX * this.speed * deltaTime) / 16;
-        this.y += (this.dirY * this.speed * deltaTime) / 16;
-      },
+      color: "#ff00ff",
 
       draw: function (ctx) {
+        // Draw shield hexagon
         ctx.save();
         ctx.translate(this.x, this.y);
-        ctx.rotate(this.rotation);
-
-        // Draw rocket body
-        ctx.fillStyle = this.color;
+        
+        ctx.fillStyle = this.targeted ? "#ffff00" : this.color;
         ctx.shadowColor = this.color;
         ctx.shadowBlur = 15;
+        
+        // Hexagon shield
         ctx.beginPath();
-        ctx.moveTo(15, 0);
-        ctx.lineTo(-10, -8);
-        ctx.lineTo(-10, 8);
-        ctx.closePath();
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        // Rocket flame
-        ctx.fillStyle = "#ffff00";
-        ctx.beginPath();
-        ctx.arc(-10, 0, 5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Border if targeted
-        if (this.targeted) {
-          ctx.strokeStyle = "#ffff00";
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(15, 0);
-          ctx.lineTo(-10, -8);
-          ctx.lineTo(-10, 8);
-          ctx.closePath();
-          ctx.stroke();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i;
+          const x = Math.cos(angle) * this.size;
+          const y = Math.sin(angle) * this.size;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         }
-
+        ctx.closePath();
+        ctx.globalAlpha = 0.6;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = this.targeted ? "#ffff00" : "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        
+        ctx.shadowBlur = 0;
         ctx.restore();
 
-        // Draw word above rocket
+        // Draw word above shield
         ctx.font = '12px "Press Start 2P"';
         ctx.textAlign = "center";
         ctx.textBaseline = "bottom";
@@ -2619,75 +2677,75 @@ class Boss {
         ctx.fillText(
           typedPart,
           this.x - ctx.measureText(remainingPart).width / 2,
-          this.y - 15
+          this.y - 40
         );
 
         ctx.fillStyle = this.targeted ? "#ffff00" : "#ffffff";
         ctx.fillText(
           remainingPart,
           this.x + ctx.measureText(typedPart).width / 2,
-          this.y - 15
-        );
-      },
-
-      isOffScreen: function () {
-        return (
-          this.x < -50 ||
-          this.x > CONFIG.canvas.width + 50 ||
-          this.y < -50 ||
-          this.y > CONFIG.canvas.height + 50
+          this.y - 40
         );
       },
     };
 
-    this.rockets.push(rocket);
+    this.shields.push(shield);
+    console.log(`Word Demon created shield: ${word}`);
   }
 
-  fireLaser() {
-    console.log("ULTIMATE BOSS: FIRING LASER!");
+  spawnClone() {
+    // Create a clone that mimics the boss's word (TEXT ONLY, no body)
+    // Spawn near boss position with slight offset to make it harder to distinguish
+    const offsetX = (Math.random() - 0.5) * 200; // -100 to +100
+    const offsetY = (Math.random() - 0.5) * 200; // -100 to +100
+    
+    const clone = {
+      word: this.currentWord, // Same word as boss
+      typedIndex: 0,
+      health: 1,
+      maxHealth: 1,
+      age: 0,
+      offset: Math.random() * 1000, // Random offset for movement
+      x: this.x + offsetX,
+      y: this.y + offsetY,
+      targeted: false,
+      isFake: true, // Mark as clone
 
-    // Get cat position
-    let catX = CONFIG.canvas.width / 2;
-    let catY = CONFIG.canvas.height / 2;
+      draw: function (ctx) {
+        // Draw ONLY the word - no body/sprite
+        ctx.font = '14px "Press Start 2P"';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
 
-    try {
-      const cat = window.game?.cat;
-      if (cat) {
-        catX = cat.x;
-        catY = cat.y;
-        // Deal massive damage to cat!
-        cat.takeDamage(40);
-        window.game.updateHealthBar();
-        window.game.createParticles(catX, catY, "#ff0000");
-      }
-    } catch (e) {
-      console.error("Laser hit error:", e);
-    }
+        const typedPart = this.word.substring(0, this.typedIndex);
+        const remainingPart = this.word.substring(this.typedIndex);
 
-    // Create visual laser beam effect
-    try {
-      const explosion = new SpellEffect(
-        "explosion",
-        this.x,
-        this.y,
-        catX,
-        catY
-      );
-      window.game.spellEffects.push(explosion);
-    } catch (e) {
-      // Silent fail for visual
-    }
-  }
+        // Draw typed part in green
+        ctx.fillStyle = "#00ff00";
+        ctx.shadowColor = "#00ff00";
+        ctx.shadowBlur = 5;
+        ctx.fillText(
+          typedPart,
+          this.x - ctx.measureText(remainingPart).width / 2,
+          this.y
+        );
 
-  interruptLaser() {
-    if (this.laserCharging) {
-      console.log("LASER INTERRUPTED!");
-      this.laserCharging = false;
-      this.laserChargeTime = 0;
-      this.lastLaserCharge = Date.now(); // Reset cooldown
-      return true;
-    }
-    return false;
+        // Draw remaining part with glow effect
+        ctx.fillStyle = this.targeted ? "#ffff00" : "#00ffff";
+        ctx.shadowColor = this.targeted ? "#ffff00" : "#00ffff";
+        ctx.shadowBlur = 10;
+        ctx.fillText(
+          remainingPart,
+          this.x + ctx.measureText(typedPart).width / 2,
+          this.y
+        );
+        
+        ctx.shadowBlur = 0;
+      },
+    };
+
+    this.clones.push(clone);
+    console.log(`Ultimate Boss spawned clone: ${clone.word}`);
   }
 
   draw(ctx) {
@@ -2696,9 +2754,14 @@ class Boss {
       this.minions.forEach((minion) => minion.draw(ctx));
     }
 
-    // Draw rockets
+    // Draw shields (Boss 3)
     if (this.bossIndex === 2) {
-      this.rockets.forEach((rocket) => rocket.draw(ctx));
+      this.shields.forEach((shield) => shield.draw(ctx));
+    }
+
+    // Draw clones (Boss 4)
+    if (this.bossIndex === 3) {
+      this.clones.forEach((clone) => clone.draw(ctx));
     }
 
     // Use custom draw based on boss type
@@ -3364,8 +3427,8 @@ class Boss {
   }
 
   nextWord() {
-    this.currentWordIndex = (this.currentWordIndex + 1) % this.words.length;
-    this.currentWord = this.words[this.currentWordIndex];
+    // Pick a random word from the pool instead of cycling in order
+    this.currentWord = this.words[Math.floor(Math.random() * this.words.length)];
     this.typedIndex = 0;
   }
 
@@ -4162,6 +4225,16 @@ class Game {
     this.showHelp = false; // Help overlay
     this.helpScrollY = 0; // For scrolling help text
     this.shopScrollY = 0; // For scrolling shop text
+    this.cheatMode = false; // Cheat mode toggle
+    
+    // Name input state for high scores
+    this.showNameInput = false;
+    this.nameInputText = "";
+    this.nameInputCursorBlink = 0;
+    
+    // Notification system (for cheat mode, etc.)
+    this.notification = null;
+    this.notificationTimeout = null;
 
     // WPM tracking
     this.wpmHistory = []; // Array of {timestamp, char} objects
@@ -4845,12 +4918,11 @@ class Game {
   }
 
   // Save high score to leaderboard
-  saveHighScore(score, wave) {
+  saveHighScore(score, wave, playerName = null) {
     try {
       let scores = this.loadHighScores();
 
-      // Prompt for name
-      let playerName = prompt("New High Score! Enter your name:", "Player");
+      // Use provided name or default to Anonymous
       if (!playerName || playerName.trim() === "") {
         playerName = "Anonymous";
       }
@@ -5022,6 +5094,37 @@ class Game {
 
   setupEventListeners() {
     document.addEventListener("keydown", (e) => {
+      // Cheat mode toggle: press 'Ctrl+Shift+=' to enable/disable cheat mode
+      if ((e.key === "=" || e.key === "+") && e.ctrlKey && e.shiftKey) {
+        e.preventDefault();
+        this.cheatMode = !this.cheatMode;
+        console.log(`Cheat mode: ${this.cheatMode ? "ON" : "OFF"}`);
+        this.showNotification(`Cheat mode: ${this.cheatMode ? "ON" : "OFF"}`, this.cheatMode ? "#00ff00" : "#ff0000");
+        return;
+      }
+
+      // Boss test mode: press 'Ctrl+Shift+[' to skip to next boss wave (cheat mode only)
+      if ((e.key === "[" || e.key === "{") && e.ctrlKey && e.shiftKey && this.cheatMode && this.state === "playing") {
+        e.preventDefault();
+        
+        // Clear current boss if any
+        if (this.boss) {
+          this.boss = null;
+          this.isBossWave = false;
+        }
+        
+        // Jump to the next boss wave (always increment to the next one)
+        const currentBossNumber = Math.floor(this.wave / CONFIG.boss.spawnEveryWaves);
+        const nextBossWave = (currentBossNumber + 1) * CONFIG.boss.spawnEveryWaves;
+        this.wave = nextBossWave;
+        document.getElementById("wave").textContent = this.wave;
+        this.enemies = [];
+        this.spawnBoss();
+        console.log(`Skipped to boss wave ${this.wave}`);
+        this.showNotification(`Skipped to boss wave ${this.wave}`, "#ffff00");
+        return;
+      }
+
       // Help key: . only
       if (e.key === ".") {
         e.preventDefault();
@@ -5063,17 +5166,10 @@ class Game {
       }
 
       if (this.state === "playing") {
-        // Number keys for powerups (1 and 2 only)
-        if (e.key === "1" || e.key === "2") {
+        // Number keys for powerups (1: shield, 2: apocalypse, 3: heal, 4: freeze)
+        if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4") {
           e.preventDefault();
           this.usePowerUpBySlot(parseInt(e.key));
-          return;
-        }
-
-        // Allow 3 and 4 to also trigger slot 2 (for convenience)
-        if (e.key === "3" || e.key === "4") {
-          e.preventDefault();
-          this.usePowerUpBySlot(2); // Map to slot 2
           return;
         }
 
@@ -5116,6 +5212,34 @@ class Game {
           this.exitShop();
         }
       } else if (this.state === "start" || this.state === "gameover") {
+        // Handle name input for high scores
+        if (this.state === "gameover" && this.showNameInput) {
+          if (e.key === "Enter") {
+            // Submit name and save high score
+            e.preventDefault();
+            this.isNewHighScore = this.saveHighScore(this.score, this.wave, this.nameInputText || "Anonymous");
+            this.showNameInput = false;
+            this.nameInputText = "";
+          } else if (e.key === "Escape") {
+            // Skip name input, use Anonymous
+            e.preventDefault();
+            this.isNewHighScore = this.saveHighScore(this.score, this.wave, "Anonymous");
+            this.showNameInput = false;
+            this.nameInputText = "";
+          } else if (e.key === "Backspace") {
+            // Delete last character
+            e.preventDefault();
+            this.nameInputText = this.nameInputText.slice(0, -1);
+          } else if (e.key.length === 1 && this.nameInputText.length < 15) {
+            // Add character (alphanumeric and some symbols only)
+            if (/^[a-zA-Z0-9 _\-]$/.test(e.key)) {
+              e.preventDefault();
+              this.nameInputText += e.key;
+            }
+          }
+          return; // Don't process other keys while name input is active
+        }
+        
         if (e.key === "Enter" || e.key === " ") {
           this.startGame();
         } else if (e.key === "Escape" && this.state === "gameover") {
@@ -5514,6 +5638,70 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     this.ctx.fillStyle = "#888888";
     this.ctx.fillText("Press ESC for Main Menu", CONFIG.canvas.width / 2, 560);
+    
+    // Name input overlay (if active)
+    if (this.showNameInput) {
+      // Dark overlay
+      this.ctx.fillStyle = "rgba(0, 0, 0, 0.85)";
+      this.ctx.fillRect(0, 0, CONFIG.canvas.width, CONFIG.canvas.height);
+      
+      // Input box background
+      const boxWidth = 500;
+      const boxHeight = 200;
+      const boxX = (CONFIG.canvas.width - boxWidth) / 2;
+      const boxY = (CONFIG.canvas.height - boxHeight) / 2;
+      
+      this.ctx.fillStyle = "#1a1a1a";
+      this.ctx.fillRect(boxX, boxY, boxWidth, boxHeight);
+      this.ctx.strokeStyle = "#ffaa00";
+      this.ctx.lineWidth = 3;
+      this.ctx.strokeRect(boxX, boxY, boxWidth, boxHeight);
+      
+      // Title
+      this.ctx.font = '16px "Press Start 2P"';
+      this.ctx.fillStyle = "#ffff00";
+      this.ctx.textAlign = "center";
+      this.ctx.fillText("NEW HIGH SCORE!", CONFIG.canvas.width / 2, boxY + 40);
+      
+      // Prompt
+      this.ctx.font = '10px "Press Start 2P"';
+      this.ctx.fillStyle = "#ffffff";
+      this.ctx.fillText("Enter your name (optional):", CONFIG.canvas.width / 2, boxY + 75);
+      
+      // Input field background
+      const inputWidth = 400;
+      const inputHeight = 40;
+      const inputX = (CONFIG.canvas.width - inputWidth) / 2;
+      const inputY = boxY + 90;
+      
+      this.ctx.fillStyle = "#000000";
+      this.ctx.fillRect(inputX, inputY, inputWidth, inputHeight);
+      this.ctx.strokeStyle = "#00ffff";
+      this.ctx.lineWidth = 2;
+      this.ctx.strokeRect(inputX, inputY, inputWidth, inputHeight);
+      
+      // Input text
+      this.ctx.font = '14px "Press Start 2P"';
+      this.ctx.fillStyle = "#00ffff";
+      this.ctx.textAlign = "left";
+      const displayText = this.nameInputText || "";
+      this.ctx.fillText(displayText, inputX + 10, inputY + 27);
+      
+      // Blinking cursor
+      this.nameInputCursorBlink = (this.nameInputCursorBlink + 1) % 60;
+      if (this.nameInputCursorBlink < 30) {
+        const textWidth = this.ctx.measureText(displayText).width;
+        this.ctx.fillStyle = "#00ffff";
+        this.ctx.fillRect(inputX + 10 + textWidth, inputY + 10, 2, 20);
+      }
+      
+      // Instructions
+      this.ctx.font = '8px "Press Start 2P"';
+      this.ctx.fillStyle = "#aaaaaa";
+      this.ctx.textAlign = "center";
+      this.ctx.fillText("Press ENTER to submit or ESC to skip", CONFIG.canvas.width / 2, boxY + 160);
+      this.ctx.fillText("(max 15 characters: letters, numbers, spaces, - and _)", CONFIG.canvas.width / 2, boxY + 178);
+    }
   }
 
   showLeaderboard() {
@@ -5609,7 +5797,7 @@ class Game {
     this.wave = 1;
     this.waveCleared = false; // Reset wave clear flag
     this.enemiesSpawnedThisWave = 0; // Track enemies spawned in current wave
-    this.maxEnemiesThisWave = 10; // Start with 10 enemies in wave 1
+    this.maxEnemiesThisWave = 8; // Start with 8 enemies in wave 1 (easier)
     this.cat = new Cat(CONFIG.canvas.width / 2, CONFIG.canvas.height / 2);
     this.enemies = [];
     this.boss = null;
@@ -5711,41 +5899,76 @@ class Game {
 
     console.log(`Found item: ${item.name}, cost: ${item.cost}`);
 
-    if (this.coins >= item.cost) {
-      if (itemType === "breed") {
-        if (this.unlockedBreeds.includes(item.id)) {
-          console.log("Already unlocked");
-          return;
-        }
-        this.addCoins(-item.cost);
+    // If cheat mode is ON, make everything free
+    const finalCost = this.cheatMode ? 0 : item.cost;
+
+    if (itemType === "breed") {
+      if (this.unlockedBreeds.includes(item.id)) {
+        // Already unlocked - just equip it (free)
+        this.currentBreed = item.id;
+        this.saveState();
+        SoundFX.correctType();
+        console.log(`Equipped breed: ${item.name}`);
+        return;
+      }
+      if (this.coins >= finalCost) {
+        this.addCoins(-finalCost);
         this.unlockedBreeds.push(item.id);
         this.currentBreed = item.id; // Auto-equip new breed
         this.saveState();
         SoundFX.rewardGranted();
         console.log(`Purchased breed: ${item.name}`);
-      } else if (itemType === "keyboard") {
-        if (this.unlockedKeyboards.includes(item.id)) {
-          console.log("Already unlocked");
-          return;
-        }
-        this.addCoins(-item.cost);
+      } else {
+        SoundFX.wrongType();
+      }
+    } else if (itemType === "keyboard") {
+      if (this.unlockedKeyboards.includes(item.id)) {
+        // Already unlocked - just equip it (free)
+        this.currentKeyboard = item.id;
+        this.saveState();
+        SoundFX.correctType();
+        console.log(`Equipped keyboard: ${item.name}`);
+        return;
+      }
+      if (this.coins >= finalCost) {
+        this.addCoins(-finalCost);
         this.unlockedKeyboards.push(item.id);
         this.currentKeyboard = item.id; // Auto-equip new keyboard
         this.saveState();
         SoundFX.rewardGranted();
         console.log(`Purchased keyboard: ${item.name}`);
-      } else if (itemType === "cosmetic") {
-        if (this.isCosmeticUnlocked(item.id)) {
-          console.log("Already unlocked");
-          return;
+      } else {
+        SoundFX.wrongType();
+      }
+    } else if (itemType === "cosmetic") {
+      if (this.isCosmeticUnlocked(item.id)) {
+        // Already unlocked - equip it (free)
+        const cosmeticIndex = this.cosmetics.findIndex(c => c.id === item.id);
+        if (cosmeticIndex !== -1) {
+          this.currentCosmetic = cosmeticIndex;
+          this.saveState();
+          SoundFX.correctType();
+          console.log(`Equipped cosmetic: ${item.name}`);
         }
-        this.addCoins(-item.cost);
+        return;
+      }
+      if (this.coins >= finalCost) {
+        this.addCoins(-finalCost);
         this.unlockCosmetic(item.id);
+        // Auto-equip newly purchased cosmetic
+        const cosmeticIndex = this.cosmetics.findIndex(c => c.id === item.id);
+        if (cosmeticIndex !== -1) {
+          this.currentCosmetic = cosmeticIndex;
+        }
         SoundFX.rewardGranted();
         console.log(`Purchased cosmetic: ${item.name}`);
-      } else if (itemType === "powerup") {
+      } else {
+        SoundFX.wrongType();
+      }
+    } else if (itemType === "powerup") {
+      if (this.coins >= finalCost) {
         // Powerup - add to inventory count
-        this.addCoins(-item.cost);
+        this.addCoins(-finalCost);
         if (!this.powerUpInventory) this.powerUpInventory = {};
         this.powerUpInventory[item.id] =
           (this.powerUpInventory[item.id] || 0) + 1;
@@ -5755,9 +5978,9 @@ class Game {
           `Added powerup ${item.id}. Inventory:`,
           this.powerUpInventory
         );
+      } else {
+        SoundFX.wrongType();
       }
-    } else {
-      SoundFX.wrongType();
     }
   }
 
@@ -5819,9 +6042,8 @@ class Game {
           ? "#00ff00"
           : "#888888"
         : "#ffffff";
-      const text = `${item.name} - ${
-        isUnlocked ? (isCurrent ? "Equipped" : "Unlocked") : `FREE`
-      }`;
+      const costText = this.cheatMode ? "FREE" : (isUnlocked ? (isCurrent ? "Equipped" : "Click to Equip") : `${item.cost} coins`);
+      const text = `${item.name} - ${costText}`;
       this.ctx.fillText(text, 120, y);
       y += 20;
     });
@@ -5842,9 +6064,8 @@ class Game {
           ? "#00ff00"
           : "#888888"
         : "#ffffff";
-      const text = `${item.name} - ${
-        isUnlocked ? (isCurrent ? "Equipped" : "Unlocked") : `FREE`
-      }`;
+      const costText = this.cheatMode ? "FREE" : (isUnlocked ? (isCurrent ? "Equipped" : "Click to Equip") : `${item.cost} coins`);
+      const text = `${item.name} - ${costText}`;
       this.ctx.fillText(text, 120, y);
       y += 20;
     });
@@ -5859,8 +6080,15 @@ class Game {
     this.ctx.font = '10px "Press Start 2P"';
     SHOP_ITEMS.cosmetics.forEach((item) => {
       const isUnlocked = this.isCosmeticUnlocked(item.id);
-      this.ctx.fillStyle = isUnlocked ? "#888888" : "#ffffff";
-      const text = `${item.name} - ${isUnlocked ? "Unlocked" : `FREE`}`;
+      const cosmeticIndex = this.cosmetics.findIndex(c => c.id === item.id);
+      const isCurrent = this.currentCosmetic === cosmeticIndex;
+      this.ctx.fillStyle = isUnlocked 
+        ? isCurrent 
+          ? "#00ff00"
+          : "#888888" 
+        : "#ffffff";
+      const costText = this.cheatMode ? "FREE" : (isUnlocked ? (isCurrent ? "Equipped" : "Click to Equip") : `${item.cost} coins`);
+      const text = `${item.name} - ${costText}`;
       this.ctx.fillText(text, 120, y);
       y += 20;
     });
@@ -5879,7 +6107,8 @@ class Game {
         this.powerUpInventory && this.powerUpInventory[item.id]
           ? this.powerUpInventory[item.id]
           : 0;
-      const text = `${item.name} - FREE ${
+      const costText = this.cheatMode ? "FREE" : `${item.cost} coins`;
+      const text = `${item.name} - ${costText} ${
         ownedCount > 0 ? `(Owned: ${ownedCount})` : ""
       }`;
       this.ctx.fillText(text, 120, y);
@@ -5941,22 +6170,26 @@ class Game {
     if (this.gameMode === "endless") {
       switch (this.difficultyModifier) {
         case "easy":
-          return "easy";
+          return "l1_easy";
         case "hard":
-          return "hard";
+          return "l6_hard";
         case "insane":
-          return "extreme";
+          return "l8_extreme";
         default:
-          return "medium";
+          return "l4_medium";
       }
     }
 
-    // In arcade mode, difficulty scales more gradually with wave
-    if (this.wave <= 3) return "easy"; // Waves 1-3: Easy
-    if (this.wave <= 7) return "medium"; // Waves 4-7: Medium
-    if (this.wave <= 12) return "hard"; // Waves 8-12: Hard
-    if (this.wave <= 18) return "veryHard"; // Waves 13-18: Very Hard
-    return "extreme"; // Waves 19+: Extreme
+    // In arcade mode, use 8-step progression to smooth difficulty
+    // Waves: 1-2, 3-4, 5-6, 7-8, 9-10, 11-12, 13-16, 17+
+    if (this.wave <= 2) return "l1_easy";
+    if (this.wave <= 4) return "l2_easyPlus";
+    if (this.wave <= 6) return "l3_normal";
+    if (this.wave <= 8) return "l4_medium";
+    if (this.wave <= 10) return "l5_mediumPlus";
+    if (this.wave <= 12) return "l6_hard";
+    if (this.wave <= 16) return "l7_veryHard";
+    return "l8_extreme";
   }
 
   getRandomWord() {
@@ -6157,19 +6390,22 @@ class Game {
       this.createParticles(this.boss.x, this.boss.y, "#ffff00");
 
       if (this.boss.isWordComplete()) {
+        // Boss word complete - check for shields (Boss 3)
+        if (this.boss.bossIndex === 2 && this.boss.shields.length > 0) {
+          // Cannot damage boss while shields are active!
+          SoundFX.wrongType();
+          this.createParticles(this.boss.x, this.boss.y, "#ff00ff");
+          this.showNotification("Destroy shields first!", "#ff00ff", 1500);
+          this.boss.nextWord();
+          this.boss.typedIndex = 0;
+          this.currentInput = "";
+          return;
+        }
+        
         // Boss word complete - damage boss!
         const defeated = this.boss.takeDamage(25);
         SoundFX.comboHit(5);
         this.createParticles(this.boss.x, this.boss.y, "#ff0000");
-
-        // Interrupt laser charging if it's the Ultimate Boss
-        if (this.boss.bossIndex === 3) {
-          const interrupted = this.boss.interruptLaser();
-          if (interrupted) {
-            this.createParticles(this.boss.x, this.boss.y, "#00ffff");
-            console.log("Laser charge interrupted!");
-          }
-        }
 
         if (defeated) {
           this.defeatBoss();
@@ -6215,24 +6451,54 @@ class Game {
         }
       }
 
-      // Check rockets (Boss 3)
-      if (this.boss.rockets && this.boss.rockets.length > 0) {
-        const rocket = this.boss.rockets.find((r) =>
-          r.word.toLowerCase().startsWith(this.currentInput.toLowerCase())
+      // Check shields (Boss 3) - Must be destroyed before boss can be damaged
+      if (this.boss.shields && this.boss.shields.length > 0) {
+        const shield = this.boss.shields.find((s) =>
+          s.word.toLowerCase().startsWith(this.currentInput.toLowerCase())
         );
 
-        if (rocket) {
-          rocket.typedIndex = this.currentInput.length;
-          rocket.targeted = true;
+        if (shield) {
+          shield.typedIndex = this.currentInput.length;
+          shield.targeted = true;
           SoundFX.correctType();
           this.cat.setTyping(true);
-          this.createParticles(rocket.x, rocket.y, "#00ff00");
+          this.createParticles(shield.x, shield.y, "#00ff00");
 
-          if (rocket.typedIndex >= rocket.word.length) {
-            // Rocket destroyed!
-            rocket.health = 0;
+          if (shield.typedIndex >= shield.word.length) {
+            // Shield destroyed!
+            shield.health = 0;
             SoundFX.comboHit(2);
-            this.createParticles(rocket.x, rocket.y, "#ff4500");
+            this.createParticles(shield.x, shield.y, "#ff00ff");
+            this.score += 75;
+            this.currentInput = "";
+            document.getElementById("score").textContent = Math.floor(
+              this.score
+            );
+          }
+
+          setTimeout(() => this.cat.setTyping(false), 100);
+          return;
+        }
+      }
+
+      // Check clones (Boss 4) - Typing wrong clone wastes time
+      if (this.boss.clones && this.boss.clones.length > 0) {
+        const clone = this.boss.clones.find((c) =>
+          c.word.toLowerCase().startsWith(this.currentInput.toLowerCase())
+        );
+
+        if (clone) {
+          clone.typedIndex = this.currentInput.length;
+          clone.targeted = true;
+          SoundFX.correctType();
+          this.cat.setTyping(true);
+          this.createParticles(clone.x, clone.y, "#00ff00");
+
+          if (clone.typedIndex >= clone.word.length) {
+            // Clone destroyed!
+            clone.health = 0;
+            SoundFX.comboHit(1);
+            this.createParticles(clone.x, clone.y, "#00ffff");
             this.score += 50;
             this.currentInput = "";
             document.getElementById("score").textContent = Math.floor(
@@ -6546,48 +6812,42 @@ class Game {
       return;
     }
 
-    // Map direct keys: 1 -> shield, 2 -> apocalypse, 3 -> heal, 4 -> freeze
-    const mapping = {
-      1: "shield",
-      2: "apocalypse",
-      3: "heal",
-      4: "freeze",
-    };
-
+    // Direct mapping: 1 -> shield, 2 -> apocalypse, 3 -> heal, 4 -> freeze
+    const mapping = { 1: "shield", 2: "apocalypse", 3: "heal", 4: "freeze" };
     const powerUpId = mapping[slotNumber];
     if (!powerUpId) return;
 
-    // Check if we have this powerup
-    if (
-      !this.powerUpInventory[powerUpId] ||
-      this.powerUpInventory[powerUpId] <= 0
-    ) {
+    // Check inventory
+    if (!this.powerUpInventory[powerUpId] || this.powerUpInventory[powerUpId] <= 0) {
       console.log(`No ${powerUpId} in inventory`);
       return;
     }
 
-    // Check cooldown
+    // Global cooldown
     const now = Date.now();
-    if (now - (this.lastPowerupUsedAt || 0) < this.powerupCooldownMs) {
-      console.log("Powerup is on cooldown");
+    if (now - (this.lastPowerupUsedAt || 0) < (this.powerupCooldownMs || 0)) {
+      console.log("Powerup on cooldown");
       return;
     }
 
-    // Check if any powerup is already active (prevent stacking)
+    // Prevent stacking live effects
     if (this.shieldActive || this.freezeActive) {
-      console.log("Cannot use powerup - another powerup is already active!");
+      console.log("Another powerup is active");
       return;
     }
 
-    // Use the powerup
+    // Use it
     this.powerUpInventory[powerUpId]--;
-    this.lastPowerupUsedAt = now;
+    
+    // Set cooldown immediately for all powerups except shield
+    // Shield cooldown starts when shield expires
+    if (powerUpId !== "shield") {
+      this.lastPowerupUsedAt = now;
+    }
+    
     this.activatePowerUp(powerUpId);
     this.saveState();
-    console.log(
-      `Used powerup ${powerUpId} (key ${slotNumber}). Remaining:`,
-      this.powerUpInventory[powerUpId]
-    );
+    console.log(`Used powerup ${powerUpId} (key ${slotNumber}). Remaining:`, this.powerUpInventory[powerUpId]);
   }
 
   createParticles(x, y, color) {
@@ -6642,8 +6902,8 @@ class Game {
         document.getElementById("wave").textContent = this.wave;
         this.waveCleared = false; // Reset flag
 
-        // Calculate enemies for next wave: 10, 12, 14, 16, 18, 20 (capped at 20)
-        this.maxEnemiesThisWave = Math.min(10 + (this.wave - 1) * 2, 20);
+        // Calculate enemies for next wave: 8, 10, 12, 14, 16, 18 (capped at 18) - easier progression
+        this.maxEnemiesThisWave = Math.min(8 + (this.wave - 1) * 2, 18);
         this.enemiesSpawnedThisWave = 0; // Reset spawn counter
 
         // Check if next wave is a boss wave
@@ -6744,7 +7004,7 @@ class Game {
         break;
       case "freeze":
         this.freezeActive = true;
-        this.freezeDuration = 5000; // 5 seconds (nerfed from 8)
+        this.freezeDuration = 3000; // 3 seconds
         this.frozenEnemies = [];
 
         // Freeze all enemies in place
@@ -6827,11 +7087,33 @@ class Game {
     };
   }
 
+  showNotification(message, color = "#ffff00", duration = 2000) {
+    // Clear existing timeout if any
+    if (this.notificationTimeout) {
+      clearTimeout(this.notificationTimeout);
+    }
+    
+    // Set notification
+    this.notification = {
+      message: message,
+      color: color,
+      alpha: 1,
+      time: 0,
+      duration: duration,
+    };
+    
+    // Auto-clear after duration
+    this.notificationTimeout = setTimeout(() => {
+      this.notification = null;
+      this.notificationTimeout = null;
+    }, duration);
+  }
+
   checkCollisions() {
     const centerX = CONFIG.canvas.width / 2;
     const centerY = CONFIG.canvas.height / 2;
 
-    // Check boss collision with HALO damage for bosses 2 and 3
+    // Check boss collision (body contact only)
     if (this.boss && this.boss.isNearCenter(centerX, centerY)) {
       const blocked = !this.cat.tryTakeDamage(20, this.shieldActive); // Boss hits harder!
       if (!blocked) {
@@ -6848,37 +7130,6 @@ class Game {
 
       if (this.cat.health <= 0) {
         this.gameOver();
-      }
-    }
-
-    // Check HALO collision damage for Boss 2 (Spell Weaver) and Boss 3 (Word Demon)
-    if (this.boss && (this.boss.bossIndex === 1 || this.boss.bossIndex === 2)) {
-      // Check if cat is within halo/ring range but not touching the boss body
-      const dx = this.boss.x - centerX;
-      const dy = this.boss.y - centerY;
-      const distance = Math.sqrt(dx * dx + dy * dy);
-
-      // Halo damage zone: between size/2 + 50 and size/2 + 150
-      const haloInnerRadius = this.boss.size / 2 + 50;
-      const haloOuterRadius = this.boss.size / 2 + 150;
-
-      if (distance > haloInnerRadius && distance < haloOuterRadius) {
-        // Only damage occasionally (every ~1 second) to avoid instant death
-        if (!this.lastHaloDamage || Date.now() - this.lastHaloDamage > 1000) {
-          this.lastHaloDamage = Date.now();
-          const blocked = !this.cat.tryTakeDamage(5, this.shieldActive); // Halo does light damage
-          if (!blocked) {
-            this.updateHealthBar();
-            SoundFX.damage();
-          } else {
-            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-            SoundFX.shieldBlock();
-          }
-
-          if (this.cat.health <= 0) {
-            this.gameOver();
-          }
-        }
       }
     }
 
@@ -6902,37 +7153,6 @@ class Game {
 
           // Remove minion
           this.boss.minions.splice(i, 1);
-
-          if (this.cat.health <= 0) {
-            this.gameOver();
-          }
-        }
-      }
-    }
-
-    // Check rocket collisions (Boss 3)
-    if (this.boss && this.boss.rockets) {
-      for (let i = this.boss.rockets.length - 1; i >= 0; i--) {
-        const rocket = this.boss.rockets[i];
-        const dx = rocket.x - centerX;
-        const dy = rocket.y - centerY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        if (distance < rocket.size + 30) {
-          const blocked = !this.cat.tryTakeDamage(15, this.shieldActive); // Rockets hit hard!
-          if (!blocked) {
-            this.updateHealthBar();
-            SoundFX.damage();
-          } else {
-            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
-            SoundFX.shieldBlock();
-          }
-
-          // Explosion effect
-          this.createParticles(rocket.x, rocket.y, "#ff4500");
-
-          // Remove rocket
-          this.boss.rockets.splice(i, 1);
 
           if (this.cat.health <= 0) {
             this.gameOver();
@@ -7005,8 +7225,18 @@ class Game {
     }
     this.apocalypseCountdown = 0;
 
-    // Save high score
-    this.isNewHighScore = this.saveHighScore(this.score, this.wave);
+    // Check if this qualifies for leaderboard (top 10)
+    const scores = this.loadHighScores();
+    const wouldMakeLeaderboard = scores.length < 10 || this.score > scores[scores.length - 1].score;
+    
+    if (wouldMakeLeaderboard) {
+      // Show name input for high score
+      this.showNameInput = true;
+      this.nameInputText = "";
+    } else {
+      // Not a high score, save with default name
+      this.isNewHighScore = false;
+    }
 
     this.showGameOverScreen();
   }
@@ -7100,6 +7330,16 @@ class Game {
       }
     }
 
+    // Update general notification
+    if (this.notification) {
+      this.notification.time += deltaTime;
+      this.notification.alpha =
+        1 - this.notification.time / this.notification.duration;
+      if (this.notification.time >= this.notification.duration) {
+        this.notification = null;
+      }
+    }
+
     // Update reward notification
     if (this.rewardNotification) {
       this.rewardNotification.time += deltaTime;
@@ -7115,7 +7355,9 @@ class Game {
       this.shieldDuration -= deltaTime;
       if (this.shieldDuration <= 0) {
         this.shieldActive = false;
-        console.log("Shield expired");
+        // Start cooldown timer when shield expires
+        this.lastPowerupUsedAt = Date.now();
+        console.log("Shield expired - cooldown started");
       }
     }
 
@@ -7184,19 +7426,27 @@ class Game {
 
     this.ctx.save();
 
-    // Show all 4 powerup types
+    // Show all 4 powerup types with key hints
     const powerUps = [
-      { id: "shield", symbol: "⬢", color: "#00bfff" },
-      { id: "apocalypse", symbol: "✦", color: "#ff0000" },
-      { id: "heal", symbol: "♥", color: "#00ff00" },
-      { id: "freeze", symbol: "❄", color: "#aaddff" },
+      { id: "shield", symbol: "⬢", color: "#00bfff", key: "1" },
+      { id: "apocalypse", symbol: "✦", color: "#ff0000", key: "2" },
+      { id: "heal", symbol: "♥", color: "#00ff00", key: "3" },
+      { id: "freeze", symbol: "❄", color: "#aaddff", key: "4" },
     ];
 
     let xOffset = 0;
+    const now = Date.now();
+    const cooldownRemaining = Math.max(0, (this.powerupCooldownMs || 0) - (now - (this.lastPowerupUsedAt || 0)));
+    const cooldownPercent = cooldownRemaining / (this.powerupCooldownMs || 1);
+
     powerUps.forEach((powerUp) => {
       const count = this.powerUpInventory[powerUp.id] || 0;
       const x = startX + xOffset;
       const y = startY;
+
+      // Draw icon background
+      this.ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
+      this.ctx.fillRect(x, y, iconSize, iconSize);
 
       // Draw icon
       this.ctx.font = `${iconSize}px Arial`;
@@ -7204,6 +7454,13 @@ class Game {
       this.ctx.textAlign = "center";
       this.ctx.textBaseline = "middle";
       this.ctx.fillText(powerUp.symbol, x + iconSize / 2, y + iconSize / 2);
+
+      // Draw cooldown overlay (translucent dark shade from top to bottom)
+      if (cooldownRemaining > 0) {
+        const overlayHeight = iconSize * cooldownPercent;
+        this.ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
+        this.ctx.fillRect(x, y, iconSize, overlayHeight);
+      }
 
       // Draw count in bottom-right of icon (if > 0)
       if (count > 0) {
@@ -7216,6 +7473,13 @@ class Game {
         this.ctx.strokeText(count.toString(), x + iconSize, y + iconSize);
         this.ctx.fillText(count.toString(), x + iconSize, y + iconSize);
       }
+
+      // Draw key hint below icon
+      this.ctx.font = '8px "Press Start 2P"';
+      this.ctx.fillStyle = "#888888";
+      this.ctx.textAlign = "center";
+      this.ctx.textBaseline = "top";
+      this.ctx.fillText(powerUp.key, x + iconSize / 2, y + iconSize + 2);
 
       xOffset += iconSize + padding;
     });
@@ -7331,6 +7595,27 @@ class Game {
       this.ctx.restore();
     }
 
+    // Draw general notification
+    if (this.notification) {
+      this.ctx.save();
+      this.ctx.globalAlpha = this.notification.alpha;
+      this.ctx.font = '16px "Press Start 2P"';
+      this.ctx.textAlign = "center";
+      this.ctx.fillStyle = this.notification.color;
+      this.ctx.shadowColor = this.notification.color;
+      this.ctx.shadowBlur = 10;
+
+      const yPos = 100 + (1 - this.notification.alpha) * 20;
+      this.ctx.fillText(
+        this.notification.message,
+        CONFIG.canvas.width / 2,
+        yPos
+      );
+
+      this.ctx.shadowBlur = 0;
+      this.ctx.restore();
+    }
+
     // Draw apocalypse countdown
     if (this.apocalypseCountdown && this.apocalypseCountdown > 0) {
       this.ctx.save();
@@ -7428,18 +7713,6 @@ class Game {
 
     // Powerup Inventory Display (bottom right)
     this.drawPowerUpInventory();
-
-    // Movement hint for Word Demon boss fight
-    if (this.boss && this.boss.bossIndex === 2) {
-      this.ctx.font = '10px "Press Start 2P"';
-      this.ctx.fillStyle = "#00ffff";
-      this.ctx.textAlign = "center";
-      this.ctx.fillText(
-        "Type: up, down, left, right to dodge!",
-        CONFIG.canvas.width / 2,
-        CONFIG.canvas.height - 20
-      );
-    }
 
     // WPM Counter
     this.ctx.font = '11px "Press Start 2P"';
@@ -7600,32 +7873,30 @@ class Game {
     this.ctx.fillStyle = "#ffffff";
     this.ctx.fillText("Buy from shop or earn from waves (10% chance)", 120, y);
     y += lineHeight;
-    this.ctx.fillText("Slot 1 (Keys 1-2): Shield only", 120, y);
-    y += lineHeight;
-    this.ctx.fillText("Slot 2 (Keys 3-4): Other powerups", 120, y);
+    this.ctx.fillText("Keys 1-4 to use (3s cooldown between uses)", 120, y);
     y += lineHeight;
     this.ctx.fillStyle = "#ff6666";
     this.ctx.fillText("Cannot stack - one active at a time!", 120, y);
     y += lineHeight + 5;
 
     this.ctx.fillStyle = "#00ff00";
-    this.ctx.fillText("SHIELD", 140, y);
+    this.ctx.fillText("SHIELD (key 1)", 140, y);
     this.ctx.fillStyle = "#ffffff";
     this.ctx.fillText("- Blocks next damage (10s)", 140, y + lineHeight - 5);
     y += lineHeight * 2;
 
     this.ctx.fillStyle = "#ff0000";
-    this.ctx.fillText("APOCALYPSE", 140, y);
+    this.ctx.fillText("APOCALYPSE (key 2)", 140, y);
     this.ctx.fillStyle = "#ffffff";
     this.ctx.fillText(
-      "- 5s countdown, then clears all enemies",
+      "- 3s countdown, then clears all enemies",
       140,
       y + lineHeight - 5
     );
     y += lineHeight * 2;
 
     this.ctx.fillStyle = "#00ff00";
-    this.ctx.fillText("HEAL", 140, y);
+    this.ctx.fillText("HEAL (key 3)", 140, y);
     this.ctx.fillStyle = "#ffffff";
     this.ctx.fillText(
       "- Restores 30 health instantly",
@@ -7635,10 +7906,10 @@ class Game {
     y += lineHeight * 2;
 
     this.ctx.fillStyle = "#00bfff";
-    this.ctx.fillText("FREEZE", 140, y);
+    this.ctx.fillText("FREEZE (key 4)", 140, y);
     this.ctx.fillStyle = "#ffffff";
     this.ctx.fillText(
-      "- Freeze enemies for 5s, stops spawning",
+      "- Freeze enemies for 3s, stops spawning",
       140,
       y + lineHeight - 5
     );
@@ -7661,7 +7932,7 @@ class Game {
     y += lineHeight - 5;
     this.ctx.fillText("Difficulty scales with waves", 140, y);
     y += lineHeight - 5;
-    this.ctx.fillText("Boss every 5 waves", 140, y);
+    this.ctx.fillText("Boss every 4 waves", 140, y);
     y += lineHeight + 5;
 
     this.ctx.fillStyle = "#ffff00";
@@ -7700,13 +7971,34 @@ class Game {
     y += lineHeight + 5;
 
     this.ctx.font = '9px "Press Start 2P"';
-    for (const b of BOSS_TYPES) {
-      this.ctx.fillStyle = b.color || "#ffffff";
-      this.ctx.fillText(`${b.emoji} ${b.name}`, 120, y);
-      this.ctx.fillStyle = "#cccccc";
-      this.ctx.fillText(`${b.description}`, 120, y + lineHeight - 8);
-      y += lineHeight * 2 - 5;
-    }
+    
+    // Boss 1
+    this.ctx.fillStyle = "#8b0000";
+    this.ctx.fillText(`👹 SHADOW TYPER`, 120, y);
+    this.ctx.fillStyle = "#cccccc";
+    this.ctx.fillText(`Approaches you - type words to defeat`, 120, y + lineHeight - 8);
+    y += lineHeight * 2 - 5;
+    
+    // Boss 2
+    this.ctx.fillStyle = "#4b0082";
+    this.ctx.fillText(`🧙‍♂️ SPELL WEAVER`, 120, y);
+    this.ctx.fillStyle = "#cccccc";
+    this.ctx.fillText(`Teleports and spawns minions to distract you`, 120, y + lineHeight - 8);
+    y += lineHeight * 2 - 5;
+    
+    // Boss 3
+    this.ctx.fillStyle = "#ff0000";
+    this.ctx.fillText(`👿 WORD DEMON`, 120, y);
+    this.ctx.fillStyle = "#cccccc";
+    this.ctx.fillText(`Teleports around, spawns shields - destroy shields first!`, 120, y + lineHeight - 8);
+    y += lineHeight * 2 - 5;
+    
+    // Boss 4
+    this.ctx.fillStyle = "#000000";
+    this.ctx.fillText(`🤖 ULTIMATE BOSS`, 120, y);
+    this.ctx.fillStyle = "#cccccc";
+    this.ctx.fillText(`Spawns fake words - type the boss word, not clones!`, 120, y + lineHeight - 8);
+    y += lineHeight * 2 - 5;
 
     // Calculate total content height and max scroll
     const totalContentHeight = y + 50; // Add padding at bottom
