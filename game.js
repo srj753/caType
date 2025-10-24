@@ -2353,11 +2353,13 @@ class Boss {
     this.shieldSpawnInterval = 8000; // Create shields every 8 seconds
     this.maxShields = 3; // Maximum number of shields at once
 
-    // Boss 4 (Ultimate Boss) - Word Clone mechanic
-    this.clones = []; // Array of word clones
-    this.lastCloneSpawn = 0;
-    this.cloneSpawnInterval = 7000; // Spawn clones every 7 seconds
-    this.maxClones = 4; // Maximum number of clones at once
+    // Boss 4 (Ultimate Boss) - Physical Clone mechanic
+    this.physicalClone = null; // The physical clone body
+    this.lastCloneWave = 0;
+    this.cloneWaveInterval = 4000; // New wave every 4 seconds
+    this.clonesDefeated = 0; // Track how many clone waves defeated
+    this.isClone = false; // Mark if this instance is the clone (for internal use)
+    this.hasSubtleFlicker = false; // Visual hint: real boss has subtle flicker
 
     // Start position based on boss type
     if (this.bossIndex === 2) {
@@ -2367,6 +2369,13 @@ class Boss {
       this.y = margin + Math.random() * (CONFIG.canvas.height - margin * 2);
       this.dirX = 0;
       this.dirY = 0;
+    } else if (this.bossIndex === 3) {
+      // Boss 4 starts off-screen, will be positioned when spawning with clone
+      this.x = -1000;
+      this.y = -1000;
+      this.dirX = 0;
+      this.dirY = 0;
+      this.needsInitialSpawn = true;
     } else {
       // Other bosses start from random edge
       const side = Math.floor(Math.random() * 4);
@@ -2466,33 +2475,56 @@ class Boss {
       this.shields = this.shields.filter(shield => shield.health > 0);
     }
 
-    // Boss 4 (Ultimate Boss) - Spawns word clones (text only, no body)
+    // Boss 4 (Ultimate Boss) - Physical clone bodies from opposite sides
     if (this.bossIndex === 3) {
-      this.x += (this.dirX * this.speed * deltaTime) / 16;
-      this.y += (this.dirY * this.speed * deltaTime) / 16;
-
       const now = Date.now();
 
-      // Spawn clones periodically
-      if (now - this.lastCloneSpawn > this.cloneSpawnInterval && this.clones.length < this.maxClones) {
-        this.spawnClone();
-        this.lastCloneSpawn = now;
+      // Initial spawn or respawn after defeating previous wave
+      if (this.needsInitialSpawn || (this.physicalClone === null && now - this.lastCloneWave > this.cloneWaveInterval)) {
+        this.spawnCloneWave();
+        this.lastCloneWave = now;
+        this.needsInitialSpawn = false;
       }
 
-      // Update clones - they move around the screen independently
-      this.clones.forEach((clone) => {
-        clone.age += deltaTime;
-        // Random floating movement
-        clone.x += Math.sin(clone.age / 500 + clone.offset) * 0.3;
-        clone.y += Math.cos(clone.age / 600 + clone.offset) * 0.3;
-        
-        // Keep in bounds
-        clone.x = Math.max(100, Math.min(CONFIG.canvas.width - 100, clone.x));
-        clone.y = Math.max(100, Math.min(CONFIG.canvas.height - 100, clone.y));
-      });
-      
-      // Remove destroyed clones
-      this.clones = this.clones.filter(clone => clone.health > 0);
+      // Move toward center
+      if (!this.reachedCenter) {
+        this.x += (this.dirX * this.speed * deltaTime) / 16;
+        this.y += (this.dirY * this.speed * deltaTime) / 16;
+
+        const centerX = CONFIG.canvas.width / 2;
+        const centerY = CONFIG.canvas.height / 2;
+        const distToCenter = Math.sqrt(
+          Math.pow(this.x - centerX, 2) + Math.pow(this.y - centerY, 2)
+        );
+
+        if (distToCenter < 150) {
+          this.reachedCenter = true;
+        }
+      }
+
+      // Update physical clone
+      if (this.physicalClone && !this.physicalClone.reachedCenter) {
+        this.physicalClone.x += (this.physicalClone.dirX * this.physicalClone.speed * deltaTime) / 16;
+        this.physicalClone.y += (this.physicalClone.dirY * this.physicalClone.speed * deltaTime) / 16;
+
+        const centerX = CONFIG.canvas.width / 2;
+        const centerY = CONFIG.canvas.height / 2;
+        const cloneDistToCenter = Math.sqrt(
+          Math.pow(this.physicalClone.x - centerX, 2) + Math.pow(this.physicalClone.y - centerY, 2)
+        );
+
+        if (cloneDistToCenter < 150) {
+          this.physicalClone.reachedCenter = true;
+        }
+      }
+
+      // Increase difficulty: add more clones as fight progresses
+      const maxSimultaneousClones = 1 + Math.floor(this.clonesDefeated / 3); // Start with 1, increase every 3 defeats
+      if (maxSimultaneousClones > 1 && this.physicalClone && now - this.lastCloneWave > 6000) {
+        // After initial wave, can spawn additional clones periodically
+        // This makes the fight progressively harder
+        this.cloneWaveInterval = Math.max(3000, 4000 - this.clonesDefeated * 200); // Faster spawns as fight goes on
+      }
     }
 
     this.animationFrame += deltaTime / 50;
@@ -2693,59 +2725,122 @@ class Boss {
     console.log(`Word Demon created shield: ${word}`);
   }
 
-  spawnClone() {
-    // Create a clone that mimics the boss's word (TEXT ONLY, no body)
-    // Spawn near boss position with slight offset to make it harder to distinguish
-    const offsetX = (Math.random() - 0.5) * 200; // -100 to +100
-    const offsetY = (Math.random() - 0.5) * 200; // -100 to +100
+  spawnCloneWave() {
+    // Boss 4 mechanic: Spawn real boss and physical clone from LEFT/RIGHT sides only
+    // Player must figure out which is real and which is fake
+    // DIFFERENT WORDS for each!
     
-    const clone = {
-      word: this.currentWord, // Same word as boss
+    // Only use left (3) and right (1) sides for fair visibility
+    const sides = [1, 3]; // right, left
+    const side1 = sides[Math.floor(Math.random() * 2)];
+    const side2 = side1 === 1 ? 3 : 1; // Opposite horizontal side
+    
+    // Randomly decide which one is real
+    const realBossFirst = Math.random() < 0.5;
+    const realSide = realBossFirst ? side1 : side2;
+    const cloneSide = realBossFirst ? side2 : side1;
+    
+    // Position real boss
+    this.positionBossFromSide(realSide);
+    this.isClone = false;
+    this.hasSubtleFlicker = true; // Real boss has subtle flicker
+    this.reachedCenter = false;
+    
+    // Get a new word for the real boss
+    this.currentWord = this.words[Math.floor(Math.random() * this.words.length)];
+    this.typedIndex = 0;
+    
+    // Get a DIFFERENT word for the clone
+    let cloneWord;
+    do {
+      cloneWord = this.words[Math.floor(Math.random() * this.words.length)];
+    } while (cloneWord === this.currentWord); // Ensure different word
+    
+    // Create physical clone
+    this.physicalClone = {
+      x: 0,
+      y: 0,
+      word: cloneWord, // DIFFERENT WORD!
       typedIndex: 0,
-      health: 1,
-      maxHealth: 1,
-      age: 0,
-      offset: Math.random() * 1000, // Random offset for movement
-      x: this.x + offsetX,
-      y: this.y + offsetY,
+      size: this.size,
+      emoji: this.emoji,
+      color: this.color,
+      speed: this.speed,
+      dirX: 0,
+      dirY: 0,
       targeted: false,
-      isFake: true, // Mark as clone
-
-      draw: function (ctx) {
-        // Draw ONLY the word - no body/sprite
-        ctx.font = '14px "Press Start 2P"';
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        const typedPart = this.word.substring(0, this.typedIndex);
-        const remainingPart = this.word.substring(this.typedIndex);
-
-        // Draw typed part in green
-        ctx.fillStyle = "#00ff00";
-        ctx.shadowColor = "#00ff00";
-        ctx.shadowBlur = 5;
-        ctx.fillText(
-          typedPart,
-          this.x - ctx.measureText(remainingPart).width / 2,
-          this.y
-        );
-
-        // Draw remaining part with glow effect
-        ctx.fillStyle = this.targeted ? "#ffff00" : "#00ffff";
-        ctx.shadowColor = this.targeted ? "#ffff00" : "#00ffff";
-        ctx.shadowBlur = 10;
-        ctx.fillText(
-          remainingPart,
-          this.x + ctx.measureText(typedPart).width / 2,
-          this.y
-        );
-        
-        ctx.shadowBlur = 0;
-      },
+      isClone: true,
+      hasSubtleFlicker: false, // Clone does NOT flicker (subtle difference)
+      reachedCenter: false,
+      animationFrame: Math.random() * 100, // Different animation offset
     };
+    
+    // Position clone from opposite side
+    this.positionCloneFromSide(cloneSide, this.physicalClone);
+    
+    console.log(`Boss 4 wave: Real (${this.currentWord}) from side ${realSide}, Clone (${cloneWord}) from side ${cloneSide}`);
+  }
 
-    this.clones.push(clone);
-    console.log(`Ultimate Boss spawned clone: ${clone.word}`);
+  positionBossFromSide(side) {
+    const centerX = CONFIG.canvas.width / 2;
+    const centerY = CONFIG.canvas.height / 2;
+    
+    switch (side) {
+      case 0: // Top
+        this.x = centerX + (Math.random() - 0.5) * 300;
+        this.y = -this.size - 50;
+        break;
+      case 1: // Right
+        this.x = CONFIG.canvas.width + this.size + 50;
+        this.y = centerY + (Math.random() - 0.5) * 300;
+        break;
+      case 2: // Bottom
+        this.x = centerX + (Math.random() - 0.5) * 300;
+        this.y = CONFIG.canvas.height + this.size + 50;
+        break;
+      case 3: // Left
+        this.x = -this.size - 50;
+        this.y = centerY + (Math.random() - 0.5) * 300;
+        break;
+    }
+    
+    // Direction toward center
+    const dx = centerX - this.x;
+    const dy = centerY - this.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    this.dirX = dx / distance;
+    this.dirY = dy / distance;
+  }
+
+  positionCloneFromSide(side, clone) {
+    const centerX = CONFIG.canvas.width / 2;
+    const centerY = CONFIG.canvas.height / 2;
+    
+    switch (side) {
+      case 0: // Top
+        clone.x = centerX + (Math.random() - 0.5) * 300;
+        clone.y = -this.size - 50;
+        break;
+      case 1: // Right
+        clone.x = CONFIG.canvas.width + this.size + 50;
+        clone.y = centerY + (Math.random() - 0.5) * 300;
+        break;
+      case 2: // Bottom
+        clone.x = centerX + (Math.random() - 0.5) * 300;
+        clone.y = CONFIG.canvas.height + this.size + 50;
+        break;
+      case 3: // Left
+        clone.x = -this.size - 50;
+        clone.y = centerY + (Math.random() - 0.5) * 300;
+        break;
+    }
+    
+    // Direction toward center
+    const dx = centerX - clone.x;
+    const dy = centerY - clone.y;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    clone.dirX = dx / distance;
+    clone.dirY = dy / distance;
   }
 
   draw(ctx) {
@@ -2759,9 +2854,10 @@ class Boss {
       this.shields.forEach((shield) => shield.draw(ctx));
     }
 
-    // Draw clones (Boss 4)
-    if (this.bossIndex === 3) {
-      this.clones.forEach((clone) => clone.draw(ctx));
+    // Draw physical clone FIRST (Boss 4) - so it appears behind the real boss
+    if (this.bossIndex === 3 && this.physicalClone) {
+      this.drawUltimateBossBody(ctx, this.physicalClone);
+      this.drawCloneWord(ctx, this.physicalClone);
     }
 
     // Use custom draw based on boss type
@@ -3187,17 +3283,29 @@ class Boss {
   }
 
   drawUltimateBoss(ctx) {
+    // Draw the real boss with subtle flicker
+    this.drawUltimateBossBody(ctx, this);
+  }
+
+  drawUltimateBossBody(ctx, bossEntity) {
     // ULTIMATE BOSS - High-tech robot/cyborg
-    const x = this.x;
-    const y = this.y;
+    // bossEntity can be the real boss (this) or the physical clone
+    const x = bossEntity.x;
+    const y = bossEntity.y;
     const size = this.size;
-    const scan = (this.animationFrame * 2) % 100;
+    const scan = (bossEntity.animationFrame * 2) % 100;
 
     ctx.save();
 
     // Tech aura
     ctx.shadowColor = "#00ffff";
     ctx.shadowBlur = 30;
+
+    // SUBTLE DIFFERENCE: Real boss has very subtle opacity flicker
+    if (bossEntity.hasSubtleFlicker) {
+      const flicker = 0.98 + Math.sin(Date.now() / 150) * 0.02; // 0.96 to 1.0
+      ctx.globalAlpha = flicker;
+    }
 
     // Robot body - metallic
     const gradient = ctx.createLinearGradient(
@@ -3406,6 +3514,30 @@ class Boss {
         ctx.fillStyle = "#ffff00";
       }
       ctx.fillText(this.currentWord[i].toUpperCase(), currentX, wordY);
+      currentX += 12;
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  drawCloneWord(ctx, clone) {
+    // Draw word for the physical clone
+    ctx.font = '16px "Press Start 2P"';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+
+    const wordY = clone.y + this.size / 2 + 10;
+    let currentX = clone.x - (clone.word.length * 10) / 2;
+
+    for (let i = 0; i < clone.word.length; i++) {
+      if (i < clone.typedIndex) {
+        ctx.shadowColor = "#00ff00";
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = "#00ff00";
+      } else {
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffff00";
+      }
+      ctx.fillText(clone.word[i].toUpperCase(), currentX, wordY);
       currentX += 12;
     }
     ctx.shadowBlur = 0;
@@ -5166,6 +5298,11 @@ class Game {
       }
 
       if (this.state === "playing") {
+        // Don't allow gameplay typing during name input (in case state is still "playing")
+        if (this.showNameInput) {
+          return;
+        }
+        
         // Number keys for powerups (1: shield, 2: apocalypse, 3: heal, 4: freeze)
         if (e.key === "1" || e.key === "2" || e.key === "3" || e.key === "4") {
           e.preventDefault();
@@ -5668,11 +5805,16 @@ class Game {
       this.ctx.fillStyle = "#ffffff";
       this.ctx.fillText("Enter your name (optional):", CONFIG.canvas.width / 2, boxY + 75);
       
+      // Warning text - game paused
+      this.ctx.font = '8px "Press Start 2P"';
+      this.ctx.fillStyle = "#ff8800";
+      this.ctx.fillText("Game input disabled during name entry", CONFIG.canvas.width / 2, boxY + 90);
+      
       // Input field background
       const inputWidth = 400;
       const inputHeight = 40;
       const inputX = (CONFIG.canvas.width - inputWidth) / 2;
-      const inputY = boxY + 90;
+      const inputY = boxY + 105;
       
       this.ctx.fillStyle = "#000000";
       this.ctx.fillRect(inputX, inputY, inputWidth, inputHeight);
@@ -6198,8 +6340,61 @@ class Game {
       return PHRASES[Math.floor(Math.random() * PHRASES.length)];
     }
 
-    // Handle words mode - use difficulty-based pools
-    const difficulty = this.getWordDifficulty();
+    // Handle words mode - mixed difficulty with chances
+    const rand = Math.random();
+    const wave = this.wave;
+    
+    // Waves 1-3: Mostly easy words, chance for medium
+    if (wave <= 3) {
+      if (rand < 0.7) return this.getWordFromPool("l1_easy");
+      if (rand < 0.9) return this.getWordFromPool("l2_easyPlus");
+      return this.getWordFromPool("l3_normal");
+    }
+    
+    // Waves 4-6: Mix of easy+ and medium, chance for hard
+    if (wave <= 6) {
+      if (rand < 0.1) return this.getWordFromPool("l1_easy"); // 10% easy
+      if (rand < 0.4) return this.getWordFromPool("l2_easyPlus"); // 30% easy+
+      if (rand < 0.8) return this.getWordFromPool("l3_normal"); // 40% normal
+      return this.getWordFromPool("l4_medium"); // 20% medium
+    }
+    
+    // Waves 7-9: Mix of medium difficulty, rare easy
+    if (wave <= 9) {
+      if (rand < 0.05) return this.getWordFromPool("l1_easy"); // 5% easy
+      if (rand < 0.15) return this.getWordFromPool("l2_easyPlus"); // 10% easy+
+      if (rand < 0.35) return this.getWordFromPool("l3_normal"); // 20% normal
+      if (rand < 0.7) return this.getWordFromPool("l4_medium"); // 35% medium
+      return this.getWordFromPool("l5_mediumPlus"); // 30% medium+
+    }
+    
+    // Waves 10-12: Harder words, occasional breathers
+    if (wave <= 12) {
+      if (rand < 0.05) return this.getWordFromPool("l2_easyPlus"); // 5% easy+
+      if (rand < 0.15) return this.getWordFromPool("l3_normal"); // 10% normal
+      if (rand < 0.35) return this.getWordFromPool("l4_medium"); // 20% medium
+      if (rand < 0.65) return this.getWordFromPool("l5_mediumPlus"); // 30% medium+
+      return this.getWordFromPool("l6_hard"); // 35% hard
+    }
+    
+    // Waves 13-16: Very hard, but with breaks
+    if (wave <= 16) {
+      if (rand < 0.05) return this.getWordFromPool("l2_easyPlus"); // 5% easy+
+      if (rand < 0.15) return this.getWordFromPool("l4_medium"); // 10% medium
+      if (rand < 0.35) return this.getWordFromPool("l5_mediumPlus"); // 20% medium+
+      if (rand < 0.65) return this.getWordFromPool("l6_hard"); // 30% hard
+      return this.getWordFromPool("l7_veryHard"); // 35% very hard
+    }
+    
+    // Wave 17+: Extreme difficulty, occasional breaks
+    if (rand < 0.05) return this.getWordFromPool("l3_normal"); // 5% normal
+    if (rand < 0.15) return this.getWordFromPool("l5_mediumPlus"); // 10% medium+
+    if (rand < 0.35) return this.getWordFromPool("l6_hard"); // 20% hard
+    if (rand < 0.6) return this.getWordFromPool("l7_veryHard"); // 25% very hard
+    return this.getWordFromPool("l8_extreme"); // 40% extreme
+  }
+  
+  getWordFromPool(difficulty) {
     const pool = WORD_POOLS[difficulty];
     return pool[Math.floor(Math.random() * pool.length)];
   }
@@ -6410,6 +6605,19 @@ class Game {
         if (defeated) {
           this.defeatBoss();
         } else {
+          // Boss 4: Typing real boss correctly removes clone and spawns new wave
+          if (this.boss.bossIndex === 3 && this.boss.physicalClone) {
+            this.boss.physicalClone = null; // Remove clone
+            this.boss.clonesDefeated++;
+            this.showNotification("CORRECT! Next wave...", "#00ff00", 2000);
+            // Mark for respawn after a short delay
+            setTimeout(() => {
+              if (this.boss && this.boss.bossIndex === 3) {
+                this.boss.needsInitialSpawn = true;
+              }
+            }, 1000);
+          }
+          
           this.boss.nextWord();
         }
         this.currentInput = "";
@@ -6481,29 +6689,37 @@ class Game {
         }
       }
 
-      // Check clones (Boss 4) - Typing wrong clone wastes time
-      if (this.boss.clones && this.boss.clones.length > 0) {
-        const clone = this.boss.clones.find((c) =>
-          c.word.toLowerCase().startsWith(this.currentInput.toLowerCase())
-        );
-
-        if (clone) {
+      // Check physical clone (Boss 4) - Typing clone gives penalty!
+      if (this.boss.physicalClone) {
+        const clone = this.boss.physicalClone;
+        if (clone.word.toLowerCase().startsWith(this.currentInput.toLowerCase())) {
           clone.typedIndex = this.currentInput.length;
           clone.targeted = true;
           SoundFX.correctType();
           this.cat.setTyping(true);
-          this.createParticles(clone.x, clone.y, "#00ff00");
+          this.createParticles(clone.x, clone.y, "#ffff00");
 
           if (clone.typedIndex >= clone.word.length) {
-            // Clone destroyed!
-            clone.health = 0;
-            SoundFX.comboHit(1);
-            this.createParticles(clone.x, clone.y, "#00ffff");
-            this.score += 50;
+            // Typed the CLONE - it's the wrong one! Penalty!
+            SoundFX.wrongType();
+            this.createParticles(clone.x, clone.y, "#ff0000");
+            this.showNotification("THAT'S THE CLONE!", "#ff0000", 2000);
+            
+            // Take damage for typing the wrong one
+            const blocked = !this.cat.tryTakeDamage(15, this.shieldActive);
+            if (!blocked) {
+              this.updateHealthBar();
+            } else {
+              this.createParticles(this.cat.x, this.cat.y, "#00ffff");
+              SoundFX.shieldBlock();
+            }
+
+            // Reset both boss and clone
+            this.boss.typedIndex = 0;
+            this.boss.targeted = false;
+            clone.typedIndex = 0;
+            clone.targeted = false;
             this.currentInput = "";
-            document.getElementById("score").textContent = Math.floor(
-              this.score
-            );
           }
 
           setTimeout(() => this.cat.setTyping(false), 100);
@@ -6823,15 +7039,15 @@ class Game {
       return;
     }
 
-    // Global cooldown
+    // Global cooldown (5 seconds)
     const now = Date.now();
-    if (now - (this.lastPowerupUsedAt || 0) < (this.powerupCooldownMs || 0)) {
+    if (now - (this.lastPowerupUsedAt || 0) < 5000) {
       console.log("Powerup on cooldown");
       return;
     }
 
     // Prevent stacking live effects
-    if (this.shieldActive || this.freezeActive) {
+    if (this.shieldActive || this.freezeActive || this.apocalypseCountdownInterval) {
       console.log("Another powerup is active");
       return;
     }
@@ -6839,11 +7055,9 @@ class Game {
     // Use it
     this.powerUpInventory[powerUpId]--;
     
-    // Set cooldown immediately for all powerups except shield
-    // Shield cooldown starts when shield expires
-    if (powerUpId !== "shield") {
-      this.lastPowerupUsedAt = now;
-    }
+    // Set cooldown IMMEDIATELY for all powerups
+    this.lastPowerupUsedAt = now;
+    this.powerupCooldownMs = 5000; // 5 second cooldown
     
     this.activatePowerUp(powerUpId);
     this.saveState();
@@ -6959,7 +7173,7 @@ class Game {
     switch (powerUpId) {
       case "shield":
         this.shieldActive = true;
-        this.shieldDuration = 10000; // 10 seconds
+        this.shieldDuration = 8000; // 8 seconds (reduced from 10)
         SoundFX.shieldActivate();
         break;
       case "apocalypse":
@@ -6997,14 +7211,14 @@ class Game {
         }, 1000);
         break;
       case "heal":
-        this.cat.heal(30); // Nerfed from 50 to 30
+        this.cat.heal(20); // Reduced from 30 to 20
         this.updateHealthBar();
         this.createParticles(this.cat.x, this.cat.y, "#00ff00");
         SoundFX.heal();
         break;
       case "freeze":
         this.freezeActive = true;
-        this.freezeDuration = 3000; // 3 seconds
+        this.freezeDuration = 5000; // 5 seconds (increased from 3)
         this.frozenEnemies = [];
 
         // Freeze all enemies in place
@@ -7130,6 +7344,91 @@ class Game {
 
       if (this.cat.health <= 0) {
         this.gameOver();
+      }
+    }
+
+    // Check Boss 3 (Word Demon) proximity damage - continuous damage when near
+    if (this.boss && this.boss.bossIndex === 2) {
+      const dx = this.boss.x - centerX;
+      const dy = this.boss.y - centerY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+      
+      // Deal damage if player is within 150 pixels of boss
+      if (distance < 150) {
+        // Damage every 1 second (using lastProximityDamage timestamp)
+        const now = Date.now();
+        if (!this.boss.lastProximityDamage) this.boss.lastProximityDamage = 0;
+        
+        if (now - this.boss.lastProximityDamage > 1000) {
+          const blocked = !this.cat.tryTakeDamage(8, this.shieldActive);
+          if (!blocked) {
+            this.updateHealthBar();
+            SoundFX.damage();
+          } else {
+            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
+            SoundFX.shieldBlock();
+          }
+          
+          this.boss.lastProximityDamage = now;
+          
+          if (this.cat.health <= 0) {
+            this.gameOver();
+          }
+        }
+      }
+    }
+
+    // Check Boss 3 shield collisions
+    if (this.boss && this.boss.shields) {
+      for (let i = this.boss.shields.length - 1; i >= 0; i--) {
+        const shield = this.boss.shields[i];
+        const dx = shield.x - centerX;
+        const dy = shield.y - centerY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < 40) { // Shield collision radius
+          const blocked = !this.cat.tryTakeDamage(10, this.shieldActive);
+          if (!blocked) {
+            this.updateHealthBar();
+            SoundFX.damage();
+          } else {
+            this.createParticles(this.cat.x, this.cat.y, "#00ffff");
+            SoundFX.shieldBlock();
+          }
+
+          // Shields don't get destroyed on collision with player
+          
+          if (this.cat.health <= 0) {
+            this.gameOver();
+          }
+        }
+      }
+    }
+
+    // Check Boss 4 physical clone collision
+    if (this.boss && this.boss.physicalClone) {
+      const clone = this.boss.physicalClone;
+      const dx = clone.x - centerX;
+      const dy = clone.y - centerY;
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      if (distance < this.boss.size / 2 + 30) {
+        const blocked = !this.cat.tryTakeDamage(15, this.shieldActive);
+        if (!blocked) {
+          this.updateHealthBar();
+          SoundFX.damage();
+        } else {
+          this.createParticles(this.cat.x, this.cat.y, "#00ffff");
+          SoundFX.shieldBlock();
+        }
+
+        // Clone bounces back
+        clone.x -= clone.dirX * 50;
+        clone.y -= clone.dirY * 50;
+
+        if (this.cat.health <= 0) {
+          this.gameOver();
+        }
       }
     }
 
@@ -7616,10 +7915,10 @@ class Game {
       this.ctx.restore();
     }
 
-    // Draw apocalypse countdown
+    // Draw apocalypse countdown (below cat)
     if (this.apocalypseCountdown && this.apocalypseCountdown > 0) {
       this.ctx.save();
-      this.ctx.font = '48px "Press Start 2P"';
+      this.ctx.font = '36px "Press Start 2P"';
       this.ctx.textAlign = "center";
       this.ctx.fillStyle = "#ff0000";
       this.ctx.shadowColor = "#ff0000";
@@ -7627,8 +7926,8 @@ class Game {
 
       this.ctx.fillText(
         `APOCALYPSE IN ${this.apocalypseCountdown}`,
-        CONFIG.canvas.width / 2,
-        CONFIG.canvas.height / 2
+        this.cat.x,
+        this.cat.y + 80
       );
 
       this.ctx.shadowBlur = 0;
