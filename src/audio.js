@@ -21,6 +21,11 @@ function ctx() {
   return ac;
 }
 
+// iPad/iPhone only allow audio after a touch, so call this from tap handlers.
+export function unlockAudio() {
+  ctx();
+}
+
 export function setMuted(m) {
   muted = m;
   if (!ac) return;

@@ -50,7 +50,20 @@ export class WordMenu {
     }
     return false;
   }
+  // Touch: tap an option to pick it.
+  tap(x, y) {
+    const r = (this.rects || []).find((r) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1);
+    if (!r) return false;
+    this.sel = r.i;
+    this.typed = "";
+    this.options[r.i].action();
+    return true;
+  }
   draw(ctx, cx, y, gap = 34, scale = 3) {
+    this.rects = this.options.map((o, i) => {
+      const w = Math.max(o.word.length * 6 * scale, 120) + 40;
+      return { i, x0: cx - w / 2, x1: cx + w / 2, y0: y + i * gap - 6, y1: y + i * gap + 9 * scale + 6 };
+    });
     this.options.forEach((o, i) => {
       const sel = i === this.sel;
       const typed = sel ? this.typed.length : 0;

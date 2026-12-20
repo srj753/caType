@@ -74,6 +74,23 @@ export class Shop {
     sfx.denied();
     this.say("not enough coins");
   }
+  // Touch: tap a tab, tap an item to pick it, tap it again to buy or equip.
+  tap(x, y) {
+    const press = (key) => this.key({ key });
+    if (y > H - 70 && x < 220) return this.app.go("title");
+    for (const r of this.tabRects || []) if (x >= r.x0 && x <= r.x1 && y >= 84 && y <= 126) {
+      this.tab = r.i;
+      this.sel = 0;
+      return;
+    }
+    if (x >= 30 && x <= 470) {
+      const i = Math.floor((y - 142) / 40);
+      if (i >= 0 && i < this.items.length) {
+        if (i === this.sel) press("Enter");
+        else this.sel = i;
+      }
+    }
+  }
   update(dt) {
     this.t += dt;
     this.msgT = Math.max(0, this.msgT - dt);
@@ -89,7 +106,9 @@ export class Shop {
 
     // Tabs
     let x = 40;
+    this.tabRects = [];
     TABS.forEach((t, i) => {
+      this.tabRects.push({ i, x0: x - 8, x1: x + t.label.length * 12 + 8 });
       const on = i === this.tab;
       text(ctx, t.label, x, 96, { scale: 2, color: on ? COLORS.cyan : COLORS.dim });
       if (on) {
@@ -122,6 +141,9 @@ export class Shop {
     if (tab.equip) look[tab.equip] = it.id;
     drawCatRig(ctx, 680, 360, 6, { ...look, tail: Math.floor(this.t * 1.6) % 2, face: Math.sin(this.t * 1.3) > 0.97 ? "blink" : "idle" });
     if (this.msgT > 0) text(ctx, this.msg, 680, 520, { scale: 2, color: COLORS.gold, align: "center" });
-    text(ctx, "arrows: browse   enter: buy / equip   esc: back", W / 2, H - 40, { scale: 2, color: COLORS.dim, align: "center" });
+    if (this.app.touch) {
+      text(ctx, "< BACK", 40, H - 44, { scale: 3, color: COLORS.cyan });
+      text(ctx, "tap to pick, tap again to buy", W - 40, H - 40, { scale: 2, color: COLORS.dim, align: "right" });
+    } else text(ctx, "arrows: browse   enter: buy / equip   esc: back", W / 2, H - 40, { scale: 2, color: COLORS.dim, align: "center" });
   }
 }

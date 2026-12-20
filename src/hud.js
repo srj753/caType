@@ -93,11 +93,11 @@ export function drawDanger(ctx, hp, t) {
   }
 }
 
-export function drawPick(ctx, choices, inv) {
+export function drawPick(ctx, choices, inv, touch = false) {
   ctx.fillStyle = "rgba(18,12,28,0.82)";
   ctx.fillRect(0, 0, W, H);
   text(ctx, "PICK A REWARD", W / 2, 180, { scale: 4, color: COLORS.gold, align: "center" });
-  text(ctx, "press 1, 2 or 3", W / 2, 226, { scale: 2, color: COLORS.dim, align: "center" });
+  text(ctx, touch ? "tap one (or press 1, 2, 3)" : "press 1, 2 or 3", W / 2, 226, { scale: 2, color: COLORS.dim, align: "center" });
   choices.forEach((c, i) => {
     const cx = W / 2 + (i - 1) * 250;
     text(ctx, `${i + 1}`, cx, 290, { scale: 3, color: COLORS.cyan, align: "center" });

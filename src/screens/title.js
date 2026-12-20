@@ -43,6 +43,10 @@ export class Title {
     }
     (this.sub || this.menu).key(e);
   }
+  tap(x, y) {
+    if ((this.sub || this.menu).tap(x, y)) return;
+    if (x > W - 140 && y < 60) this.app.toggleMute();
+  }
   update(dt) {
     this.t += dt;
     this.cat.update(dt);
@@ -80,13 +84,13 @@ export class Title {
       text(ctx, "endless: pick a difficulty", W / 2, 500, { scale: 2, color: COLORS.cyan, align: "center" });
       this.sub.draw(ctx, W / 2, 530, 30, 2);
     } else {
-      text(ctx, "type a word to choose", W / 2, 230, { scale: 2, color: COLORS.cyan, align: "center" });
+      text(ctx, this.app.touch ? "type a word or tap one" : "type a word to choose", W / 2, 230, { scale: 2, color: COLORS.cyan, align: "center" });
       this.menu.hintY = H - 40;
       this.menu.draw(ctx, W / 2, 486, 36, 3);
     }
     icon(ctx, "coin", 24, 22, 2);
     text(ctx, `${this.app.data.coins}`, 38, 15, { scale: 2, color: "#ffe9a0" });
     if (this.app.data.bestWave) text(ctx, `BEST WAVE ${this.app.data.bestWave}`, W - 16, 15, { scale: 2, color: COLORS.dim, align: "right" });
-    text(ctx, `tab: sound ${isMuted() ? "off" : "on"}`, W - 16, 40, { scale: 1, color: COLORS.dim, align: "right" });
+    text(ctx, `${this.app.touch ? "tap" : "tab"}: sound ${isMuted() ? "off" : "on"}`, W - 16, 40, { scale: this.app.touch ? 2 : 1, color: COLORS.dim, align: "right" });
   }
 }

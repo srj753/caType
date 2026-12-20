@@ -450,6 +450,20 @@ export class Play {
     this.app.persist();
   }
 
+  // ---------- touch ----------
+  tap(x, y) {
+    if (this.over) return;
+    if (this.pickChoices) {
+      if (y > 250 && y < 490) this.choose(Math.max(0, Math.min(2, Math.round((x - W / 2) / 250) + 1)));
+      return;
+    }
+    if (x > W - 80 && y > 50 && y < 110) return this.app.setPaused(true);
+    if (y > H - 64 && x < 230) {
+      const i = Math.floor((x - 4) / 52);
+      if (i >= 0 && i < POWERUP_ORDER.length) this.usePowerup(POWERUP_ORDER[i]);
+    }
+  }
+
   // ---------- update ----------
   update(dt) {
     this.fx.update(dt);
@@ -620,6 +634,14 @@ export class Play {
     drawHud(ctx, this);
     if (this.boss && this.boss.alive) drawBossBar(ctx, this.boss, this.typist);
     if (this.banner) drawBanner(ctx, this.banner);
-    if (this.pickChoices) drawPick(ctx, this.pickChoices, this.app.data.powerups);
+    if (this.pickChoices) drawPick(ctx, this.pickChoices, this.app.data.powerups, this.app.touch);
+    else if (this.app.touch && !this.over) {
+      // Pause button for touch screens (no Esc key on the iPad keyboard).
+      ctx.fillStyle = "rgba(18,12,28,0.6)";
+      ctx.fillRect(W - 66, 62, 48, 42);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(W - 54, 72, 9, 24);
+      ctx.fillRect(W - 39, 72, 9, 24);
+    }
   }
 }

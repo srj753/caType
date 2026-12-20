@@ -29,8 +29,19 @@ export class Help {
       sfx.select();
     }
   }
+  tap(x, y) {
+    if (y > H - 70 && x < 220) return this.app.go("title");
+    this.page = 1 - this.page;
+    sfx.select();
+  }
   update(dt) {
     this.t += dt;
+  }
+  backHint(ctx, keys) {
+    if (this.app.touch) {
+      text(ctx, "< BACK", 40, H - 44, { scale: 3, color: COLORS.cyan });
+      text(ctx, "tap: next page", W - 30, H - 40, { scale: 2, color: COLORS.dim, align: "right" });
+    } else text(ctx, keys, W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
   }
   draw(ctx) {
     dim(ctx);
@@ -72,7 +83,7 @@ export class Help {
       icon(ctx, id, x, y + 6, 2);
       text(ctx, `${POWERUPS[id].key}  ${POWERUPS[id].desc.toLowerCase()}`, x + 24, y, { scale: 2, color: COLORS.text });
     });
-    text(ctx, "arrows: bosses   esc: back", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
+    this.backHint(ctx, "arrows: bosses   esc: back");
   }
   drawBosses(ctx) {
     text(ctx, "BOSSES", W / 2, 26, { scale: 4, color: COLORS.gold, align: "center" });
@@ -86,7 +97,7 @@ export class Help {
       text(ctx, b.tip, 150, y + 26, { scale: 2, color: COLORS.text });
       text(ctx, `wave ${(i + 1) * 4}`, W - 40, y, { scale: 2, color: COLORS.dim, align: "right" });
     });
-    text(ctx, "arrows: back to basics   esc: menu", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
+    this.backHint(ctx, "arrows: back to basics   esc: menu");
   }
 }
 
@@ -97,6 +108,9 @@ export class Scores {
   }
   key(e) {
     if (e.key === "Escape" || e.key === "Enter") this.app.go("title");
+  }
+  tap() {
+    this.app.go("title");
   }
   update() {}
   draw(ctx) {
@@ -114,7 +128,7 @@ export class Scores {
       text(ctx, s.mode === "endless" ? "inf" : `${s.wave}`, cols[3], y, { scale: 2, color: c });
       text(ctx, `${s.wpm || "-"}`, cols[4], y, { scale: 2, color: c });
     });
-    text(ctx, "esc: back", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
+    text(ctx, this.app.touch ? "tap to go back" : "esc: back", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
   }
 }
 
@@ -149,6 +163,9 @@ export class GameOver {
     if (e.key === "Escape") return this.app.go("title");
     this.menu.key(e);
   }
+  tap(x, y) {
+    if (!this.naming) this.menu.tap(x, y);
+  }
   update(dt) {
     this.t += dt;
   }
@@ -174,7 +191,7 @@ export class GameOver {
       text(ctx, "NEW HIGH SCORE! TYPE YOUR NAME", W / 2, 440, { scale: 2, color: COLORS.gold, align: "center" });
       const cursor = Math.floor(this.t * 2) % 2 ? "_" : " ";
       text(ctx, this.name + cursor, W / 2, 476, { scale: 4, color: COLORS.text, align: "center" });
-      text(ctx, "enter to save", W / 2, 530, { scale: 2, color: COLORS.dim, align: "center" });
+      text(ctx, this.app.touch ? "tap here for the keyboard, return to save" : "enter to save", W / 2, 530, { scale: 2, color: COLORS.dim, align: "center" });
     } else {
       if (this.saved) text(ctx, "saved to the leaderboard", W / 2, 440, { scale: 2, color: COLORS.typed, align: "center" });
       this.menu.draw(ctx, W / 2, 500, 40, 3);

@@ -8,7 +8,7 @@ import { Play } from "./play.js";
 import { Title } from "./screens/title.js";
 import { Shop } from "./screens/shop.js";
 import { Help, Scores, GameOver } from "./screens/info.js";
-import { setMuted, isMuted, music } from "./audio.js";
+import { setMuted, isMuted, music, unlockAudio } from "./audio.js";
 import { text } from "./font.js";
 
 const params = new URLSearchParams(location.search);
@@ -19,6 +19,8 @@ class App {
     this.ctx = canvas.getContext("2d");
     this.ctx.imageSmoothingEnabled = false;
     this.data = load();
+    // iPads and phones get tap controls and on-screen hints.
+    this.touch = navigator.maxTouchPoints > 0 || matchMedia("(pointer: coarse)").matches;
     setMuted(!!this.data.muted);
     this.paused = false;
     this.timeScale = Number(params.get("speed")) || 1;
@@ -115,34 +117,67 @@ class App {
     requestAnimationFrame((tt) => this.frame(tt));
   }
 
+  // Taps arrive in game coordinates (900x700).
+  tap(x, y) {
+    unlockAudio();
+    const s = this.screen;
+    if (s instanceof Play && this.paused) {
+      if (y > 400 && y < 470 && x > W / 2 - 220 && x < W / 2 - 20) this.go("title");
+      else if (y > 400 && y < 470 && x > W / 2 + 20 && x < W / 2 + 220) this.toggleMute();
+      else this.setPaused(false);
+      return;
+    }
+    if (s.tap) s.tap(x, y);
+  }
+
   drawPause() {
     const c = this.ctx;
     c.fillStyle = "rgba(18,12,28,0.78)";
     c.fillRect(0, 0, W, H);
     text(c, "PAUSED", W / 2, 250, { scale: 6, color: COLORS.gold, align: "center" });
+    if (this.touch) {
+      text(c, "tap anywhere to resume", W / 2, 340, { scale: 2, color: COLORS.text, align: "center" });
+      text(c, "QUIT", W / 2 - 120, 420, { scale: 3, color: COLORS.red, align: "center" });
+      text(c, `SOUND ${isMuted() ? "OFF" : "ON"}`, W / 2 + 120, 420, { scale: 3, color: COLORS.cyan, align: "center" });
+      return;
+    }
     text(c, "esc: resume    q: quit to menu", W / 2, 340, { scale: 2, color: COLORS.text, align: "center" });
     text(c, `tab: sound ${isMuted() ? "off" : "on"}`, W / 2, 372, { scale: 2, color: COLORS.dim, align: "center" });
   }
 }
 
-// Fit the canvas to the window while keeping the 9:7 shape.
+// Fit the canvas to the visible area while keeping the 9:7 shape. On iPad the visible area
+// shrinks when the on-screen keyboard opens, so the game stays fully on screen above it.
 function fit(canvas) {
-  const s = Math.min(innerWidth / W, innerHeight / H);
+  const vv = window.visualViewport;
+  const vw = vv ? vv.width : innerWidth;
+  const vh = vv ? vv.height : innerHeight;
+  const s = Math.min(vw / W, vh / H);
   canvas.style.width = `${Math.floor(W * s)}px`;
   canvas.style.height = `${Math.floor(H * s)}px`;
+  document.body.style.height = `${Math.floor(vh)}px`;
+  window.scrollTo(0, 0);
 }
 
 const canvas = document.getElementById("game");
 fit(canvas);
 addEventListener("resize", () => fit(canvas));
-if (window.visualViewport) visualViewport.addEventListener("resize", () => fit(canvas));
+if (window.visualViewport) {
+  visualViewport.addEventListener("resize", () => fit(canvas));
+  visualViewport.addEventListener("scroll", () => window.scrollTo(0, 0));
+}
 const app = new App(canvas);
 window.app = app;
 
 // Phones and tablets: tapping the game opens the on-screen keyboard and feeds its letters in.
 const touchKb = document.getElementById("touch-kb");
 canvas.addEventListener("pointerdown", (e) => {
-  if (e.pointerType === "touch" || e.pointerType === "pen") touchKb.focus();
+  const r = canvas.getBoundingClientRect();
+  app.tap(((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H);
+  if (e.pointerType === "touch" || e.pointerType === "pen") {
+    e.preventDefault();
+    touchKb.focus({ preventScroll: true });
+  }
 });
 touchKb.addEventListener("input", (e) => {
   const send = (key) => app.onKey({ key, preventDefault() {}, ctrlKey: false, metaKey: false, altKey: false, repeat: false });
@@ -150,8 +185,14 @@ touchKb.addEventListener("input", (e) => {
   else if (e.data) for (const ch of e.data) send(ch);
   touchKb.value = "";
 });
+// Named keys (Enter, Backspace, arrows, Esc, Tab) from the iPad keyboard or a Magic Keyboard.
+// Letters come through the input event instead, so they aren't counted twice.
 touchKb.addEventListener("keydown", (e) => {
-  if (e.key === "Enter" || e.key === "Escape" || e.key === "Backspace") app.onKey(e);
+  if (e.key.length > 1) app.onKey(e);
+});
+// iPad keyboards sometimes try to autocorrect; whole-word replacements are ignored.
+touchKb.addEventListener("beforeinput", (e) => {
+  if (e.inputType === "insertReplacementText") e.preventDefault();
 });
 
 if (params.get("bot")) {
