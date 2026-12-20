@@ -12,6 +12,7 @@ const DEFAULTS = {
   muted: false,
   endlessDifficulty: "normal",
   bestWave: 0,
+  trophies: [], // sprite keys of bosses beaten at least once
 };
 
 function fromV1() {

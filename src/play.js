@@ -391,13 +391,20 @@ export class Play {
     this.fx.shake(16, 0.7);
     for (let i = 0; i < 4; i++) this.fx.burst(boss.x + rand(-40, 40), boss.y + rand(-40, 40), ["#ffd23f", "#ffffff", "#ff7eb6", "#7be0ff"], 20, 300);
     this.aliveEnemies().forEach((e, i) => this.pending.push({ t: 0.05 * i, enemy: e, cause: "bossdown" }));
-    const bonus = 40 + 20 * this.bossCount;
+    let bonus = 40 + 20 * this.bossCount;
+    const trophies = this.app.data.trophies || (this.app.data.trophies = []);
+    const first = !trophies.includes(boss.spriteKey);
+    if (first) {
+      trophies.push(boss.spriteKey);
+      bonus += 100;
+    }
     this.addCoins(bonus);
+    this.app.persist();
     this.score += 1000 * (1 + boss.level);
     this.typist.cancel();
     this.bossCount++;
     this.bossDeadT = 2.2;
-    this.banner = { title: `${boss.name} DEFEATED`, sub: `+${bonus} COINS`, t: 2.2, color: COLORS.gold };
+    this.banner = { title: `${boss.name} DEFEATED`, sub: first ? `FIRST WIN! TROPHY + ${bonus} COINS` : `+${bonus} COINS`, t: 2.4, color: COLORS.gold };
     this.heal(25);
   }
 

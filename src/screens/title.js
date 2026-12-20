@@ -7,6 +7,8 @@ import { WordMenu } from "./menu.js";
 import { ENEMY_SPRITES } from "../sprites/enemies.js";
 import { icon } from "../hud.js";
 import { isMuted } from "../audio.js";
+import { BOSS_INFO } from "../bosses/index.js";
+import { BOSS_SPRITES } from "../sprites/bosses.js";
 
 export class Title {
   constructor(app) {
@@ -50,6 +52,20 @@ export class Title {
       if (m.x > W + 60) m.x = -60;
     }
   }
+  // Row of boss heads: bright if beaten, dark silhouette if not.
+  drawTrophies(ctx) {
+    const won = this.app.data.trophies || [];
+    if (!won.length) return;
+    const gap = 70, x0 = W / 2 - (gap * (BOSS_INFO.length - 1)) / 2;
+    BOSS_INFO.forEach((b, i) => {
+      const s = BOSS_SPRITES[b.sprite];
+      const have = won.includes(b.sprite);
+      const pal = have ? s.pal : Object.fromEntries(Object.keys(s.pal).map((k) => [k, "#3a2f4d"]));
+      blit(ctx, sprite(s.frames[0], pal, `trophy:${b.sprite}:${have}`), x0 + i * gap, 295, b.sprite === "imposter" ? 1 : 2);
+    });
+    text(ctx, `BOSSES BEATEN ${won.length}/${BOSS_INFO.length}`, W / 2, 336, { scale: 1, color: COLORS.dim, align: "center" });
+  }
+
   draw(ctx) {
     drawFloor(ctx);
     const mouse = ENEMY_SPRITES.mouse;
@@ -58,6 +74,7 @@ export class Title {
     text(ctx, "CaType", W / 2 + 6, 70 + bob + 6, { scale: 10, color: "#2a1838", outline: "#2a1838", align: "center" });
     text(ctx, "CaType", W / 2, 70 + bob, { scale: 10, color: COLORS.pink, align: "center" });
     text(ctx, "a typing game with a cat in it", W / 2, 180, { scale: 2, color: COLORS.dim, align: "center" });
+    this.drawTrophies(ctx);
     this.cat.draw(ctx, 4);
     if (this.sub) {
       text(ctx, "endless: pick a difficulty", W / 2, 500, { scale: 2, color: COLORS.cyan, align: "center" });

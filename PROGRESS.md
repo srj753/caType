@@ -18,6 +18,7 @@ Branch: `revamp`. Everything here is on that branch, not on main.
 - **Other:** reward pick (1 of 3) after every wave, combo multiplier, WPM and accuracy, screen shake, particles, local leaderboard with name entry, shop with live preview, help screen, pause (Esc), mute (Tab), old save migrated (coins, unlocks).
 - **Feel:** typing sparks fly from the keyboard to your target, a reticle marks the locked enemy, red edges pulse at low HP, boss intros show a one-line tip, power-ups sometimes drop from kills, a second help page lists every boss.
 - **Phones/tablets:** tapping the game opens the on-screen keyboard.
+- **Extra content:** armored beetle enemy (first word cracks the shell, second kills it), boss trophies on the title screen with a +100 coin bonus for each first win.
 - **Pacing (bot tests from wave 1):** 35 WPM beats 2 bosses and reaches wave 9; 50 WPM beats 3 and reaches wave 13. All 7 bosses re-verified beatable at 30 WPM with 5% typos after tuning.
 - **Bugs fixed while testing:** waves stalling after a boss, negative frame time crashing the tail animation, typing on an empty screen counting as a miss.
 
