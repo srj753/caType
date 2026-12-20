@@ -8,7 +8,7 @@ import { enemyWord } from "./words.js";
 import { makeBoss } from "./bosses/index.js";
 import { sfx, music } from "./audio.js";
 import { drawFloor, wordLabel, pixelRing } from "./render.js";
-import { drawHud, drawBossBar, drawBanner, drawPick } from "./hud.js";
+import { drawHud, drawBossBar, drawBanner, drawPick, drawDanger } from "./hud.js";
 import { rand, randInt, pick, chance, clamp, dist, shuffle } from "./util.js";
 
 const ENDLESS = {
@@ -494,7 +494,7 @@ export class Play {
       if (this.bossIntroT <= 0) {
         this.bossIntroT = 0;
         this.boss = makeBoss(this, this.bossCount);
-        this.banner = { title: this.boss.name, sub: this.boss.tip || "", t: 3.2, color: COLORS.red };
+        this.banner = { title: this.boss.name, sub: this.boss.tip || "", t: 3.2, color: COLORS.red, y: 520 };
       }
     }
 
@@ -506,7 +506,7 @@ export class Play {
         this.boss = makeBoss(this, this.bossCount);
         sfx.bossIntro();
         music.play("boss");
-        this.banner = { title: this.boss.name, sub: this.boss.tip || "", t: 3.2, color: COLORS.red };
+        this.banner = { title: this.boss.name, sub: this.boss.tip || "", t: 3.2, color: COLORS.red, y: 520 };
       }
       if (!this.boss) {
         this.spawnT -= dt;
@@ -594,6 +594,7 @@ export class Play {
     if (this.boss && this.boss.alive) this.boss.drawExtras(ctx, this.typist);
     ctx.restore();
 
+    if (!this.over) drawDanger(ctx, this.hp, this.time);
     drawHud(ctx, this);
     if (this.boss && this.boss.alive) drawBossBar(ctx, this.boss, this.typist);
     if (this.banner) drawBanner(ctx, this.banner);

@@ -70,12 +70,27 @@ export function drawBossBar(ctx, boss, typist) {
 
 export function drawBanner(ctx, b) {
   const a = Math.min(1, b.t / 0.3);
+  const y = b.y || 268;
   ctx.globalAlpha = a;
   ctx.fillStyle = "rgba(18,12,28,0.7)";
-  ctx.fillRect(0, 268, W, 84);
-  text(ctx, b.title, W / 2, 282, { scale: 4, color: b.color || COLORS.text, align: "center" });
-  if (b.sub) text(ctx, b.sub, W / 2, 326, { scale: 2, color: COLORS.dim, align: "center" });
+  ctx.fillRect(0, y, W, 84);
+  text(ctx, b.title, W / 2, y + 14, { scale: 4, color: b.color || COLORS.text, align: "center" });
+  if (b.sub) text(ctx, b.sub, W / 2, y + 58, { scale: 2, color: COLORS.dim, align: "center" });
   ctx.globalAlpha = 1;
+}
+
+// Red pulsing edges when HP is low.
+export function drawDanger(ctx, hp, t) {
+  if (hp > 25) return;
+  const a = (0.18 + 0.14 * Math.sin(t * 8)) * (1 - hp / 30);
+  ctx.fillStyle = `rgba(255,40,70,${a.toFixed(3)})`;
+  for (let i = 0; i < 4; i++) {
+    const d = 12 + i * 12;
+    ctx.fillRect(0, 0, W, d);
+    ctx.fillRect(0, H - d, W, d);
+    ctx.fillRect(0, 0, d, H);
+    ctx.fillRect(W - d, 0, d, H);
+  }
 }
 
 export function drawPick(ctx, choices, inv) {
