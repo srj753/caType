@@ -9,7 +9,7 @@ import { makeBoss } from "./bosses/index.js";
 import { sfx, music } from "./audio.js";
 import { drawFloor, wordLabel, pixelRing } from "./render.js";
 import { drawHud, drawBossBar, drawBanner, drawPick, drawDanger } from "./hud.js";
-import { rand, randInt, pick, chance, clamp, dist, shuffle } from "./util.js";
+import { rand, randInt, pick, chance, dist, shuffle } from "./util.js";
 
 const ENDLESS = {
   normal: { speed: 1, interval: 1 },

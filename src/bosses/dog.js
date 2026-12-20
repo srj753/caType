@@ -1,7 +1,7 @@
 // THE DOG: prowls, growls, then charges. Type the DODGE word in time and he whiffs and gets
 // dazed (hits do double damage while he's seeing stars). Miss it and he slams you.
 import { Boss, Prompt } from "./base.js";
-import { W, H, CAT_X, CAT_Y } from "../config.js";
+import { W, CAT_X, CAT_Y } from "../config.js";
 import { bossWord } from "../words.js";
 import { sfx } from "../audio.js";
 import { text } from "../font.js";

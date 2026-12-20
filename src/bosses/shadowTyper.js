@@ -1,6 +1,6 @@
 // SHADOW TYPER: blinks between spots around the room and sends shadow mice in packs.
 import { Boss } from "./base.js";
-import { W, H } from "../config.js";
+import { W } from "../config.js";
 import { sfx } from "../audio.js";
 
 const SPOTS = [

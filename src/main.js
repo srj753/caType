@@ -8,7 +8,7 @@ import { Play } from "./play.js";
 import { Title } from "./screens/title.js";
 import { Shop } from "./screens/shop.js";
 import { Help, Scores, GameOver } from "./screens/info.js";
-import { setMuted, isMuted, music, sfx } from "./audio.js";
+import { setMuted, isMuted, music } from "./audio.js";
 import { text } from "./font.js";
 
 const params = new URLSearchParams(location.search);

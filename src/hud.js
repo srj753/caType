@@ -1,6 +1,6 @@
 // On-screen info: score, coins, wave, HP, power-ups, boss bar, banners, reward pick.
 import { W, H, PLAYER, POWERUPS, POWERUP_ORDER, COLORS } from "./config.js";
-import { text, textWidth } from "./font.js";
+import { text } from "./font.js";
 import { bar, sprite, blit, wordLabel } from "./render.js";
 import { ICONS } from "./sprites/icons.js";
 

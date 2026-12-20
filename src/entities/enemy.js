@@ -1,6 +1,6 @@
 // Regular enemies and boss minions. They walk at the cat; touching it hurts.
 import { ENEMY_SPRITES } from "../sprites/enemies.js";
-import { sprite, blit, shadow, pixelRing } from "../render.js";
+import { sprite, blit, shadow } from "../render.js";
 import { CAT_X, CAT_Y, CAT_RADIUS, SCALE } from "../config.js";
 
 export const ENEMY_TYPES = {
