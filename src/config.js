@@ -5,8 +5,8 @@ export const SCALE = 3; // pixel size for most sprites
 
 // Where the cat sits.
 export const CAT_X = W / 2;
-export const CAT_Y = 400;
-export const CAT_RADIUS = 58; // enemies that get this close hit you
+export const CAT_Y = 405;
+export const CAT_RADIUS = 70; // enemies that get this close hit you
 
 export const PLAYER = {
   maxHp: 100,

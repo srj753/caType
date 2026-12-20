@@ -26,7 +26,7 @@ export class Weaver extends Boss {
         const w = phrase(this.letters());
         if (w) {
           const max = (2.5 + w.length * 0.24) / this.speedMult;
-          this.spell = { prompt: new Prompt({ word: w, x: CAT_X, y: CAT_Y - 120, owner: this, tag: "spell", priority: 3 }), time: max, max };
+          this.spell = { prompt: new Prompt({ word: w, x: CAT_X, y: CAT_Y + 150, owner: this, tag: "spell", priority: 3 }), time: max, max };
           sfx.warn();
         }
         this.spellT = 8;

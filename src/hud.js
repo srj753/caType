@@ -86,7 +86,7 @@ export function drawPick(ctx, choices, inv) {
   choices.forEach((c, i) => {
     const cx = W / 2 + (i - 1) * 250;
     text(ctx, `${i + 1}`, cx, 290, { scale: 3, color: COLORS.cyan, align: "center" });
-    const ic = ICONS[c.id] ? c.id : c.id === "hp" ? "heart" : "coin";
+    const ic = ICONS[c.id] ? c.id : { hp: "heart", coins: "coin", frenzy: "frenzy", easy: "easy" }[c.id] || "coin";
     icon(ctx, ic, cx, 360, 5);
     text(ctx, c.label, cx, 410, { scale: 2, color: COLORS.text, align: "center" });
     text(ctx, c.desc, cx, 436, { scale: 2, color: COLORS.dim, align: "center" });

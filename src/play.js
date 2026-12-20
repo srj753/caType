@@ -47,6 +47,10 @@ export class Play {
     this.banner = null;
     this.pickChoices = null;
     this.endlessBossT = 120;
+    this.bossIntroT = 0;
+    this.bossDeadT = 0;
+    this.clearT = 0;
+    this.easyWave = false;
     this.startWave(startWave);
     music.play("calm");
   }
@@ -100,6 +104,8 @@ export class Play {
   // ---------- waves ----------
   startWave(n) {
     this.wave = n;
+    this.easyNow = !!this.easyWave;
+    this.easyWave = false;
     if (this.mode === "endless") {
       this.toSpawn = Infinity;
       this.spawnT = 1.5;
@@ -153,7 +159,7 @@ export class Play {
 
   spawnEnemy(type, { x = null, y = null, short = false, word = null, minion = false } = {}) {
     const p = x === null ? this.edgeSpawn() : { x, y };
-    const w = word || enemyWord(this.virtualWave, this.usedLetters(), { short: short || ENEMY_TYPES[type].short });
+    const w = word || enemyWord(this.virtualWave, this.usedLetters(), { short: short || this.easyNow || ENEMY_TYPES[type].short });
     if (!w) return null;
     const speed = WAVES.baseSpeed * (minion ? Math.max(1, this.speedMult * 0.9) : this.speedMult);
     const e = new Enemy(type, w, p.x, p.y, speed);
@@ -167,7 +173,7 @@ export class Play {
     // Same-word group: 2-4 mice with one word. One word kills them all.
     if (v >= 3 && this.toSpawn >= 2 && chance(WAVES.groupChance)) {
       const n = Math.min(randInt(2, 4), this.toSpawn);
-      const w = enemyWord(v, this.usedLetters());
+      const w = enemyWord(v, this.usedLetters(), { short: this.easyNow });
       if (w) {
         const sides = shuffle([0, 1, 2, 3]);
         for (let i = 0; i < n; i++) {
@@ -381,6 +387,8 @@ export class Play {
       { id: "freeze", label: "FREEZE", desc: "+1 freeze" },
       { id: "hp", label: "PATCH UP", desc: "+25 HP now" },
       { id: "coins", label: "COINS", desc: "+30 coins" },
+      { id: "frenzy", label: "FRENZY", desc: "start next wave at x2" },
+      { id: "easy", label: "EASY WORDS", desc: "next wave: short words" },
     ];
     this.pickChoices = shuffle(pool).slice(0, 3);
   }
@@ -391,6 +399,8 @@ export class Play {
     if (POWERUPS[c.id]) this.app.data.powerups[c.id] = (this.app.data.powerups[c.id] || 0) + 1;
     else if (c.id === "hp") this.heal(25);
     else if (c.id === "coins") this.addCoins(30);
+    else if (c.id === "frenzy") this.combo = Math.max(this.combo, 10);
+    else if (c.id === "easy") this.easyWave = true;
     sfx.buy();
     this.app.persist();
     this.pickChoices = null;
@@ -465,6 +475,7 @@ export class Play {
       else if (this.bossDeadT > 0) {
         this.bossDeadT -= dt;
         if (this.bossDeadT <= 0) {
+          this.bossDeadT = 0;
           this.boss = null;
           if (this.mode === "arcade") this.makePick();
         }
@@ -472,7 +483,10 @@ export class Play {
     }
     if (this.bossIntroT > 0) {
       this.bossIntroT -= dt;
-      if (this.bossIntroT <= 0) this.boss = makeBoss(this, this.bossCount);
+      if (this.bossIntroT <= 0) {
+        this.bossIntroT = 0;
+        this.boss = makeBoss(this, this.bossCount);
+      }
     }
 
     // Spawning
@@ -498,9 +512,9 @@ export class Play {
         this.spawnT = this.spawnInterval();
         this.spawnTick();
       }
-    } else if (this.toSpawn <= 0 && !this.boss && !this.bossIntroT && this.wave % WAVES.bossEvery !== 0) {
+    } else if (this.toSpawn <= 0 && !this.boss && !(this.bossIntroT > 0) && this.wave % WAVES.bossEvery !== 0) {
       // Normal wave cleared?
-      if (!this.aliveEnemies().length && !this.pending.length && !this.clearT) {
+      if (!this.aliveEnemies().length && !this.pending.length && !(this.clearT > 0)) {
         this.clearT = 1.4;
         this.banner = { title: "WAVE CLEAR", sub: `+${5 + this.wave} COINS`, t: 1.4, color: COLORS.typed };
         this.addCoins(5 + this.wave);
@@ -525,10 +539,10 @@ export class Play {
 
     const ents = this.enemies.filter((e) => e.alive).sort((a, b) => a.y - b.y);
     for (const e of ents) if (e.y < this.cat.y) e.draw(ctx, this.frozen);
-    this.cat.draw(ctx);
+    this.cat.draw(ctx, 4);
     if (this.shield > 0) {
       const blink = this.shieldT < 3 && Math.floor(this.shieldT * 6) % 2 === 0;
-      if (!blink) pixelRing(ctx, CAT_X, CAT_Y + 4, 70 + Math.sin(this.time * 4) * 3, "#3fa7ff", 6, 6);
+      if (!blink) pixelRing(ctx, CAT_X, CAT_Y + 4, 88 + Math.sin(this.time * 4) * 3, "#3fa7ff", 6, 6);
     }
     for (const e of ents) if (e.y >= this.cat.y) e.draw(ctx, this.frozen);
     if (this.boss) this.boss.draw(ctx);

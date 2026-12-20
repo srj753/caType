@@ -6,8 +6,13 @@ import { clamp } from "./util.js";
 
 // ---- Background: wooden floor + round rug, baked once ----
 let floor = null;
-export function drawFloor(ctx) {
+let bareFloor = null;
+// rug = false gives a plain floor for menu screens.
+export function drawFloor(ctx, rug = true) {
   if (!floor) {
+    bareFloor = document.createElement("canvas");
+    bareFloor.width = W;
+    bareFloor.height = H;
     floor = document.createElement("canvas");
     floor.width = W;
     floor.height = H;
@@ -28,6 +33,7 @@ export function drawFloor(ctx) {
         for (let k = 0; k < 3; k++) g.fillRect(x + ((k * 47 + row * 31) % 130) + 6, y + 6 + ((k * 5 + row) % 3) * 6, 9, 3);
       }
     }
+    bareFloor.getContext("2d").drawImage(floor, 0, 0);
     // Rug under the cat: a pixel ellipse with a border.
     const cx = W / 2, cy = 420, rx = 171, ry = 72;
     for (let y = -ry; y <= ry; y += 3) {
@@ -47,7 +53,7 @@ export function drawFloor(ctx) {
       g.fillRect(W - 9 - i * 9, 0, 9 + i * 9, H);
     }
   }
-  ctx.drawImage(floor, 0, 0);
+  ctx.drawImage(rug ? floor : bareFloor, 0, 0);
 }
 
 // ---- Sprites ----

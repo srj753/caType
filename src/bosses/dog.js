@@ -41,7 +41,7 @@ export class Dog extends Boss {
           this.stateT = 0.5;
           return;
         }
-        this.dodge = new Prompt({ word: w, x: CAT_X, y: CAT_Y + 70, owner: this, tag: "dodge", priority: 3 });
+        this.dodge = new Prompt({ word: w, x: CAT_X, y: CAT_Y + 92, owner: this, tag: "dodge", priority: 3 });
         this.dodged = false;
         sfx.warn();
         this.setState("warn", 1.5 / sm);

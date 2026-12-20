@@ -6,11 +6,10 @@ import { ENEMY_SPRITES } from "../sprites/enemies.js";
 import { icon } from "../hud.js";
 import { loadScores, qualifies, addScore } from "../save.js";
 import { WordMenu } from "./menu.js";
-import { BOSS_NAMES } from "../bosses/index.js";
 import { sfx } from "../audio.js";
 
 function dim(ctx) {
-  drawFloor(ctx);
+  drawFloor(ctx, false);
   ctx.fillStyle = "rgba(18,12,28,0.72)";
   ctx.fillRect(0, 0, W, H);
 }

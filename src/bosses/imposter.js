@@ -10,7 +10,7 @@ import { draw } from "../gfx.js";
 import { shuffle } from "../util.js";
 
 const SPOTS = [
-  { x: 180, y: 220 }, { x: W - 180, y: 220 }, { x: W / 2, y: 200 }, { x: 150, y: 560 }, { x: W - 150, y: 560 },
+  { x: 180, y: 220 }, { x: W - 180, y: 220 }, { x: W / 2, y: 200 }, { x: 150, y: 535 }, { x: W - 150, y: 535 },
 ];
 
 export class Imposter extends Boss {

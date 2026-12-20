@@ -79,7 +79,7 @@ export class Shop {
     this.msgT = Math.max(0, this.msgT - dt);
   }
   draw(ctx) {
-    drawFloor(ctx);
+    drawFloor(ctx, false);
     ctx.fillStyle = "rgba(18,12,28,0.55)";
     ctx.fillRect(0, 0, W, H);
     const d = this.app.data;

@@ -5,7 +5,7 @@ import { sfx } from "../audio.js";
 
 const SPOTS = [
   { x: 200, y: 215 }, { x: W - 200, y: 215 }, { x: W / 2, y: 200 },
-  { x: 150, y: 560 }, { x: W - 150, y: 560 },
+  { x: 150, y: 545 }, { x: W - 150, y: 545 },
 ];
 
 export class ShadowTyper extends Boss {
