@@ -56,6 +56,7 @@ export class Help {
       ["ice", "kill it: freezes everyone"],
       ["bomb", "kill it: blows up neighbors"],
       ["heal", "kill it: +15 hp"],
+      ["beetle", "two words: crack, then kill"],
     ];
     ens.forEach(([k, d], i) => {
       const col = i < 4 ? 0 : 1, row = i % 4;

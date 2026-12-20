@@ -142,6 +142,7 @@ export class Play {
       fire: v >= 3 ? 1.1 : 0,
       ice: v >= 3 ? 0.9 : 0,
       bomb: v >= 5 ? 1 : 0,
+      beetle: v >= 6 ? 1.2 : 0,
       heal: v >= 3 && this.hp < PLAYER.maxHp ? 0.8 : 0,
     };
     let r = Math.random() * Object.values(w).reduce((a, b) => a + b, 0);
@@ -226,6 +227,18 @@ export class Play {
     if (this.combo > 0 && this.combo % 10 === 0) {
       this.cat.cheer();
       this.fx.pop(CAT_X, CAT_Y - 110, `${this.combo} COMBO!`, COLORS.gold, 3);
+    }
+    if (t.kind === "enemy" && t.armor > 0 && !this.frozen) {
+      // Armored: this word only cracks the shell. Give it a fresh word.
+      t.armor--;
+      t.flashT = 0.15;
+      t.word = null;
+      t.word = enemyWord(this.virtualWave, this.usedLetters()) || "crack";
+      sfx.block();
+      this.fx.burst(t.x, t.y, ["#3fa86b", "#9ef0b8"], 10, 160);
+      this.fx.pop(t.x, t.y - 36, "CRACK!", "#9ef0b8", 2);
+      this.score += 10 * this.mult;
+      return;
     }
     if (t.kind === "enemy") {
       // Everyone with the same word goes down together.

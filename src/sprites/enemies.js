@@ -171,6 +171,42 @@ const HEART = [
 ];
 const HEART_PAL = { k: K, p: "#ff6f91", w: "#ffffff" };
 
+// ---- Beetle (armored: first word cracks the shell, second kills) : top-down ----
+const BEETLE = [
+  mirror([
+    ".k.....",
+    "..k..kk",
+    "...kkhh",
+    "k..khhh",
+    ".kkkkkk",
+    "..ksssm",
+    "kkswssm",
+    "..kwssm",
+    ".kksssm",
+    "k.ksssm",
+    "..ksssm",
+    "...kssm",
+    "....kkk",
+  ]),
+  mirror([
+    ".k.....",
+    "..k..kk",
+    "k..kkhh",
+    ".k.khhh",
+    "..kkkkk",
+    "k.ksssm",
+    ".kswssm",
+    "..kwssm",
+    "kkksssm",
+    "..ksssm",
+    ".kksssm",
+    "...kssm",
+    "....kkk",
+  ]),
+];
+const BEETLE_PAL = { k: K, h: "#24382c", s: "#3fa86b", w: "#9ef0b8", m: "#1f5c3a" };
+const BEETLE_CRACKED_PAL = { k: K, h: "#24382c", s: "#b07a52", w: "#e0b088", m: "#6a4028" };
+
 // ---- Dust bunny (Vacuum minion) ----
 const DUST = [
   mirror([
@@ -209,6 +245,7 @@ export const ENEMY_SPRITES = {
   bomb: { frames: BOMB, pal: BOMB_PAL },
   heal: { frames: HEART, pal: HEART_PAL },
   dust: { frames: DUST, pal: DUST_PAL },
+  beetle: { frames: BEETLE, pal: BEETLE_PAL, cracked: BEETLE_CRACKED_PAL },
 };
 
 for (const [name, s] of Object.entries(ENEMY_SPRITES)) s.frames.forEach((f, i) => validate(`${name}[${i}]`, f));

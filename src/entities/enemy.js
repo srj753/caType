@@ -14,6 +14,7 @@ export const ENEMY_TYPES = {
   rat: { speed: 1.25, dmg: 7, short: true, colors: ["#7a6a5c", "#e0909e"] },
   shadow: { speed: 1.1, dmg: 8, colors: ["#3a2c52", "#e14cff"] },
   dust: { speed: 1.0, dmg: 5, short: true, colors: ["#bdb6c9", "#ffffff"] },
+  beetle: { speed: 0.72, dmg: 12, armor: 1, colors: ["#3fa86b", "#9ef0b8", "#b07a52"] },
 };
 
 let nextId = 1;
@@ -31,6 +32,7 @@ export class Enemy {
     this.speed = speed * this.cfg.speed;
     this.alive = true;
     this.marked = false; // typed while frozen: shatters when the freeze ends
+    this.armor = this.cfg.armor || 0; // words needed before the kill word
     this.t = Math.random() * 10;
     this.flashT = 0;
     this.groupable = true;
@@ -76,7 +78,8 @@ export class Enemy {
     const frame = this.spr.frames[Math.floor(this.t * 6) % this.spr.frames.length];
     const flip = this.spr.faces && this.dirX < 0;
     const fi = this.spr.frames.indexOf(frame);
-    const c = sprite(frame, this.spr.pal, `en:${this.type}:${fi}`, flip);
+    const cracked = this.spr.cracked && this.armor <= 0;
+    const c = sprite(frame, cracked ? this.spr.cracked : this.spr.pal, `en:${this.type}:${fi}${cracked ? ":c" : ""}`, flip);
     const h = c.height * SCALE;
     const bobY = this.cfg.zigzag || this.type === "ghost" || this.type === "heal" ? Math.round(Math.sin(this.t * 4) * 2) * 3 : 0;
     if (!this.cfg.zigzag && this.type !== "ghost") shadow(ctx, this.x, this.y + h / 2 - 3, c.width * SCALE * 0.8);
