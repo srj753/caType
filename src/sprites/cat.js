@@ -118,6 +118,8 @@ export const BREEDS = {
   calico: { name: "Calico", cost: 200, o: "#f7f1e6", d: "#e08a3c", h: "#ffffff", c: "#ffffff", p: "#f1899b", e: "#3d7a4f" },
   russian_blue: { name: "Russian Blue", cost: 250, o: "#7d8fae", d: "#5d6d8a", h: "#a5b5d0", c: "#c7d2e6", p: "#d99aa8", e: "#5ec07a" },
   black: { name: "Midnight", cost: 250, o: "#24212d", d: "#17151d", h: "#3b3747", c: "#3b3747", p: "#c96a83", e: "#e0c53f" },
+  creamsicle: { name: "Creamsicle", cost: 200, o: "#ffb877", d: "#f08a3c", h: "#ffe0b8", c: "#fff8ee", p: "#f59cae", e: "#4a8fd6" },
+  lilac: { name: "Lilac", cost: 350, o: "#b9a6c9", d: "#8e7aa3", h: "#d9cbe6", c: "#efe6f6", p: "#e7a3c0", e: "#e0a23f" },
   maine_coon: { name: "Maine Coon", cost: 300, o: "#8a5a35", d: "#5e3a20", h: "#b98654", c: "#efd9b8", p: "#e08f95", e: "#b5772f" },
 };
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><title>cosmetics</title>
 <style>body{margin:0;background:#231a30}canvas{display:block}</style></head><body>
-<canvas id="c" width="1000" height="560"></canvas>
+<canvas id="c" width="1000" height="620"></canvas>
 <script type="module">
 // Dev page: every cosmetic and breed on the cat.
 import { drawCatRig } from "../src/entities/cat.js";
@@ -9,8 +9,8 @@ import { BREEDS, KEYBOARDS } from "../src/sprites/cat.js";
 import { text } from "../src/font.js";
 const ctx = document.getElementById("c").getContext("2d");
 Object.keys(COSMETICS).forEach((id, i) => {
-  const x = 110 + (i % 4) * 240, y = 120 + Math.floor(i / 4) * 230;
-  drawCatRig(ctx, x, y, 4, { cosmetic: id, breed: Object.keys(BREEDS)[i % 7], keyboard: Object.keys(KEYBOARDS)[i % 6] });
+  const x = 110 + (i % 4) * 240, y = 100 + Math.floor(i / 4) * 190;
+  drawCatRig(ctx, x, y, 4, { cosmetic: id, breed: Object.keys(BREEDS)[i % Object.keys(BREEDS).length], keyboard: Object.keys(KEYBOARDS)[i % 6] });
   text(ctx, id, x, y + 90, { scale: 2, align: "center", color: "#ffd23f" });
 });
 window.done = true;

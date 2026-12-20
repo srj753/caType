@@ -5,7 +5,7 @@ Branch: `revamp`. Everything here is on that branch, not on main.
 ## Done
 
 - **Code:** the old single 8,500-line `game.js` is gone. The game is now ~25 small ES modules under `src/` (see README for the layout). Still a static site, no build step, works on Vercel as before.
-- **Art:** every sprite redrawn by hand as pixel grids. The cat (the first version you approved, with 4 faces: idle, blink, hurt, happy), 7 breeds, 6 keyboards, 7 cosmetics, 10 enemy types, 7 bosses, power-up icons, floor and rug. Built-in pixel font, so nothing loads from Google Fonts.
+- **Art:** every sprite redrawn by hand as pixel grids. The cat (the first version you approved, with 4 faces: idle, blink, hurt, happy), 9 breeds, 6 keyboards, 9 cosmetics, 11 enemy types, 7 bosses, power-up icons, floor and rug. Built-in pixel font, so nothing loads from Google Fonts.
 - **Typing fixes:**
   - One typing system owns all word progress. A wrong key always resets the word you're on (your green bar bug), including boss words, minions, spells, dodges.
   - No two different words on screen share a first letter, so the first key always picks the right target and boss words can't steal minion progress.

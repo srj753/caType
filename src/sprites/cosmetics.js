@@ -87,6 +87,28 @@ const HEADPHONES = [
   "..kkkkk................kkkkk..",
 ];
 
+const PARTY = [
+  ".....y....",
+  "....kyk...",
+  "...kppk...",
+  "...kpdpk..",
+  "..kdppdk..",
+  "..kppdppk.",
+  ".kpdppdpk.",
+  ".kppdppppk",
+  "kkkkkkkkkk",
+];
+
+const BANDANA = [
+  "......kkkkkkkkkkkkkkkkkk......",
+  ".....kbbwbbbbwbbbbwbbbbbk.....",
+  "....kbbbbbbbbbbbbbbbbbbbbkk...",
+  ".....kkkkkkkkkkkkkkkkkkkkbbk..",
+  "........................kbwbk.",
+  ".........................kbbk.",
+  "..........................kk..",
+];
+
 export const COSMETICS = {
   none: { name: "None", cost: 0 },
   crown: { name: "Crown", cost: 120, grid: CROWN, pal: { k: K, y: "#ffd23f", o: "#d19a1e", r: "#ff4d6d" }, dx: 10, dy: -1, layer: "front" },
@@ -95,6 +117,8 @@ export const COSMETICS = {
   bow_tie: { name: "Bow Tie", cost: 50, grid: BOWTIE, pal: { k: K, b: "#e8364f", n: "#a8182f" }, dx: 11, dy: 19, layer: "front" },
   scarf: { name: "Scarf", cost: 60, grid: SCARF, pal: { k: K, s: "#3fa7ff", t: "#ffffff" }, dx: 5, dy: 18, layer: "front" },
   headphones: { name: "Headphones", cost: 100, grid: HEADPHONES, pal: { k: K, b: "#3a3546", p: "#ff7eb6" }, dx: 0, dy: 3, layer: "front" },
+  party_hat: { name: "Party Hat", cost: 70, grid: PARTY, pal: { k: K, p: "#7be0ff", d: "#ff7eb6", y: "#ffd23f" }, dx: 10, dy: -5, layer: "front" },
+  bandana: { name: "Bandana", cost: 90, grid: BANDANA, pal: { k: K, b: "#e8364f", w: "#ffffff" }, dx: 0, dy: 3, layer: "front" },
   angel_wings: { name: "Angel Wings", cost: 150, grid: WINGS, pal: { k: K, w: "#ffffff", g: "#d9e4ff" }, dx: -5, dy: 6, layer: "back" },
 };
 
