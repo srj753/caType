@@ -108,7 +108,7 @@ export function shadow(ctx, cx, cy, w) {
 export function wordLabel(ctx, word, cx, y, { typed = 0, locked = false, scale = 2, dim = false, color = COLORS.text } = {}) {
   const w = textWidth(word, scale);
   const x = clamp(cx, w / 2 + 6, W - w / 2 - 6);
-  const yy = clamp(y, 34, H - 26);
+  const yy = clamp(y, 62, H - 62);
   if (locked) {
     // Thin underline bar under the locked word.
     ctx.fillStyle = COLORS.typed;

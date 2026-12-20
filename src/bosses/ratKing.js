@@ -5,6 +5,7 @@ import { W } from "../config.js";
 export class RatKing extends Boss {
   constructor(play, level) {
     super(play, { name: "RAT KING", theme: "ratKing", sprite: "ratKing", hp: 8, level });
+    this.tip = "every hit sends rats. keep them off you";
     this.home = { x: W / 2, y: 215 };
     this.callT = 5;
   }

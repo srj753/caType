@@ -31,7 +31,7 @@ export function pickFrom(pool, usedLetters, { maxLen = 99 } = {}) {
 
 // Tier index for a wave: waves 1-2 easiest, grows every couple of waves.
 export function tierForWave(wave) {
-  const steps = [2, 4, 6, 8, 11, 14, 18];
+  const steps = [2, 4, 7, 10, 14, 18, 23];
   let t = 0;
   while (t < steps.length && wave > steps[t]) t++;
   return t;

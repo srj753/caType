@@ -6,6 +6,7 @@ import { sfx } from "../audio.js";
 export class Vacuum extends Boss {
   constructor(play, level) {
     super(play, { name: "THE VACUUM", theme: "vacuum", sprite: "vacuum", hp: 10, level });
+    this.tip = "each word shoves it back. dont let it reach you";
     this.side = Math.random() < 0.5 ? -1 : 1;
     this.startDist = 360;
     this.home = { x: CAT_X + this.side * this.startDist, y: CAT_Y - 10 };

@@ -9,7 +9,7 @@ export const ENEMY_TYPES = {
   ghost: { speed: 0.85, dmg: 10, phase: true, colors: ["#eae6ff", "#b7aee0"] },
   fire: { speed: 0.9, dmg: 12, onKill: "fire", colors: ["#ffe066", "#ff9a3d", "#e2452b"] },
   ice: { speed: 0.85, dmg: 10, onKill: "ice", colors: ["#ffffff", "#9be7ff", "#4bb4e6"] },
-  bomb: { speed: 0.8, dmg: 18, onKill: "bomb", colors: ["#3d3650", "#ff9a3d", "#ffe066"] },
+  bomb: { speed: 0.8, dmg: 14, onKill: "bomb", colors: ["#3d3650", "#ff9a3d", "#ffe066"] },
   heal: { speed: 0.7, dmg: 0, onKill: "heal", friendly: true, colors: ["#ff6f91", "#ffffff"] },
   rat: { speed: 1.25, dmg: 7, short: true, colors: ["#7a6a5c", "#e0909e"] },
   shadow: { speed: 1.1, dmg: 8, colors: ["#3a2c52", "#e14cff"] },

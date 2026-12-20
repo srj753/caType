@@ -10,6 +10,7 @@ import { text } from "../font.js";
 export class Weaver extends Boss {
   constructor(play, level) {
     super(play, { name: "SPELL WEAVER", theme: "weaver", sprite: "weaver", hp: 9, level });
+    this.tip = "type the spell before the bar fills";
     this.home = { x: W / 2, y: 215 };
     this.spellT = 5;
     this.spell = null; // { prompt, time, max }

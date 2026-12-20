@@ -15,16 +15,18 @@ export const PLAYER = {
 
 export const WAVES = {
   bossEvery: 4,
-  baseCount: 7,
+  baseCount: 8,
   countPerWave: 2,
   maxCount: 32,
-  baseInterval: 2100, // ms between spawns on wave 1
-  intervalPerWave: 95,
+  baseInterval: 1750, // ms between spawns on wave 1
+  intervalPerWave: 75,
   minInterval: 520,
-  baseSpeed: 34, // px per second on wave 1
-  speedPerWave: 0.055, // +5.5% per wave
+  baseSpeed: 38, // px per second on wave 1
+  speedPerWave: 0.045, // +4.5% per wave
   maxSpeedMult: 2.4,
   groupChance: 0.12, // chance a spawn is a same-word group (2-4 enemies, one word kills all)
+  pairChance: 0.15, // from wave 4: chance two enemies spawn at once
+  dropChance: 0.04, // chance a killed enemy drops a power-up
 };
 
 export const POWERUPS = {

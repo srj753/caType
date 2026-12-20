@@ -14,6 +14,7 @@ const PROWL = [
 export class Dog extends Boss {
   constructor(play, level) {
     super(play, { name: "THE DOG", theme: "dog", sprite: "dog", hp: 10, level });
+    this.tip = "type DODGE words in time. dazed = double damage";
     this.spot = Math.floor(Math.random() * PROWL.length);
     this.home = { ...PROWL[this.spot] };
     this.state = "prowl";

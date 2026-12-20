@@ -186,6 +186,7 @@ export class Play {
       }
     }
     if (this.spawnEnemy(this.chooseType())) this.toSpawn--;
+    if (v >= 5 && this.toSpawn > 0 && chance(WAVES.pairChance) && this.spawnEnemy(this.chooseType())) this.toSpawn--;
   }
 
   // ---------- typing ----------
@@ -258,6 +259,12 @@ export class Play {
     this.fx.burst(e.x, e.y, e.cfg.colors, 14, 200);
     this.fx.pop(e.x, e.y - 24, `+${pts}`, COLORS.gold);
     sfx.kill(this.combo);
+    if (cause === "typed" && !e.cfg.friendly && chance(WAVES.dropChance)) {
+      const id = pick(POWERUP_ORDER);
+      this.app.data.powerups[id] = (this.app.data.powerups[id] || 0) + 1;
+      this.fx.pop(e.x, e.y - 48, `+1 ${POWERUPS[id].name.toUpperCase()}`, COLORS.cyan, 2);
+      sfx.coin();
+    }
     const fx = e.cfg.onKill;
     if (fx === "fire") {
       sfx.boom();
@@ -486,6 +493,7 @@ export class Play {
       if (this.bossIntroT <= 0) {
         this.bossIntroT = 0;
         this.boss = makeBoss(this, this.bossCount);
+        this.banner = { title: this.boss.name, sub: this.boss.tip || "", t: 3.2, color: COLORS.red };
       }
     }
 
@@ -497,7 +505,7 @@ export class Play {
         this.boss = makeBoss(this, this.bossCount);
         sfx.bossIntro();
         music.play("boss");
-        this.banner = { title: "BOSS!", sub: "", t: 1.8, color: COLORS.red };
+        this.banner = { title: this.boss.name, sub: this.boss.tip || "", t: 3.2, color: COLORS.red };
       }
       if (!this.boss) {
         this.spawnT -= dt;

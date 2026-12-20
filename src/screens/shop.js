@@ -11,7 +11,7 @@ import { sfx } from "../audio.js";
 const TABS = [
   { id: "breeds", label: "CATS", items: BREEDS, equip: "breed" },
   { id: "keyboards", label: "KEYBOARDS", items: KEYBOARDS, equip: "keyboard" },
-  { id: "cosmetics", label: "HATS", items: COSMETICS, equip: "cosmetic" },
+  { id: "cosmetics", label: "STYLE", items: COSMETICS, equip: "cosmetic" },
   { id: "powerups", label: "POWER-UPS", items: POWERUPS },
 ];
 
