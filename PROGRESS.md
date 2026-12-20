@@ -16,7 +16,10 @@ Branch: `revamp`. Everything here is on that branch, not on main.
   - Boss name, HP bar and word are pinned to a top bar so they never overlap and are always readable.
 - **Beatable:** bot playtests clear every boss at 30 WPM with 5% typos (lowest HP during fights 30-98). A 50 WPM bot playing from wave 1 reaches about wave 14.
 - **Other:** reward pick (1 of 3) after every wave, combo multiplier, WPM and accuracy, screen shake, particles, local leaderboard with name entry, shop with live preview, help screen, pause (Esc), mute (Tab), old save migrated (coins, unlocks).
-- **Bugs fixed while testing:** waves stalling after a boss, negative frame time crashing the tail animation.
+- **Feel:** typing sparks fly from the keyboard to your target, a reticle marks the locked enemy, red edges pulse at low HP, boss intros show a one-line tip, power-ups sometimes drop from kills, a second help page lists every boss.
+- **Phones/tablets:** tapping the game opens the on-screen keyboard.
+- **Pacing (bot tests from wave 1):** 35 WPM beats 2 bosses and reaches wave 9; 50 WPM beats 3 and reaches wave 13. All 7 bosses re-verified beatable at 30 WPM with 5% typos after tuning.
+- **Bugs fixed while testing:** waves stalling after a boss, negative frame time crashing the tail animation, typing on an empty screen counting as a miss.
 
 ## Ideas for later
 

@@ -193,6 +193,8 @@ export class Play {
   typeChar(ch) {
     if (this.over || this.pickChoices) return;
     const targets = this.targets();
+    // Typing at an empty screen (between waves, during banners) isn't a miss.
+    if (!this.typist.target && !targets.some((t) => t.targetable)) return;
     const r = this.typist.key(ch, targets);
     this.keys++;
     if (r.kind === "miss") return this.miss(r.target);
