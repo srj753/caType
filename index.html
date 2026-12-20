@@ -4,25 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CaType</title>
+    <meta name="description" content="A pixel art typing game with a cat in it." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="game-wrapper">
-      <canvas id="game-canvas" width="900" height="700"></canvas>
-      <div id="ui-overlay">
-        <div id="score-display">SCORE: <span id="score">0</span></div>
-        <div id="wave-display">WAVE: <span id="wave">1</span></div>
-        <div id="coins-display">COINS: <span id="coins">0</span></div>
-        <div id="health-bar-container">
-          <div id="health-bar"></div>
-        </div>
-      </div>
-    </div>
-    <script src="game.js"></script>
+    <canvas id="game" width="900" height="700" tabindex="0"></canvas>
+    <noscript>CaType needs JavaScript to run.</noscript>
+    <script type="module" src="src/main.js"></script>
   </body>
 </html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>caType sprite sheet</title>
+<style>body{margin:0;background:#231a30}canvas{display:block}</style></head><body>
+<canvas id="c" width="1000" height="800"></canvas>
+<script type="module">
+// Dev page: every sprite at a glance. Open /dev/sprites.html
+import { bake, draw, flipH } from "../src/gfx.js";
+import { text } from "../src/font.js";
+import { ENEMY_SPRITES } from "../src/sprites/enemies.js";
+const ctx = document.getElementById("c").getContext("2d");
+let x = 20, y = 30, rowH = 0;
+function place(label, frames, pal, s = 4) {
+  const w = Math.max(...frames.map((f) => f[0].length)) * s * frames.length + 10 * frames.length;
+  const h = Math.max(...frames.map((f) => f.length)) * s + 30;
+  if (x + Math.max(w, label.length * 12) > 980) { x = 20; y += rowH + 10; rowH = 0; }
+  text(ctx, label, x, y, { scale: 2, color: "#ffd23f" });
+  frames.forEach((f, i) => draw(ctx, bake(f, pal, null), x + i * (f[0].length * s + 10), y + 22, s));
+  x += Math.max(w, label.length * 12) + 24; rowH = Math.max(rowH, h);
+}
+for (const [n, s] of Object.entries(ENEMY_SPRITES)) place(n, s.frames, s.pal);
+const mods = (new URLSearchParams(location.search).get("mods") || "").split(",").filter(Boolean);
+for (const m of mods) {
+  const mod = await import(`../src/sprites/${m}.js`);
+  for (const [n, s] of Object.entries(mod.SHEET || {})) place(n, s.frames, s.pal, s.scale || 4);
+}
+window.done = true;
+</script></body></html>
