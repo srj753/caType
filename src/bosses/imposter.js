@@ -16,7 +16,6 @@ const SPOTS = [
 export class Imposter extends Boss {
   constructor(play, level) {
     super(play, { name: "THE IMPOSTER", theme: "imposter", sprite: "imposter", hp: 8, level });
-    this.tip = "the real one has a shadow and a tail";
     this.fake = new Prompt({ owner: this, tag: "fake", priority: 1 });
     this.packT = 7;
     this.shuffleSpots(true);

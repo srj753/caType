@@ -11,7 +11,6 @@ import { text } from "../font.js";
 export class Demon extends Boss {
   constructor(play, level) {
     super(play, { name: "WORD DEMON", theme: "demon", sprite: "demon", hp: 8, level });
-    this.tip = "pop the 3 orbs, then hit him fast";
     this.home = { x: W / 2, y: 225 };
     this.orbs = [];
     this.exposedT = 0;

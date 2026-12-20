@@ -24,7 +24,11 @@ class App {
     this.timeScale = Number(params.get("speed")) || 1;
     this.go("title");
     this.last = performance.now();
-    addEventListener("keydown", (e) => this.onKey(e));
+    // The hidden phone-keyboard input feeds letters through its own "input" event.
+    addEventListener("keydown", (e) => {
+      if (e.target && e.target.id === "touch-kb") return;
+      this.onKey(e);
+    });
     addEventListener("blur", () => {
       if (this.screen instanceof Play && !this.screen.over) this.setPaused(true);
     });
@@ -131,8 +135,24 @@ function fit(canvas) {
 const canvas = document.getElementById("game");
 fit(canvas);
 addEventListener("resize", () => fit(canvas));
+if (window.visualViewport) visualViewport.addEventListener("resize", () => fit(canvas));
 const app = new App(canvas);
 window.app = app;
+
+// Phones and tablets: tapping the game opens the on-screen keyboard and feeds its letters in.
+const touchKb = document.getElementById("touch-kb");
+canvas.addEventListener("pointerdown", (e) => {
+  if (e.pointerType === "touch" || e.pointerType === "pen") touchKb.focus();
+});
+touchKb.addEventListener("input", (e) => {
+  const send = (key) => app.onKey({ key, preventDefault() {}, ctrlKey: false, metaKey: false, altKey: false, repeat: false });
+  if (e.inputType === "deleteContentBackward") send("Backspace");
+  else if (e.data) for (const ch of e.data) send(ch);
+  touchKb.value = "";
+});
+touchKb.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === "Escape" || e.key === "Backspace") app.onKey(e);
+});
 
 if (params.get("bot")) {
   import("./debug/bot.js").then(({ Bot }) => (app.bot = new Bot(Number(params.get("bot")) || 60, Number(params.get("err") || 0.02))));

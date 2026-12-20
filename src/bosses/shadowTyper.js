@@ -11,7 +11,6 @@ const SPOTS = [
 export class ShadowTyper extends Boss {
   constructor(play, level) {
     super(play, { name: "SHADOW TYPER", theme: "shadowTyper", sprite: "shadowTyper", hp: 9, level });
-    this.tip = "he blinks around. his word stays up top";
     this.spot = 2;
     this.home = SPOTS[this.spot];
     this.blinkT = 5.5;

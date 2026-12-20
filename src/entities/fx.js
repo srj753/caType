@@ -8,6 +8,7 @@ export class FX {
     this.parts = [];
     this.pops = [];
     this.rings = [];
+    this.shots = [];
     this.shakeT = 0;
     this.shakeMag = 0;
   }
@@ -31,6 +32,11 @@ export class FX {
 
   pop(x, y, str, color = "#ffd23f", scale = 2) {
     this.pops.push({ x, y, str, color, scale, life: 0.9, max: 0.9 });
+  }
+
+  // A spark flying from the keyboard to what you're typing at.
+  shot(x0, y0, x1, y1, color = "#7cf29a") {
+    this.shots.push({ x0, y0, x1, y1, t: 0, dur: 0.12, color });
   }
 
   ring(x, y, r0, r1, color, dur = 0.4) {
@@ -63,6 +69,8 @@ export class FX {
     }
     this.pops = this.pops.filter((p) => p.life > 0);
     for (const r of this.rings) r.t += dt;
+    for (const s of this.shots) s.t += dt;
+    this.shots = this.shots.filter((s) => s.t < s.dur);
     this.rings = this.rings.filter((r) => r.t < r.dur);
   }
 
@@ -73,6 +81,16 @@ export class FX {
       pixelRing(ctx, r.x, r.y, r.r0 + (r.r1 - r.r0) * k, r.color, 6, 6);
     }
     ctx.globalAlpha = 1;
+    for (const s of this.shots) {
+      const k = s.t / s.dur;
+      ctx.fillStyle = s.color;
+      for (let i = 0; i < 4; i++) {
+        const kk = Math.max(0, k - i * 0.07);
+        const x = s.x0 + (s.x1 - s.x0) * kk, y = s.y0 + (s.y1 - s.y0) * kk;
+        const sz = i === 0 ? 6 : 3;
+        ctx.fillRect(Math.round(x / 3) * 3, Math.round(y / 3) * 3, sz, sz);
+      }
+    }
     for (const p of this.parts) {
       ctx.globalAlpha = Math.min(1, p.life / (p.max * 0.5));
       ctx.fillStyle = p.color;

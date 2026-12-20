@@ -7,6 +7,8 @@ import { icon } from "../hud.js";
 import { loadScores, qualifies, addScore } from "../save.js";
 import { WordMenu } from "./menu.js";
 import { sfx } from "../audio.js";
+import { BOSS_INFO } from "../bosses/index.js";
+import { BOSS_SPRITES } from "../sprites/bosses.js";
 
 function dim(ctx) {
   drawFloor(ctx, false);
@@ -18,15 +20,21 @@ export class Help {
   constructor(app) {
     this.app = app;
     this.t = 0;
+    this.page = 0;
   }
   key(e) {
-    if (e.key === "Escape" || e.key === "Enter") this.app.go("title");
+    if (e.key === "Escape") this.app.go("title");
+    else if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Enter" || e.key === " ") {
+      this.page = 1 - this.page;
+      sfx.select();
+    }
   }
   update(dt) {
     this.t += dt;
   }
   draw(ctx) {
     dim(ctx);
+    if (this.page === 1) return this.drawBosses(ctx);
     text(ctx, "HOW TO PLAY", W / 2, 26, { scale: 4, color: COLORS.gold, align: "center" });
     const lines = [
       "type a word to beat the enemy carrying it",
@@ -63,7 +71,21 @@ export class Help {
       icon(ctx, id, x, y + 6, 2);
       text(ctx, `${POWERUPS[id].key}  ${POWERUPS[id].desc.toLowerCase()}`, x + 24, y, { scale: 2, color: COLORS.text });
     });
-    text(ctx, "esc: back", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
+    text(ctx, "arrows: bosses   esc: back", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
+  }
+  drawBosses(ctx) {
+    text(ctx, "BOSSES", W / 2, 26, { scale: 4, color: COLORS.gold, align: "center" });
+    text(ctx, "one shows up every 4 waves", W / 2, 70, { scale: 2, color: COLORS.dim, align: "center" });
+    BOSS_INFO.forEach((b, i) => {
+      const y = 128 + i * 76;
+      const s = BOSS_SPRITES[b.sprite];
+      const scale = b.sprite === "imposter" ? 2 : 2;
+      blit(ctx, sprite(s.frames[0], s.pal, `boss:${b.sprite}`), 90, y + 18, scale);
+      text(ctx, b.name, 150, y, { scale: 2, color: COLORS.red });
+      text(ctx, b.tip, 150, y + 26, { scale: 2, color: COLORS.text });
+      text(ctx, `wave ${(i + 1) * 4}`, W - 40, y, { scale: 2, color: COLORS.dim, align: "right" });
+    });
+    text(ctx, "arrows: back to basics   esc: menu", W - 30, H - 34, { scale: 2, color: COLORS.dim, align: "right" });
   }
 }
 

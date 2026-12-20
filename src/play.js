@@ -200,6 +200,7 @@ export class Play {
     this.cat.tap();
     sfx.key(this.typist.typed);
     const t = r.target;
+    this.fx.shot(CAT_X + (this.cat.paw === 1 ? -30 : 30), CAT_Y + 40, t.x, t.y);
     this.fx.sparkle(t.x, t.y - 10, COLORS.typed, 2);
     if (r.kind === "complete") this.complete(t);
   }
@@ -538,6 +539,23 @@ export class Play {
     }
   }
 
+  // Corner brackets around whatever you're typing at.
+  drawReticle(ctx) {
+    const t = this.typist.target;
+    if (!t || !t.targetable) return;
+    const r = t.kind === "enemy" ? 30 : t.tag === "main" ? 66 : 0;
+    if (!r) return;
+    const x = Math.round(t.x / 3) * 3, y = Math.round(t.y / 3) * 3;
+    const pulse = Math.round(Math.sin(this.time * 12) * 1) * 3;
+    const R = r + pulse, L = 12;
+    ctx.fillStyle = COLORS.typed;
+    for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      const cx = x + sx * R, cy = y + sy * R;
+      ctx.fillRect(sx < 0 ? cx : cx - L, cy - (sy < 0 ? 0 : 3), L, 3);
+      ctx.fillRect(cx - (sx < 0 ? 0 : 3), sy < 0 ? cy : cy - L, 3, L);
+    }
+  }
+
   // ---------- draw ----------
   draw(ctx) {
     const [ox, oy] = this.fx.offset();
@@ -554,6 +572,7 @@ export class Play {
     }
     for (const e of ents) if (e.y >= this.cat.y) e.draw(ctx, this.frozen);
     if (this.boss) this.boss.draw(ctx);
+    this.drawReticle(ctx);
 
     if (this.frozen) {
       ctx.fillStyle = "rgba(155,231,255,0.10)";
