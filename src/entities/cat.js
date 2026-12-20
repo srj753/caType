@@ -17,8 +17,8 @@ export function drawCatRig(ctx, cx, cy, s, { breed = "orange_tabby", keyboard = 
   const faces = { idle: CAT_BODY, blink: CAT_BLINK, hurt: CAT_HURT, happy: CAT_HAPPY };
   const body = sprite(faces[face] || CAT_BODY, pal, `cat:${face}:${breed}`);
   draw(ctx, body, x, y, s);
-  if (cos && cos.grid && cos.layer === "front") draw(ctx, sprite(cos.grid, cos.pal, "cos:" + cosmetic), x + cos.dx * s, y + cos.dy * s, s);
   draw(ctx, sprite(KEYBOARD, kbPal, "kb:" + keyboard), x - 2 * s, y + 21 * s, s);
+  if (cos && cos.grid && cos.layer === "front") draw(ctx, sprite(cos.grid, cos.pal, "cos:" + cosmetic), x + cos.dx * s, y + cos.dy * s, s);
   const pawC = sprite(CAT_PAW, pal, "paw:" + breed);
   draw(ctx, pawC, x + 7 * s, y + (21 - (paw === 1 ? 2 : 0)) * s, s);
   draw(ctx, pawC, x + 18 * s, y + (21 - (paw === 2 ? 2 : 0)) * s, s);

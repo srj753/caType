@@ -1,6 +1,7 @@
 // App shell: screens, input, the main loop. URL flags for testing:
 //   ?wave=N   start arcade at wave N      ?speed=N  run the clock N times faster
-//   ?bot=WPM  let a bot play at that speed
+//   ?bot=WPM  let a bot play at that speed (&err=0.05 for typos)
+//   ?mode=endless&diff=hard  jump straight into endless
 import { W, H, COLORS } from "./config.js";
 import { load, save } from "./save.js";
 import { Play } from "./play.js";
@@ -30,6 +31,7 @@ class App {
     requestAnimationFrame((t) => this.frame(t));
     const startWave = Number(params.get("wave"));
     if (startWave) this.startPlay({ mode: "arcade", startWave });
+    else if (params.get("mode") === "endless") this.startPlay({ mode: "endless", difficulty: params.get("diff") || "normal" });
   }
 
   persist() {
